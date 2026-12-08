@@ -723,11 +723,13 @@ def panic_top_signals(f, aaii_hist, ts):
 # 基本面恶化信号（6 个，计数）：萨姆规则≥0.3、初请 4 周均值比 52 周低点高 20%、Baa 信用利差 3 个月扩大≥0.3、
 #   收益率曲线倒挂（10 年减 3 个月<0）、CPI 同比>4%、10 年期利率 3 个月上升≥0.75。≥2 个算“基本面差”。
 # 绿 = 恐慌且打折：VIX≥25 且回撤≥7%。其中 VIX≥30、回撤≥10% 且基本面不差 = 强绿。
-# 红 = 崩盘风险高：基本面差 + 标普跌破 150 日均线 + VIX<25（还没恐慌）。
-# 黄 = 其他；“过热”（高出 150 日均线≥10% 且 VIX≤16）提示不追高。
+# 红 = 高位 + 过度乐观（用户定义，2026-12-08 第四版）：标普 20 日均线创历史新高 且 VIX≤15。
+#   2015 年以来之后 3 个月平均约 0%（平时 +3%），所以红灯 = 暂停加仓、不追高、超配部分再平衡，不是清仓。
+# 黄 = 其他；其中“破位警示”（基本面差 + 跌破 150 日均线 + VIX<25）下跌风险最高，“过热”提示不追高。
 GREEN_VIX, GREEN_DD = 25, -7
 STRONG_VIX, STRONG_DD = 30, -10
-RED_VIX = 25
+RED_VIX = 25          # 破位警示：VIX 低于此值（还没恐慌）
+EUPH_VIX = 15         # 红灯：VIX ≤ 15 算过度乐观
 HOT_GAP, HOT_VIX = 10, 16
 BAD_K = 2
 
@@ -775,6 +777,11 @@ def market_state(f, ts):
     discount = dd is not None and dd <= GREEN_DD
     hot = gap is not None and v is not None and gap >= HOT_GAP and v <= HOT_VIX
     broken = gap is not None and gap < 0
+    sp = [x for _, x in f.get("SP500", [])]
+    ma20 = [mean(sp[i - 19:i + 1]) for i in range(19, len(sp))] if len(sp) > 40 else []
+    ma20_ath = bool(ma20) and ma20[-1] >= max(ma20) - 1e-9
+    ma20_gap = (ma20[-1] / max(ma20) - 1) * 100 if ma20 else None
+    euphoric = v is not None and v <= EUPH_VIX
     checks = [
         {"name": f"恐慌：VIX ≥ {GREEN_VIX}（≥ {STRONG_VIX} 为强烈恐慌）", "on": panic,
          "detail": "—" if v is None else f"现在 {v:.1f}"},
@@ -784,6 +791,9 @@ def market_state(f, ts):
          "detail": f"亮了 {nbad} 个" + (f"：{'、'.join(x['name'].split('（')[0] for x in flags if x['on'])}" if nbad else "")},
         {"name": "趋势破位：标普跌破 150 日均线", "on": broken,
          "detail": "—" if gap is None else f"偏离均线 {gap:+.1f}%"},
+        {"name": "高位：标普 20 日均线创历史新高", "on": ma20_ath,
+         "detail": "—" if ma20_gap is None else ("正在创新高" if ma20_ath else f"距历史最高 {ma20_gap:+.1f}%")},
+        {"name": f"过度乐观：VIX ≤ {EUPH_VIX}", "on": euphoric, "detail": "—" if v is None else f"现在 {v:.1f}"},
     ]
     res = {"checks": checks, "bad": bad, "nbad": nbad, "macro_flags": flags}
     if v is None or dd is None:
@@ -798,10 +808,16 @@ def market_state(f, ts):
                     "action": "补仓计划量的 1/2，分 2 批（历史上 3 个月后平均 +6.5%，约 77% 上涨）", "kind": "buy"}
         return {**res, "color": G, "state": "浅绿：恐慌 + 打折，但基本面差",
                 "action": "试探性补仓：先投计划量的 1/4，满足任意两条“恐慌见顶”信号后再加 1/4", "kind": "buy"}
+    if ma20_ath and euphoric:
+        if bad:
+            return {**res, "color": R, "state": "红灯：高位 + 过度乐观 + 基本面差",
+                    "action": "暂停加仓，不追高；把超配部分减到目标仓位下限，留现金等下一次恐慌", "kind": "sell"}
+        return {**res, "color": R, "state": "红灯：高位 + 过度乐观",
+                "action": "暂停加仓，不追高；超出目标仓位的部分可以再平衡（不是清仓）", "kind": "sell"}
     if bad and broken and v < RED_VIX:
-        return {**res, "color": R, "state": "红灯：基本面差 + 趋势破位 + 还没恐慌",
-                "action": "暂停加仓；仓位偏重可适度降到目标下限。等 VIX ≥ 25 的恐慌出现再分批补",
-                "kind": "sell"}
+        return {**res, "color": Y, "state": "黄灯：破位警示（基本面差 + 跌破均线 + 还没恐慌）",
+                "action": "暂停加仓；仓位偏重可降到目标下限。等 VIX ≥ 25 的恐慌出现再分批补",
+                "kind": "wait"}
     if hot:
         return {**res, "color": Y, "state": "黄灯：过热", "action": "持有，不追高；仓位超出目标时可再平衡",
                 "kind": "hold"}

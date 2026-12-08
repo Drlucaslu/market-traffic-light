@@ -113,7 +113,7 @@ function statTable(){
   document.getElementById("t1").innerHTML=`<table><tr><th>状态</th><th>天数</th><th>之后 1 个月平均涨跌</th><th>上涨概率</th><th>之后 3 个月平均涨跌</th><th>上涨概率</th></tr>
     ${row("总灯 绿",st["0"])}${row("总灯 黄",st["1"])}${row("总灯 红",st["2"])}
     <tr><td colspan="6" style="height:6px;border:0"></td></tr>
-    ${row("建议 补仓类",sa["buy"])}${row("建议 持有/定投类",sa["hold"])}${MODE==="base"?row("建议 暂停加仓",sa["wait"]):row("建议 减仓类",sa["sell"])}
+    ${row("建议 补仓类",sa["buy"])}${row("建议 持有/定投类",sa["hold"])}${MODE==="base"?row("建议 暂停加仓（破位警示）",sa["wait"])+row("建议 不追高/再平衡（红灯）",sa["sell"]):row("建议 减仓类",sa["sell"])}
     <tr><td colspan="6" style="height:6px;border:0"></td></tr>${row("全部交易日（对照）",all)}</table>`;
 }
 
@@ -145,7 +145,9 @@ function research(){
   add("绿：VIX ≥ 25、回撤 ≥ 7%、基本面不差", pick(25,-0.07,2));
   add("绿灯全部（含浅绿）：VIX ≥ 25、回撤 ≥ 7%", pick(25,-0.07,7));
   const r5=(RS.iter5||[]).find(r=>r.params.bad_ge===2&&r.params.trend==="below_ma"&&r.params.vix_lt===25);
-  add("红：基本面差 + 跌破 150 日线 + VIX < 25", r5);
+  add("黄灯里的破位警示：基本面差 + 跌破 150 日线 + VIX < 25", r5);
+  const r6=((RS.iter6||{}).all||[]).find(r=>r.params.peak==="20 日均线创历史新高"&&r.params.vix_le===15);
+  add("红：20 日均线创历史新高 且 VIX ≤ 15（高位 + 过度乐观）", r6);
   if(RS.iter4) add("任何一天（对照）", RS.iter4.base);
   if(rows.length){
     t+=`<h3 style="font-size:15px">二、最终规则在三个时间段的表现</h3><table><tr><th>规则</th>${Object.values(P).map(p=>`<th>${p}</th>`).join("")}</tr>`;
@@ -183,7 +185,7 @@ document.getElementById("app").innerHTML=`
   <p>1. 每个数据都按公布时间延后处理（例如 10 月 CPI 在 11 月中旬之后才“可见”），尽量避免用到当时还不知道的数据。但 FRED 上多数经济数据是<b>修订后的值</b>，和当时公布的初值可能有差别（萨姆规则用的是实时版本）。</p>
   <p>2. AAII 散户调查只有最近几个月的记录，CNN 恐惧与贪婪指数没有历史，所以回测里的“情绪列”主要由 VIX 决定。</p>
   <p>3. ISM PMI 的手动录入不参与回测，企业采购灯用费城和纽约联储调查代替。</p>
-  <p>4. 红灯的意思是“下跌风险明显升高”，不是“一定会跌”：历史上它出现后半年内跌 10% 以上的概率约为平时的 1.5–3 倍，但也有之后快速反弹的情况（例如 2025 年 4 月）。所以建议是暂停加仓、适度降到目标下限，而不是清仓。</p>
+  <p>4. 红灯（高位 + 过度乐观）在 2015 年以后有效：之后 3 个月平均约 0%，而平时是 +3%；但在 1990–2014 年它之后反而涨得比平时多，一年后的收益也和平时差不多。所以它的意思是“别追高、做再平衡”，不是“要崩盘、清仓”。</p>
   <p>5. “乐观 + 基本面差”在历史上并不是好的崩盘信号：VIX 很低时，半年内大跌的概率反而很低。真正危险的是基本面差、价格已经跌破均线、但大家还没恐慌的阶段。</p>
   <p>6. 旧版阈值和权重是在看过近期市场后定的，回测结果偏乐观的可能性存在（过度拟合，Overfitting）。</p>
 </div>`;
