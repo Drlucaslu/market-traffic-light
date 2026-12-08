@@ -302,7 +302,10 @@ def lamp_auction(f, auctions):
         if pd_ is None:
             pv = _num(_g(a, "primary_dealer_accepted"))
             pd_ = pv / total * 100 if pv is not None and total else None
-        rows.append({"date": _g(a, "auction_date", "record_date"), "term": term, "btc": btc,
+        adate = _g(a, "auction_date", "record_date")
+        if not adate:
+            continue
+        rows.append({"date": str(adate)[:10], "term": term, "btc": btc,
                      "yield": hy, "indirect": ind, "dealer": pd_,
                      "label": _g(a, "security_term")})
     rows.sort(key=lambda r: r["date"])

@@ -112,20 +112,25 @@ def _td_auctions() -> list[dict]:
     for typ in ("Note", "Bond"):
         rows = _get("https://www.treasurydirect.gov/TA_WS/securities/auctioned",
                     params={"format": "json", "type": typ, "pagesize": "250"}).json()
-        for r in rows:
+        if rows and typ == "Note":
+            print("  TreasuryDirect 字段：", sorted(rows[0].keys()), flush=True)
+            print("  示例：", {k: rows[0][k] for k in list(rows[0])[:12]}, flush=True)
+        for r0 in rows:
+            r = {k.lower(): v for k, v in r0.items()}
+            r.update({k: v for k, v in r0.items()})
             out.append({
-                "auction_date": (r.get("auctionDate") or "")[:10],
-                "issue_date": (r.get("issueDate") or "")[:10],
-                "maturity_date": (r.get("maturityDate") or "")[:10],
-                "security_term": r.get("securityTerm"),
+                "auction_date": ((r.get("auctionDate") or r.get("auctiondate")) or "")[:10],
+                "issue_date": ((r.get("issueDate") or r.get("issuedate")) or "")[:10],
+                "maturity_date": ((r.get("maturityDate") or r.get("maturitydate")) or "")[:10],
+                "security_term": (r.get("securityTerm") or r.get("securityterm")),
                 "security_type": r.get("type") or typ,
-                "bid_to_cover_ratio": r.get("bidToCoverRatio"),
-                "high_yield": r.get("highYield"),
-                "indirect_bidder_accepted": r.get("indirectBidderAccepted"),
-                "primary_dealer_accepted": r.get("primaryDealerAccepted"),
-                "total_accepted": r.get("totalAccepted"),
-                "inflation_index_security": r.get("tips") or r.get("inflationIndexSecurity"),
-                "floating_rate": r.get("floatingRate"),
+                "bid_to_cover_ratio": (r.get("bidToCoverRatio") or r.get("bidtocoverratio")),
+                "high_yield": (r.get("highYield") or r.get("highyield")),
+                "indirect_bidder_accepted": (r.get("indirectBidderAccepted") or r.get("indirectbidderaccepted")),
+                "primary_dealer_accepted": (r.get("primaryDealerAccepted") or r.get("primarydealeraccepted")),
+                "total_accepted": (r.get("totalAccepted") or r.get("totalaccepted")),
+                "inflation_index_security": r.get("tips") or (r.get("inflationIndexSecurity") or r.get("inflationindexsecurity")),
+                "floating_rate": (r.get("floatingRate") or r.get("floatingrate")),
                 "source": "TreasuryDirect",
             })
     if not out:
