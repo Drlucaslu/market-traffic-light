@@ -1,7 +1,7 @@
 [
  {
   "date": "2026-12-08",
-  "risk_score": 1.48,
+  "risk_score": 1.41,
   "overall": 1,
   "column": "neutral",
   "temperature": 48,
@@ -13,7 +13,8 @@
    "rates": 2,
    "auction": 2,
    "credit": 0,
-   "trend": 1
+   "trend": 1,
+   "policy": 1
   }
  }
 ]
