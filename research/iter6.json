@@ -1,0 +1,2820 @@
+{
+ "base": {
+  "all": {
+   "share": 100.0,
+   "episodes": 1,
+   "fwd63": 2.42,
+   "hit63": 70,
+   "fwd126": 4.91,
+   "fwd252": 10.21,
+   "crash10": 22
+  },
+  "train": {
+   "share": 100.0,
+   "episodes": 1,
+   "fwd63": 2.12,
+   "hit63": 68,
+   "fwd126": 4.32,
+   "fwd252": 8.98,
+   "crash10": 21
+  },
+  "valid": {
+   "share": 100.0,
+   "episodes": 1,
+   "fwd63": 2.96,
+   "hit63": 74,
+   "fwd126": 5.72,
+   "fwd252": 12.5,
+   "crash10": 25
+  },
+  "test": {
+   "share": 100.0,
+   "episodes": 1,
+   "fwd63": 3.59,
+   "hit63": 74,
+   "fwd126": 9.4,
+   "fwd252": 18.41,
+   "crash10": 22
+  }
+ },
+ "top": [
+  {
+   "params": {
+    "peak": "52 周新高 1% 以内",
+    "vix_le": null,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 31.9,
+    "episodes": 61,
+    "fwd63": 1.8,
+    "hit63": 70,
+    "fwd126": 4.6,
+    "fwd252": 10.84,
+    "crash10": 15
+   },
+   "train": {
+    "share": 28.5,
+    "episodes": 43,
+    "fwd63": 1.93,
+    "hit63": 69,
+    "fwd126": 4.57,
+    "fwd252": 11.05,
+    "crash10": 10
+   },
+   "valid": {
+    "share": 38.1,
+    "episodes": 16,
+    "fwd63": 1.61,
+    "hit63": 72,
+    "fwd126": 4.49,
+    "fwd252": 9.83,
+    "crash10": 25
+   },
+   "test": {
+    "share": 44.2,
+    "episodes": 3,
+    "fwd63": 1.62,
+    "hit63": 69,
+    "fwd126": 5.47,
+    "fwd252": 15.95,
+    "crash10": 15
+   }
+  },
+  {
+   "params": {
+    "peak": "52 周新高 1% 以内",
+    "vix_le": null,
+    "gap_ge": null,
+    "bad_ge": 1
+   },
+   "all": {
+    "share": 13.1,
+    "episodes": 50,
+    "fwd63": 1.82,
+    "hit63": 69,
+    "fwd126": 4.24,
+    "fwd252": 8.94,
+    "crash10": 17
+   },
+   "train": {
+    "share": 9.6,
+    "episodes": 33,
+    "fwd63": 0.78,
+    "hit63": 61,
+    "fwd126": 2.53,
+    "fwd252": 6.44,
+    "crash10": 14
+   },
+   "valid": {
+    "share": 20.0,
+    "episodes": 13,
+    "fwd63": 3.32,
+    "hit63": 80,
+    "fwd126": 5.82,
+    "fwd252": 10.96,
+    "crash10": 17
+   },
+   "test": {
+    "share": 22.6,
+    "episodes": 5,
+    "fwd63": 0.73,
+    "hit63": 58,
+    "fwd126": 6.65,
+    "fwd252": 16.58,
+    "crash10": 28
+   }
+  },
+  {
+   "params": {
+    "peak": "52 周新高 1% 以内",
+    "vix_le": null,
+    "gap_ge": 5,
+    "bad_ge": 1
+   },
+   "all": {
+    "share": 10.5,
+    "episodes": 41,
+    "fwd63": 1.79,
+    "hit63": 70,
+    "fwd126": 4.47,
+    "fwd252": 8.81,
+    "crash10": 18
+   },
+   "train": {
+    "share": 6.8,
+    "episodes": 27,
+    "fwd63": 0.82,
+    "hit63": 63,
+    "fwd126": 2.45,
+    "fwd252": 6.07,
+    "crash10": 18
+   },
+   "valid": {
+    "share": 18.2,
+    "episodes": 10,
+    "fwd63": 3.09,
+    "hit63": 80,
+    "fwd126": 6.08,
+    "fwd252": 10.31,
+    "crash10": 16
+   },
+   "test": {
+    "share": 19.2,
+    "episodes": 5,
+    "fwd63": -0.08,
+    "hit63": 52,
+    "fwd126": 5.97,
+    "fwd252": 16.51,
+    "crash10": 32
+   }
+  },
+  {
+   "params": {
+    "peak": "收盘在历史新高 1% 以内",
+    "vix_le": null,
+    "gap_ge": null,
+    "bad_ge": 1
+   },
+   "all": {
+    "share": 8.6,
+    "episodes": 39,
+    "fwd63": 1.75,
+    "hit63": 70,
+    "fwd126": 4.28,
+    "fwd252": 8.73,
+    "crash10": 19
+   },
+   "train": {
+    "share": 3.9,
+    "episodes": 23,
+    "fwd63": -0.72,
+    "hit63": 51,
+    "fwd126": 1.54,
+    "fwd252": 6.0,
+    "crash10": 16
+   },
+   "valid": {
+    "share": 17.8,
+    "episodes": 12,
+    "fwd63": 3.36,
+    "hit63": 83,
+    "fwd126": 5.23,
+    "fwd252": 9.06,
+    "crash10": 19
+   },
+   "test": {
+    "share": 22.6,
+    "episodes": 5,
+    "fwd63": 0.73,
+    "hit63": 58,
+    "fwd126": 6.65,
+    "fwd252": 16.58,
+    "crash10": 28
+   }
+  },
+  {
+   "params": {
+    "peak": "收盘在历史新高 1% 以内",
+    "vix_le": null,
+    "gap_ge": 5,
+    "bad_ge": 1
+   },
+   "all": {
+    "share": 7.2,
+    "episodes": 33,
+    "fwd63": 1.73,
+    "hit63": 70,
+    "fwd126": 4.71,
+    "fwd252": 9.24,
+    "crash10": 19
+   },
+   "train": {
+    "share": 2.5,
+    "episodes": 20,
+    "fwd63": -1.45,
+    "hit63": 44,
+    "fwd126": 1.21,
+    "fwd252": 7.46,
+    "crash10": 18
+   },
+   "valid": {
+    "share": 16.5,
+    "episodes": 9,
+    "fwd63": 3.36,
+    "hit63": 83,
+    "fwd126": 5.79,
+    "fwd252": 8.81,
+    "crash10": 17
+   },
+   "test": {
+    "share": 19.2,
+    "episodes": 5,
+    "fwd63": -0.08,
+    "hit63": 52,
+    "fwd126": 5.97,
+    "fwd252": 16.51,
+    "crash10": 32
+   }
+  },
+  {
+   "params": {
+    "peak": "52 周新高 1% 以内",
+    "vix_le": 12,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 7.0,
+    "episodes": 26,
+    "fwd63": 2.14,
+    "hit63": 71,
+    "fwd126": 5.22,
+    "fwd252": 9.65,
+    "crash10": 2
+   },
+   "train": {
+    "share": 6.4,
+    "episodes": 19,
+    "fwd63": 1.9,
+    "hit63": 66,
+    "fwd126": 4.78,
+    "fwd252": 9.3,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 9.9,
+    "episodes": 7,
+    "fwd63": 2.52,
+    "hit63": 80,
+    "fwd126": 5.93,
+    "fwd252": 10.22,
+    "crash10": 6
+   },
+   "test": {
+    "share": 0.0,
+    "episodes": 0
+   }
+  },
+  {
+   "params": {
+    "peak": "52 周新高 1% 以内",
+    "vix_le": null,
+    "gap_ge": 5,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 24.2,
+    "episodes": 57,
+    "fwd63": 1.68,
+    "hit63": 70,
+    "fwd126": 4.85,
+    "fwd252": 11.3,
+    "crash10": 16
+   },
+   "train": {
+    "share": 21.1,
+    "episodes": 39,
+    "fwd63": 2.1,
+    "hit63": 70,
+    "fwd126": 4.94,
+    "fwd252": 11.95,
+    "crash10": 12
+   },
+   "valid": {
+    "share": 28.9,
+    "episodes": 16,
+    "fwd63": 1.05,
+    "hit63": 70,
+    "fwd126": 4.68,
+    "fwd252": 9.38,
+    "crash10": 22
+   },
+   "test": {
+    "share": 39.0,
+    "episodes": 3,
+    "fwd63": 1.11,
+    "hit63": 66,
+    "fwd126": 4.82,
+    "fwd252": 15.89,
+    "crash10": 17
+   }
+  },
+  {
+   "params": {
+    "peak": "收盘在历史新高 1% 以内",
+    "vix_le": 16,
+    "gap_ge": null,
+    "bad_ge": 1
+   },
+   "all": {
+    "share": 4.6,
+    "episodes": 30,
+    "fwd63": 1.62,
+    "hit63": 69,
+    "fwd126": 5.51,
+    "fwd252": 10.98,
+    "crash10": 14
+   },
+   "train": {
+    "share": 2.3,
+    "episodes": 13,
+    "fwd63": 1.17,
+    "hit63": 64,
+    "fwd126": 4.17,
+    "fwd252": 8.7,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 8.6,
+    "episodes": 13,
+    "fwd63": 2.97,
+    "hit63": 82,
+    "fwd126": 6.53,
+    "fwd252": 11.53,
+    "crash10": 15
+   },
+   "test": {
+    "share": 14.7,
+    "episodes": 5,
+    "fwd63": -1.56,
+    "hit63": 41,
+    "fwd126": 5.09,
+    "fwd252": 15.34,
+    "crash10": 40
+   }
+  },
+  {
+   "params": {
+    "peak": "52 周新高 1% 以内",
+    "vix_le": 16,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 21.5,
+    "episodes": 51,
+    "fwd63": 1.58,
+    "hit63": 68,
+    "fwd126": 4.93,
+    "fwd252": 10.96,
+    "crash10": 12
+   },
+   "train": {
+    "share": 18.6,
+    "episodes": 31,
+    "fwd63": 2.2,
+    "hit63": 70,
+    "fwd126": 5.15,
+    "fwd252": 10.74,
+    "crash10": 2
+   },
+   "valid": {
+    "share": 28.7,
+    "episodes": 17,
+    "fwd63": 0.92,
+    "hit63": 69,
+    "fwd126": 4.61,
+    "fwd252": 10.91,
+    "crash10": 26
+   },
+   "test": {
+    "share": 22.4,
+    "episodes": 4,
+    "fwd63": -0.88,
+    "hit63": 45,
+    "fwd126": 4.54,
+    "fwd252": 15.54,
+    "crash10": 31
+   }
+  },
+  {
+   "params": {
+    "peak": "20 日均线创历史新高",
+    "vix_le": null,
+    "gap_ge": null,
+    "bad_ge": 1
+   },
+   "all": {
+    "share": 7.7,
+    "episodes": 36,
+    "fwd63": 2.26,
+    "hit63": 73,
+    "fwd126": 4.79,
+    "fwd252": 9.0,
+    "crash10": 17
+   },
+   "train": {
+    "share": 3.4,
+    "episodes": 18,
+    "fwd63": -0.27,
+    "hit63": 52,
+    "fwd126": 1.47,
+    "fwd252": 5.05,
+    "crash10": 13
+   },
+   "valid": {
+    "share": 16.9,
+    "episodes": 13,
+    "fwd63": 3.83,
+    "hit63": 87,
+    "fwd126": 6.2,
+    "fwd252": 10.12,
+    "crash10": 17
+   },
+   "test": {
+    "share": 16.8,
+    "episodes": 6,
+    "fwd63": 0.79,
+    "hit63": 58,
+    "fwd126": 6.2,
+    "fwd252": 16.53,
+    "crash10": 23
+   }
+  },
+  {
+   "params": {
+    "peak": "20 日均线创历史新高",
+    "vix_le": null,
+    "gap_ge": 5,
+    "bad_ge": 1
+   },
+   "all": {
+    "share": 6.6,
+    "episodes": 30,
+    "fwd63": 2.51,
+    "hit63": 74,
+    "fwd126": 5.24,
+    "fwd252": 9.75,
+    "crash10": 16
+   },
+   "train": {
+    "share": 2.2,
+    "episodes": 15,
+    "fwd63": -0.28,
+    "hit63": 45,
+    "fwd126": 1.52,
+    "fwd252": 6.51,
+    "crash10": 9
+   },
+   "valid": {
+    "share": 16.1,
+    "episodes": 11,
+    "fwd63": 3.83,
+    "hit63": 87,
+    "fwd126": 6.44,
+    "fwd252": 10.05,
+    "crash10": 17
+   },
+   "test": {
+    "share": 14.7,
+    "episodes": 5,
+    "fwd63": 0.65,
+    "hit63": 57,
+    "fwd126": 5.86,
+    "fwd252": 16.68,
+    "crash10": 24
+   }
+  },
+  {
+   "params": {
+    "peak": "52 周新高 1% 以内",
+    "vix_le": 13,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 12.5,
+    "episodes": 33,
+    "fwd63": 2.03,
+    "hit63": 72,
+    "fwd126": 5.33,
+    "fwd252": 10.64,
+    "crash10": 8
+   },
+   "train": {
+    "share": 11.2,
+    "episodes": 20,
+    "fwd63": 2.49,
+    "hit63": 73,
+    "fwd126": 5.39,
+    "fwd252": 10.36,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 18.2,
+    "episodes": 12,
+    "fwd63": 1.36,
+    "hit63": 70,
+    "fwd126": 5.27,
+    "fwd252": 11.06,
+    "crash10": 20
+   },
+   "test": {
+    "share": 0.2,
+    "episodes": 1,
+    "fwd63": -8.06,
+    "hit63": 0,
+    "fwd126": -1.12,
+    "fwd252": 13.08,
+    "crash10": 100
+   }
+  },
+  {
+   "params": {
+    "peak": "52 周新高 1% 以内",
+    "vix_le": 15,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 18.9,
+    "episodes": 45,
+    "fwd63": 1.76,
+    "hit63": 70,
+    "fwd126": 5.17,
+    "fwd252": 11.07,
+    "crash10": 11
+   },
+   "train": {
+    "share": 16.5,
+    "episodes": 28,
+    "fwd63": 2.41,
+    "hit63": 72,
+    "fwd126": 5.46,
+    "fwd252": 10.66,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 26.8,
+    "episodes": 14,
+    "fwd63": 1.04,
+    "hit63": 69,
+    "fwd126": 4.77,
+    "fwd252": 11.54,
+    "crash10": 26
+   },
+   "test": {
+    "share": 9.5,
+    "episodes": 4,
+    "fwd63": -2.85,
+    "hit63": 27,
+    "fwd126": 4.27,
+    "fwd252": 15.45,
+    "crash10": 39
+   }
+  },
+  {
+   "params": {
+    "peak": "收盘在历史新高 1% 以内",
+    "vix_le": null,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 24.3,
+    "episodes": 47,
+    "fwd63": 1.96,
+    "hit63": 73,
+    "fwd126": 4.94,
+    "fwd252": 11.3,
+    "crash10": 16
+   },
+   "train": {
+    "share": 18.1,
+    "episodes": 30,
+    "fwd63": 2.37,
+    "hit63": 74,
+    "fwd126": 5.49,
+    "fwd252": 12.77,
+    "crash10": 9
+   },
+   "valid": {
+    "share": 35.8,
+    "episodes": 15,
+    "fwd63": 1.52,
+    "hit63": 73,
+    "fwd126": 4.12,
+    "fwd252": 8.82,
+    "crash10": 26
+   },
+   "test": {
+    "share": 44.2,
+    "episodes": 3,
+    "fwd63": 1.62,
+    "hit63": 69,
+    "fwd126": 5.47,
+    "fwd252": 15.95,
+    "crash10": 15
+   }
+  },
+  {
+   "params": {
+    "peak": "52 周新高 1% 以内",
+    "vix_le": 14,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 16.5,
+    "episodes": 35,
+    "fwd63": 1.92,
+    "hit63": 72,
+    "fwd126": 5.3,
+    "fwd252": 10.9,
+    "crash10": 10
+   },
+   "train": {
+    "share": 14.6,
+    "episodes": 21,
+    "fwd63": 2.56,
+    "hit63": 74,
+    "fwd126": 5.51,
+    "fwd252": 10.47,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 24.3,
+    "episodes": 13,
+    "fwd63": 1.11,
+    "hit63": 69,
+    "fwd126": 5.06,
+    "fwd252": 11.53,
+    "crash10": 24
+   },
+   "test": {
+    "share": 2.2,
+    "episodes": 2,
+    "fwd63": -6.98,
+    "hit63": 0,
+    "fwd126": 1.2,
+    "fwd252": 12.58,
+    "crash10": 73
+   }
+  },
+  {
+   "params": {
+    "peak": "20 日均线创历史新高",
+    "vix_le": null,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 22.8,
+    "episodes": 57,
+    "fwd63": 1.96,
+    "hit63": 72,
+    "fwd126": 5.22,
+    "fwd252": 12.09,
+    "crash10": 16
+   },
+   "train": {
+    "share": 17.8,
+    "episodes": 34,
+    "fwd63": 2.56,
+    "hit63": 72,
+    "fwd126": 5.85,
+    "fwd252": 13.69,
+    "crash10": 8
+   },
+   "valid": {
+    "share": 32.1,
+    "episodes": 17,
+    "fwd63": 1.22,
+    "hit63": 71,
+    "fwd126": 4.45,
+    "fwd252": 9.32,
+    "crash10": 27
+   },
+   "test": {
+    "share": 39.0,
+    "episodes": 7,
+    "fwd63": 1.53,
+    "hit63": 70,
+    "fwd126": 4.7,
+    "fwd252": 15.93,
+    "crash10": 11
+   }
+  },
+  {
+   "params": {
+    "peak": "收盘在历史新高 1% 以内",
+    "vix_le": 15,
+    "gap_ge": null,
+    "bad_ge": 1
+   },
+   "all": {
+    "share": 3.6,
+    "episodes": 24,
+    "fwd63": 1.98,
+    "hit63": 72,
+    "fwd126": 5.79,
+    "fwd252": 11.93,
+    "crash10": 12
+   },
+   "train": {
+    "share": 1.8,
+    "episodes": 11,
+    "fwd63": 1.35,
+    "hit63": 65,
+    "fwd126": 3.97,
+    "fwd252": 8.38,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 7.2,
+    "episodes": 10,
+    "fwd63": 3.37,
+    "hit63": 85,
+    "fwd126": 7.27,
+    "fwd252": 13.71,
+    "crash10": 14
+   },
+   "test": {
+    "share": 7.5,
+    "episodes": 4,
+    "fwd63": -2.85,
+    "hit63": 30,
+    "fwd126": 4.21,
+    "fwd252": 15.3,
+    "crash10": 41
+   }
+  },
+  {
+   "params": {
+    "peak": "收盘创历史新高（当天）",
+    "vix_le": null,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 8.5,
+    "episodes": 61,
+    "fwd63": 1.95,
+    "hit63": 72,
+    "fwd126": 4.98,
+    "fwd252": 11.99,
+    "crash10": 16
+   },
+   "train": {
+    "share": 6.7,
+    "episodes": 38,
+    "fwd63": 2.55,
+    "hit63": 73,
+    "fwd126": 5.87,
+    "fwd252": 14.26,
+    "crash10": 10
+   },
+   "valid": {
+    "share": 12.1,
+    "episodes": 17,
+    "fwd63": 1.05,
+    "hit63": 71,
+    "fwd126": 3.91,
+    "fwd252": 8.24,
+    "crash10": 24
+   },
+   "test": {
+    "share": 14.1,
+    "episodes": 7,
+    "fwd63": 2.24,
+    "hit63": 77,
+    "fwd126": 4.14,
+    "fwd252": 16.44,
+    "crash10": 10
+   }
+  },
+  {
+   "params": {
+    "peak": "52 周新高 1% 以内",
+    "vix_le": 12,
+    "gap_ge": null,
+    "bad_ge": 1
+   },
+   "all": {
+    "share": 2.1,
+    "episodes": 13,
+    "fwd63": 1.98,
+    "hit63": 70,
+    "fwd126": 4.72,
+    "fwd252": 8.0,
+    "crash10": 1
+   },
+   "train": {
+    "share": 2.7,
+    "episodes": 9,
+    "fwd63": 1.67,
+    "hit63": 67,
+    "fwd126": 4.52,
+    "fwd252": 7.13,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 0.8,
+    "episodes": 4,
+    "fwd63": 4.58,
+    "hit63": 95,
+    "fwd126": 6.49,
+    "fwd252": 15.53,
+    "crash10": 5
+   },
+   "test": {
+    "share": 0.0,
+    "episodes": 0
+   }
+  },
+  {
+   "params": {
+    "peak": "收盘在历史新高 1% 以内",
+    "vix_le": 12,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 4.7,
+    "episodes": 19,
+    "fwd63": 2.77,
+    "hit63": 78,
+    "fwd126": 5.94,
+    "fwd252": 11.17,
+    "crash10": 3
+   },
+   "train": {
+    "share": 3.0,
+    "episodes": 12,
+    "fwd63": 3.1,
+    "hit63": 76,
+    "fwd126": 5.95,
+    "fwd252": 12.41,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 9.9,
+    "episodes": 7,
+    "fwd63": 2.52,
+    "hit63": 80,
+    "fwd126": 5.93,
+    "fwd252": 10.22,
+    "crash10": 6
+   },
+   "test": {
+    "share": 0.0,
+    "episodes": 0
+   }
+  },
+  {
+   "params": {
+    "peak": "52 周新高 1% 以内",
+    "vix_le": 16,
+    "gap_ge": null,
+    "bad_ge": 1
+   },
+   "all": {
+    "share": 7.4,
+    "episodes": 37,
+    "fwd63": 1.63,
+    "hit63": 66,
+    "fwd126": 5.4,
+    "fwd252": 10.55,
+    "crash10": 10
+   },
+   "train": {
+    "share": 5.5,
+    "episodes": 19,
+    "fwd63": 1.23,
+    "hit63": 63,
+    "fwd126": 3.94,
+    "fwd252": 6.81,
+    "crash10": 2
+   },
+   "valid": {
+    "share": 10.8,
+    "episodes": 14,
+    "fwd63": 2.98,
+    "hit63": 78,
+    "fwd126": 7.35,
+    "fwd252": 14.53,
+    "crash10": 13
+   },
+   "test": {
+    "share": 14.7,
+    "episodes": 5,
+    "fwd63": -1.56,
+    "hit63": 41,
+    "fwd126": 5.09,
+    "fwd252": 15.34,
+    "crash10": 40
+   }
+  },
+  {
+   "params": {
+    "peak": "20 日均线创历史新高",
+    "vix_le": 12,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 4.0,
+    "episodes": 17,
+    "fwd63": 2.57,
+    "hit63": 77,
+    "fwd126": 5.66,
+    "fwd252": 11.02,
+    "crash10": 4
+   },
+   "train": {
+    "share": 2.6,
+    "episodes": 10,
+    "fwd63": 3.06,
+    "hit63": 75,
+    "fwd126": 6.03,
+    "fwd252": 12.83,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 8.6,
+    "episodes": 7,
+    "fwd63": 2.2,
+    "hit63": 78,
+    "fwd126": 5.38,
+    "fwd252": 9.65,
+    "crash10": 7
+   },
+   "test": {
+    "share": 0.0,
+    "episodes": 0
+   }
+  },
+  {
+   "params": {
+    "peak": "52 周新高 1% 以内",
+    "vix_le": 16,
+    "gap_ge": 5,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 14.4,
+    "episodes": 46,
+    "fwd63": 1.35,
+    "hit63": 67,
+    "fwd126": 5.57,
+    "fwd252": 11.73,
+    "crash10": 12
+   },
+   "train": {
+    "share": 11.8,
+    "episodes": 26,
+    "fwd63": 2.68,
+    "hit63": 73,
+    "fwd126": 6.1,
+    "fwd252": 12.06,
+    "crash10": 3
+   },
+   "valid": {
+    "share": 19.5,
+    "episodes": 17,
+    "fwd63": -0.23,
+    "hit63": 63,
+    "fwd126": 4.95,
+    "fwd252": 10.75,
+    "crash10": 21
+   },
+   "test": {
+    "share": 22.2,
+    "episodes": 4,
+    "fwd63": -0.92,
+    "hit63": 45,
+    "fwd126": 4.51,
+    "fwd252": 15.54,
+    "crash10": 32
+   }
+  },
+  {
+   "params": {
+    "peak": "收盘创历史新高（当天）",
+    "vix_le": null,
+    "gap_ge": 5,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 7.4,
+    "episodes": 54,
+    "fwd63": 1.79,
+    "hit63": 72,
+    "fwd126": 5.01,
+    "fwd252": 12.3,
+    "crash10": 16
+   },
+   "train": {
+    "share": 5.7,
+    "episodes": 32,
+    "fwd63": 2.62,
+    "hit63": 73,
+    "fwd126": 6.11,
+    "fwd252": 15.13,
+    "crash10": 12
+   },
+   "valid": {
+    "share": 10.5,
+    "episodes": 16,
+    "fwd63": 0.58,
+    "hit63": 69,
+    "fwd126": 3.76,
+    "fwd252": 7.81,
+    "crash10": 24
+   },
+   "test": {
+    "share": 13.7,
+    "episodes": 7,
+    "fwd63": 2.11,
+    "hit63": 76,
+    "fwd126": 3.96,
+    "fwd252": 16.44,
+    "crash10": 11
+   }
+  },
+  {
+   "params": {
+    "peak": "收盘在历史新高 1% 以内",
+    "vix_le": 16,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 16.3,
+    "episodes": 38,
+    "fwd63": 1.77,
+    "hit63": 73,
+    "fwd126": 5.17,
+    "fwd252": 11.28,
+    "crash10": 14
+   },
+   "train": {
+    "share": 11.8,
+    "episodes": 19,
+    "fwd63": 3.05,
+    "hit63": 80,
+    "fwd126": 6.17,
+    "fwd252": 12.4,
+    "crash10": 1
+   },
+   "valid": {
+    "share": 26.4,
+    "episodes": 16,
+    "fwd63": 0.74,
+    "hit63": 69,
+    "fwd126": 4.11,
+    "fwd252": 9.62,
+    "crash10": 28
+   },
+   "test": {
+    "share": 22.4,
+    "episodes": 4,
+    "fwd63": -0.88,
+    "hit63": 45,
+    "fwd126": 4.54,
+    "fwd252": 15.54,
+    "crash10": 31
+   }
+  },
+  {
+   "params": {
+    "peak": "收盘在历史新高 1% 以内",
+    "vix_le": null,
+    "gap_ge": 5,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 18.6,
+    "episodes": 45,
+    "fwd63": 1.8,
+    "hit63": 72,
+    "fwd126": 5.37,
+    "fwd252": 12.2,
+    "crash10": 16
+   },
+   "train": {
+    "share": 13.6,
+    "episodes": 28,
+    "fwd63": 2.51,
+    "hit63": 73,
+    "fwd126": 6.23,
+    "fwd252": 14.71,
+    "crash10": 11
+   },
+   "valid": {
+    "share": 27.1,
+    "episodes": 15,
+    "fwd63": 1.09,
+    "hit63": 71,
+    "fwd126": 4.41,
+    "fwd252": 8.41,
+    "crash10": 23
+   },
+   "test": {
+    "share": 39.0,
+    "episodes": 3,
+    "fwd63": 1.11,
+    "hit63": 66,
+    "fwd126": 4.82,
+    "fwd252": 15.89,
+    "crash10": 17
+   }
+  },
+  {
+   "params": {
+    "peak": "收盘在历史新高 1% 以内",
+    "vix_le": 15,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 14.4,
+    "episodes": 34,
+    "fwd63": 1.86,
+    "hit63": 74,
+    "fwd126": 5.28,
+    "fwd252": 11.38,
+    "crash10": 14
+   },
+   "train": {
+    "share": 10.7,
+    "episodes": 18,
+    "fwd63": 3.07,
+    "hit63": 81,
+    "fwd126": 6.27,
+    "fwd252": 12.23,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 24.6,
+    "episodes": 13,
+    "fwd63": 0.86,
+    "hit63": 70,
+    "fwd126": 4.25,
+    "fwd252": 10.26,
+    "crash10": 28
+   },
+   "test": {
+    "share": 9.5,
+    "episodes": 4,
+    "fwd63": -2.85,
+    "hit63": 27,
+    "fwd126": 4.27,
+    "fwd252": 15.45,
+    "crash10": 39
+   }
+  },
+  {
+   "params": {
+    "peak": "收盘在历史新高 1% 以内",
+    "vix_le": 14,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 12.5,
+    "episodes": 26,
+    "fwd63": 1.98,
+    "hit63": 75,
+    "fwd126": 5.41,
+    "fwd252": 11.29,
+    "crash10": 13
+   },
+   "train": {
+    "share": 9.4,
+    "episodes": 14,
+    "fwd63": 3.17,
+    "hit63": 82,
+    "fwd126": 6.29,
+    "fwd252": 12.2,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 22.4,
+    "episodes": 11,
+    "fwd63": 0.91,
+    "hit63": 69,
+    "fwd126": 4.57,
+    "fwd252": 10.31,
+    "crash10": 26
+   },
+   "test": {
+    "share": 2.2,
+    "episodes": 2,
+    "fwd63": -6.98,
+    "hit63": 0,
+    "fwd126": 1.2,
+    "fwd252": 12.58,
+    "crash10": 73
+   }
+  },
+  {
+   "params": {
+    "peak": "52 周新高 1% 以内",
+    "vix_le": null,
+    "gap_ge": 8,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 11.6,
+    "episodes": 40,
+    "fwd63": 2.15,
+    "hit63": 75,
+    "fwd126": 5.77,
+    "fwd252": 13.13,
+    "crash10": 14
+   },
+   "train": {
+    "share": 10.3,
+    "episodes": 26,
+    "fwd63": 2.12,
+    "hit63": 72,
+    "fwd126": 5.15,
+    "fwd252": 13.8,
+    "crash10": 15
+   },
+   "valid": {
+    "share": 13.6,
+    "episodes": 11,
+    "fwd63": 2.24,
+    "hit63": 78,
+    "fwd126": 7.74,
+    "fwd252": 11.37,
+    "crash10": 12
+   },
+   "test": {
+    "share": 18.2,
+    "episodes": 4,
+    "fwd63": 2.07,
+    "hit63": 80,
+    "fwd126": 2.52,
+    "fwd252": 15.71,
+    "crash10": 7
+   }
+  },
+  {
+   "params": {
+    "peak": "收盘在历史新高 1% 以内",
+    "vix_le": 13,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 9.3,
+    "episodes": 27,
+    "fwd63": 2.15,
+    "hit63": 76,
+    "fwd126": 5.62,
+    "fwd252": 11.5,
+    "crash10": 11
+   },
+   "train": {
+    "share": 6.7,
+    "episodes": 15,
+    "fwd63": 3.36,
+    "hit63": 82,
+    "fwd126": 6.41,
+    "fwd252": 12.71,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 17.5,
+    "episodes": 11,
+    "fwd63": 1.0,
+    "hit63": 69,
+    "fwd126": 4.86,
+    "fwd252": 10.31,
+    "crash10": 21
+   },
+   "test": {
+    "share": 0.2,
+    "episodes": 1,
+    "fwd63": -8.06,
+    "hit63": 0,
+    "fwd126": -1.12,
+    "fwd252": 13.08,
+    "crash10": 100
+   }
+  },
+  {
+   "params": {
+    "peak": "20 日均线创历史新高",
+    "vix_le": 16,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 13.9,
+    "episodes": 42,
+    "fwd63": 1.46,
+    "hit63": 70,
+    "fwd126": 5.46,
+    "fwd252": 11.83,
+    "crash10": 15
+   },
+   "train": {
+    "share": 10.2,
+    "episodes": 19,
+    "fwd63": 3.08,
+    "hit63": 78,
+    "fwd126": 6.57,
+    "fwd252": 13.15,
+    "crash10": 1
+   },
+   "valid": {
+    "share": 22.0,
+    "episodes": 17,
+    "fwd63": -0.08,
+    "hit63": 64,
+    "fwd126": 4.27,
+    "fwd252": 9.88,
+    "crash10": 29
+   },
+   "test": {
+    "share": 18.8,
+    "episodes": 7,
+    "fwd63": -0.6,
+    "hit63": 46,
+    "fwd126": 4.6,
+    "fwd252": 16.01,
+    "crash10": 24
+   }
+  },
+  {
+   "params": {
+    "peak": "收盘创历史新高（当天）",
+    "vix_le": null,
+    "gap_ge": 8,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 4.4,
+    "episodes": 34,
+    "fwd63": 2.09,
+    "hit63": 76,
+    "fwd126": 5.98,
+    "fwd252": 13.91,
+    "crash10": 15
+   },
+   "train": {
+    "share": 3.5,
+    "episodes": 20,
+    "fwd63": 2.57,
+    "hit63": 74,
+    "fwd126": 6.59,
+    "fwd252": 16.82,
+    "crash10": 15
+   },
+   "valid": {
+    "share": 6.0,
+    "episodes": 11,
+    "fwd63": 1.4,
+    "hit63": 77,
+    "fwd126": 6.25,
+    "fwd252": 9.27,
+    "crash10": 17
+   },
+   "test": {
+    "share": 8.3,
+    "episodes": 4,
+    "fwd63": 2.08,
+    "hit63": 83,
+    "fwd126": 1.56,
+    "fwd252": 15.96,
+    "crash10": 10
+   }
+  },
+  {
+   "params": {
+    "peak": "20 日均线创历史新高",
+    "vix_le": null,
+    "gap_ge": 5,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 18.6,
+    "episodes": 50,
+    "fwd63": 2.14,
+    "hit63": 73,
+    "fwd126": 5.69,
+    "fwd252": 13.27,
+    "crash10": 15
+   },
+   "train": {
+    "share": 14.3,
+    "episodes": 28,
+    "fwd63": 3.0,
+    "hit63": 75,
+    "fwd126": 6.64,
+    "fwd252": 15.76,
+    "crash10": 8
+   },
+   "valid": {
+    "share": 25.9,
+    "episodes": 16,
+    "fwd63": 1.14,
+    "hit63": 72,
+    "fwd126": 4.66,
+    "fwd252": 9.36,
+    "crash10": 24
+   },
+   "test": {
+    "share": 35.6,
+    "episodes": 7,
+    "fwd63": 1.47,
+    "hit63": 70,
+    "fwd126": 4.42,
+    "fwd252": 15.99,
+    "crash10": 11
+   }
+  },
+  {
+   "params": {
+    "peak": "20 日均线创历史新高",
+    "vix_le": 16,
+    "gap_ge": null,
+    "bad_ge": 1
+   },
+   "all": {
+    "share": 3.8,
+    "episodes": 26,
+    "fwd63": 1.82,
+    "hit63": 73,
+    "fwd126": 6.13,
+    "fwd252": 11.48,
+    "crash10": 12
+   },
+   "train": {
+    "share": 1.8,
+    "episodes": 11,
+    "fwd63": 1.0,
+    "hit63": 67,
+    "fwd126": 3.56,
+    "fwd252": 7.92,
+    "crash10": 4
+   },
+   "valid": {
+    "share": 7.1,
+    "episodes": 12,
+    "fwd63": 3.16,
+    "hit63": 86,
+    "fwd126": 8.04,
+    "fwd252": 12.82,
+    "crash10": 11
+   },
+   "test": {
+    "share": 11.7,
+    "episodes": 4,
+    "fwd63": -0.65,
+    "hit63": 44,
+    "fwd126": 5.35,
+    "fwd252": 15.67,
+    "crash10": 31
+   }
+  },
+  {
+   "params": {
+    "peak": "52 周新高 1% 以内",
+    "vix_le": 15,
+    "gap_ge": null,
+    "bad_ge": 1
+   },
+   "all": {
+    "share": 6.2,
+    "episodes": 29,
+    "fwd63": 1.92,
+    "hit63": 68,
+    "fwd126": 5.75,
+    "fwd252": 11.12,
+    "crash10": 8
+   },
+   "train": {
+    "share": 4.9,
+    "episodes": 15,
+    "fwd63": 1.43,
+    "hit63": 63,
+    "fwd126": 4.2,
+    "fwd252": 6.63,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 9.4,
+    "episodes": 11,
+    "fwd63": 3.31,
+    "hit63": 79,
+    "fwd126": 8.05,
+    "fwd252": 16.55,
+    "crash10": 12
+   },
+   "test": {
+    "share": 7.5,
+    "episodes": 4,
+    "fwd63": -2.85,
+    "hit63": 30,
+    "fwd126": 4.21,
+    "fwd252": 15.3,
+    "crash10": 41
+   }
+  },
+  {
+   "params": {
+    "peak": "20 日均线创历史新高",
+    "vix_le": 15,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 12.3,
+    "episodes": 36,
+    "fwd63": 1.52,
+    "hit63": 71,
+    "fwd126": 5.59,
+    "fwd252": 11.75,
+    "crash10": 14
+   },
+   "train": {
+    "share": 9.3,
+    "episodes": 19,
+    "fwd63": 3.16,
+    "hit63": 79,
+    "fwd126": 6.7,
+    "fwd252": 12.97,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 20.5,
+    "episodes": 13,
+    "fwd63": -0.0,
+    "hit63": 65,
+    "fwd126": 4.39,
+    "fwd252": 10.16,
+    "crash10": 28
+   },
+   "test": {
+    "share": 8.7,
+    "episodes": 5,
+    "fwd63": -2.63,
+    "hit63": 27,
+    "fwd126": 4.51,
+    "fwd252": 15.6,
+    "crash10": 33
+   }
+  },
+  {
+   "params": {
+    "peak": "52 周新高 1% 以内",
+    "vix_le": 15,
+    "gap_ge": 5,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 12.2,
+    "episodes": 41,
+    "fwd63": 1.56,
+    "hit63": 69,
+    "fwd126": 6.06,
+    "fwd252": 12.0,
+    "crash10": 10
+   },
+   "train": {
+    "share": 10.2,
+    "episodes": 24,
+    "fwd63": 3.05,
+    "hit63": 76,
+    "fwd126": 6.77,
+    "fwd252": 12.19,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 17.8,
+    "episodes": 14,
+    "fwd63": -0.16,
+    "hit63": 64,
+    "fwd126": 5.18,
+    "fwd252": 11.51,
+    "crash10": 21
+   },
+   "test": {
+    "share": 9.5,
+    "episodes": 4,
+    "fwd63": -2.85,
+    "hit63": 27,
+    "fwd126": 4.27,
+    "fwd252": 15.45,
+    "crash10": 39
+   }
+  },
+  {
+   "params": {
+    "peak": "52 周新高 1% 以内",
+    "vix_le": 16,
+    "gap_ge": 5,
+    "bad_ge": 1
+   },
+   "all": {
+    "share": 5.2,
+    "episodes": 29,
+    "fwd63": 1.41,
+    "hit63": 68,
+    "fwd126": 6.2,
+    "fwd252": 10.28,
+    "crash10": 12
+   },
+   "train": {
+    "share": 2.9,
+    "episodes": 14,
+    "fwd63": 1.29,
+    "hit63": 66,
+    "fwd126": 4.19,
+    "fwd252": 4.54,
+    "crash10": 4
+   },
+   "valid": {
+    "share": 9.1,
+    "episodes": 11,
+    "fwd63": 2.45,
+    "hit63": 77,
+    "fwd126": 8.18,
+    "fwd252": 13.91,
+    "crash10": 9
+   },
+   "test": {
+    "share": 14.5,
+    "episodes": 5,
+    "fwd63": -1.63,
+    "hit63": 40,
+    "fwd126": 5.06,
+    "fwd252": 15.34,
+    "crash10": 41
+   }
+  },
+  {
+   "params": {
+    "peak": "20 日均线创历史新高",
+    "vix_le": 14,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 10.4,
+    "episodes": 29,
+    "fwd63": 1.75,
+    "hit63": 73,
+    "fwd126": 5.67,
+    "fwd252": 11.71,
+    "crash10": 12
+   },
+   "train": {
+    "share": 8.1,
+    "episodes": 15,
+    "fwd63": 3.34,
+    "hit63": 81,
+    "fwd126": 6.8,
+    "fwd252": 13.0,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 18.0,
+    "episodes": 13,
+    "fwd63": 0.15,
+    "hit63": 65,
+    "fwd126": 4.5,
+    "fwd252": 10.22,
+    "crash10": 25
+   },
+   "test": {
+    "share": 2.2,
+    "episodes": 2,
+    "fwd63": -6.98,
+    "hit63": 0,
+    "fwd126": 1.2,
+    "fwd252": 12.58,
+    "crash10": 73
+   }
+  },
+  {
+   "params": {
+    "peak": "20 日均线创历史新高",
+    "vix_le": 13,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 7.8,
+    "episodes": 27,
+    "fwd63": 1.99,
+    "hit63": 74,
+    "fwd126": 5.76,
+    "fwd252": 11.92,
+    "crash10": 11
+   },
+   "train": {
+    "share": 5.9,
+    "episodes": 14,
+    "fwd63": 3.5,
+    "hit63": 82,
+    "fwd126": 6.9,
+    "fwd252": 13.53,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 14.2,
+    "episodes": 12,
+    "fwd63": 0.45,
+    "hit63": 67,
+    "fwd126": 4.58,
+    "fwd252": 10.23,
+    "crash10": 21
+   },
+   "test": {
+    "share": 0.2,
+    "episodes": 1,
+    "fwd63": -8.06,
+    "hit63": 0,
+    "fwd126": -1.12,
+    "fwd252": 13.08,
+    "crash10": 100
+   }
+  }
+ ],
+ "all": [
+  {
+   "params": {
+    "peak": "收盘在历史新高 1% 以内",
+    "vix_le": null,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 24.3,
+    "episodes": 47,
+    "fwd63": 1.96,
+    "hit63": 73,
+    "fwd126": 4.94,
+    "fwd252": 11.3,
+    "crash10": 16
+   },
+   "train": {
+    "share": 18.1,
+    "episodes": 30,
+    "fwd63": 2.37,
+    "hit63": 74,
+    "fwd126": 5.49,
+    "fwd252": 12.77,
+    "crash10": 9
+   },
+   "valid": {
+    "share": 35.8,
+    "episodes": 15,
+    "fwd63": 1.52,
+    "hit63": 73,
+    "fwd126": 4.12,
+    "fwd252": 8.82,
+    "crash10": 26
+   },
+   "test": {
+    "share": 44.2,
+    "episodes": 3,
+    "fwd63": 1.62,
+    "hit63": 69,
+    "fwd126": 5.47,
+    "fwd252": 15.95,
+    "crash10": 15
+   }
+  },
+  {
+   "params": {
+    "peak": "收盘在历史新高 1% 以内",
+    "vix_le": 12,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 4.7,
+    "episodes": 19,
+    "fwd63": 2.77,
+    "hit63": 78,
+    "fwd126": 5.94,
+    "fwd252": 11.17,
+    "crash10": 3
+   },
+   "train": {
+    "share": 3.0,
+    "episodes": 12,
+    "fwd63": 3.1,
+    "hit63": 76,
+    "fwd126": 5.95,
+    "fwd252": 12.41,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 9.9,
+    "episodes": 7,
+    "fwd63": 2.52,
+    "hit63": 80,
+    "fwd126": 5.93,
+    "fwd252": 10.22,
+    "crash10": 6
+   },
+   "test": {
+    "share": 0.0,
+    "episodes": 0
+   }
+  },
+  {
+   "params": {
+    "peak": "收盘在历史新高 1% 以内",
+    "vix_le": 13,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 9.3,
+    "episodes": 27,
+    "fwd63": 2.15,
+    "hit63": 76,
+    "fwd126": 5.62,
+    "fwd252": 11.5,
+    "crash10": 11
+   },
+   "train": {
+    "share": 6.7,
+    "episodes": 15,
+    "fwd63": 3.36,
+    "hit63": 82,
+    "fwd126": 6.41,
+    "fwd252": 12.71,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 17.5,
+    "episodes": 11,
+    "fwd63": 1.0,
+    "hit63": 69,
+    "fwd126": 4.86,
+    "fwd252": 10.31,
+    "crash10": 21
+   },
+   "test": {
+    "share": 0.2,
+    "episodes": 1,
+    "fwd63": -8.06,
+    "hit63": 0,
+    "fwd126": -1.12,
+    "fwd252": 13.08,
+    "crash10": 100
+   }
+  },
+  {
+   "params": {
+    "peak": "收盘在历史新高 1% 以内",
+    "vix_le": 14,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 12.5,
+    "episodes": 26,
+    "fwd63": 1.98,
+    "hit63": 75,
+    "fwd126": 5.41,
+    "fwd252": 11.29,
+    "crash10": 13
+   },
+   "train": {
+    "share": 9.4,
+    "episodes": 14,
+    "fwd63": 3.17,
+    "hit63": 82,
+    "fwd126": 6.29,
+    "fwd252": 12.2,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 22.4,
+    "episodes": 11,
+    "fwd63": 0.91,
+    "hit63": 69,
+    "fwd126": 4.57,
+    "fwd252": 10.31,
+    "crash10": 26
+   },
+   "test": {
+    "share": 2.2,
+    "episodes": 2,
+    "fwd63": -6.98,
+    "hit63": 0,
+    "fwd126": 1.2,
+    "fwd252": 12.58,
+    "crash10": 73
+   }
+  },
+  {
+   "params": {
+    "peak": "收盘在历史新高 1% 以内",
+    "vix_le": 15,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 14.4,
+    "episodes": 34,
+    "fwd63": 1.86,
+    "hit63": 74,
+    "fwd126": 5.28,
+    "fwd252": 11.38,
+    "crash10": 14
+   },
+   "train": {
+    "share": 10.7,
+    "episodes": 18,
+    "fwd63": 3.07,
+    "hit63": 81,
+    "fwd126": 6.27,
+    "fwd252": 12.23,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 24.6,
+    "episodes": 13,
+    "fwd63": 0.86,
+    "hit63": 70,
+    "fwd126": 4.25,
+    "fwd252": 10.26,
+    "crash10": 28
+   },
+   "test": {
+    "share": 9.5,
+    "episodes": 4,
+    "fwd63": -2.85,
+    "hit63": 27,
+    "fwd126": 4.27,
+    "fwd252": 15.45,
+    "crash10": 39
+   }
+  },
+  {
+   "params": {
+    "peak": "收盘在历史新高 1% 以内",
+    "vix_le": 16,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 16.3,
+    "episodes": 38,
+    "fwd63": 1.77,
+    "hit63": 73,
+    "fwd126": 5.17,
+    "fwd252": 11.28,
+    "crash10": 14
+   },
+   "train": {
+    "share": 11.8,
+    "episodes": 19,
+    "fwd63": 3.05,
+    "hit63": 80,
+    "fwd126": 6.17,
+    "fwd252": 12.4,
+    "crash10": 1
+   },
+   "valid": {
+    "share": 26.4,
+    "episodes": 16,
+    "fwd63": 0.74,
+    "hit63": 69,
+    "fwd126": 4.11,
+    "fwd252": 9.62,
+    "crash10": 28
+   },
+   "test": {
+    "share": 22.4,
+    "episodes": 4,
+    "fwd63": -0.88,
+    "hit63": 45,
+    "fwd126": 4.54,
+    "fwd252": 15.54,
+    "crash10": 31
+   }
+  },
+  {
+   "params": {
+    "peak": "收盘创历史新高（当天）",
+    "vix_le": null,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 8.5,
+    "episodes": 61,
+    "fwd63": 1.95,
+    "hit63": 72,
+    "fwd126": 4.98,
+    "fwd252": 11.99,
+    "crash10": 16
+   },
+   "train": {
+    "share": 6.7,
+    "episodes": 38,
+    "fwd63": 2.55,
+    "hit63": 73,
+    "fwd126": 5.87,
+    "fwd252": 14.26,
+    "crash10": 10
+   },
+   "valid": {
+    "share": 12.1,
+    "episodes": 17,
+    "fwd63": 1.05,
+    "hit63": 71,
+    "fwd126": 3.91,
+    "fwd252": 8.24,
+    "crash10": 24
+   },
+   "test": {
+    "share": 14.1,
+    "episodes": 7,
+    "fwd63": 2.24,
+    "hit63": 77,
+    "fwd126": 4.14,
+    "fwd252": 16.44,
+    "crash10": 10
+   }
+  },
+  {
+   "params": {
+    "peak": "收盘创历史新高（当天）",
+    "vix_le": 12,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 1.8,
+    "episodes": 17,
+    "fwd63": 3.13,
+    "hit63": 77,
+    "fwd126": 6.41,
+    "fwd252": 11.42,
+    "crash10": 4
+   },
+   "train": {
+    "share": 1.3,
+    "episodes": 10,
+    "fwd63": 4.29,
+    "hit63": 80,
+    "fwd126": 7.95,
+    "fwd252": 14.48,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 3.4,
+    "episodes": 7,
+    "fwd63": 2.03,
+    "hit63": 73,
+    "fwd126": 4.96,
+    "fwd252": 8.53,
+    "crash10": 7
+   },
+   "test": {
+    "share": 0.0,
+    "episodes": 0
+   }
+  },
+  {
+   "params": {
+    "peak": "收盘创历史新高（当天）",
+    "vix_le": 13,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 3.4,
+    "episodes": 29,
+    "fwd63": 2.19,
+    "hit63": 75,
+    "fwd126": 5.86,
+    "fwd252": 12.24,
+    "crash10": 11
+   },
+   "train": {
+    "share": 2.6,
+    "episodes": 16,
+    "fwd63": 4.06,
+    "hit63": 86,
+    "fwd126": 7.64,
+    "fwd252": 14.67,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 6.2,
+    "episodes": 12,
+    "fwd63": 0.29,
+    "hit63": 65,
+    "fwd126": 4.03,
+    "fwd252": 9.69,
+    "crash10": 23
+   },
+   "test": {
+    "share": 0.2,
+    "episodes": 1,
+    "fwd63": -8.06,
+    "hit63": 0,
+    "fwd126": -1.12,
+    "fwd252": 13.08,
+    "crash10": 100
+   }
+  },
+  {
+   "params": {
+    "peak": "收盘创历史新高（当天）",
+    "vix_le": 14,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 4.3,
+    "episodes": 35,
+    "fwd63": 1.94,
+    "hit63": 75,
+    "fwd126": 5.73,
+    "fwd252": 12.12,
+    "crash10": 12
+   },
+   "train": {
+    "share": 3.3,
+    "episodes": 21,
+    "fwd63": 3.7,
+    "hit63": 84,
+    "fwd126": 7.3,
+    "fwd252": 13.8,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 7.3,
+    "episodes": 13,
+    "fwd63": 0.21,
+    "hit63": 66,
+    "fwd126": 4.1,
+    "fwd252": 10.19,
+    "crash10": 24
+   },
+   "test": {
+    "share": 1.2,
+    "episodes": 2,
+    "fwd63": -6.65,
+    "hit63": 0,
+    "fwd126": 1.45,
+    "fwd252": 13.13,
+    "crash10": 67
+   }
+  },
+  {
+   "params": {
+    "peak": "收盘创历史新高（当天）",
+    "vix_le": 15,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 4.8,
+    "episodes": 39,
+    "fwd63": 1.87,
+    "hit63": 73,
+    "fwd126": 5.7,
+    "fwd252": 12.31,
+    "crash10": 12
+   },
+   "train": {
+    "share": 3.7,
+    "episodes": 23,
+    "fwd63": 3.54,
+    "hit63": 82,
+    "fwd126": 7.19,
+    "fwd252": 13.95,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 7.8,
+    "episodes": 13,
+    "fwd63": 0.15,
+    "hit63": 67,
+    "fwd126": 4.02,
+    "fwd252": 10.13,
+    "crash10": 25
+   },
+   "test": {
+    "share": 3.6,
+    "episodes": 4,
+    "fwd63": -0.94,
+    "hit63": 39,
+    "fwd126": 4.72,
+    "fwd252": 16.62,
+    "crash10": 25
+   }
+  },
+  {
+   "params": {
+    "peak": "收盘创历史新高（当天）",
+    "vix_le": 16,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 5.5,
+    "episodes": 49,
+    "fwd63": 1.81,
+    "hit63": 72,
+    "fwd126": 5.42,
+    "fwd252": 12.03,
+    "crash10": 13
+   },
+   "train": {
+    "share": 4.1,
+    "episodes": 25,
+    "fwd63": 3.47,
+    "hit63": 79,
+    "fwd126": 7.03,
+    "fwd252": 14.34,
+    "crash10": 1
+   },
+   "valid": {
+    "share": 8.7,
+    "episodes": 17,
+    "fwd63": 0.04,
+    "hit63": 66,
+    "fwd126": 3.71,
+    "fwd252": 8.8,
+    "crash10": 25
+   },
+   "test": {
+    "share": 7.3,
+    "episodes": 8,
+    "fwd63": 0.52,
+    "hit63": 58,
+    "fwd126": 3.96,
+    "fwd252": 16.04,
+    "crash10": 21
+   }
+  },
+  {
+   "params": {
+    "peak": "20 日均线创历史新高",
+    "vix_le": null,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 22.8,
+    "episodes": 57,
+    "fwd63": 1.96,
+    "hit63": 72,
+    "fwd126": 5.22,
+    "fwd252": 12.09,
+    "crash10": 16
+   },
+   "train": {
+    "share": 17.8,
+    "episodes": 34,
+    "fwd63": 2.56,
+    "hit63": 72,
+    "fwd126": 5.85,
+    "fwd252": 13.69,
+    "crash10": 8
+   },
+   "valid": {
+    "share": 32.1,
+    "episodes": 17,
+    "fwd63": 1.22,
+    "hit63": 71,
+    "fwd126": 4.45,
+    "fwd252": 9.32,
+    "crash10": 27
+   },
+   "test": {
+    "share": 39.0,
+    "episodes": 7,
+    "fwd63": 1.53,
+    "hit63": 70,
+    "fwd126": 4.7,
+    "fwd252": 15.93,
+    "crash10": 11
+   }
+  },
+  {
+   "params": {
+    "peak": "20 日均线创历史新高",
+    "vix_le": 12,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 4.0,
+    "episodes": 17,
+    "fwd63": 2.57,
+    "hit63": 77,
+    "fwd126": 5.66,
+    "fwd252": 11.02,
+    "crash10": 4
+   },
+   "train": {
+    "share": 2.6,
+    "episodes": 10,
+    "fwd63": 3.06,
+    "hit63": 75,
+    "fwd126": 6.03,
+    "fwd252": 12.83,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 8.6,
+    "episodes": 7,
+    "fwd63": 2.2,
+    "hit63": 78,
+    "fwd126": 5.38,
+    "fwd252": 9.65,
+    "crash10": 7
+   },
+   "test": {
+    "share": 0.0,
+    "episodes": 0
+   }
+  },
+  {
+   "params": {
+    "peak": "20 日均线创历史新高",
+    "vix_le": 13,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 7.8,
+    "episodes": 27,
+    "fwd63": 1.99,
+    "hit63": 74,
+    "fwd126": 5.76,
+    "fwd252": 11.92,
+    "crash10": 11
+   },
+   "train": {
+    "share": 5.9,
+    "episodes": 14,
+    "fwd63": 3.5,
+    "hit63": 82,
+    "fwd126": 6.9,
+    "fwd252": 13.53,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 14.2,
+    "episodes": 12,
+    "fwd63": 0.45,
+    "hit63": 67,
+    "fwd126": 4.58,
+    "fwd252": 10.23,
+    "crash10": 21
+   },
+   "test": {
+    "share": 0.2,
+    "episodes": 1,
+    "fwd63": -8.06,
+    "hit63": 0,
+    "fwd126": -1.12,
+    "fwd252": 13.08,
+    "crash10": 100
+   }
+  },
+  {
+   "params": {
+    "peak": "20 日均线创历史新高",
+    "vix_le": 14,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 10.4,
+    "episodes": 29,
+    "fwd63": 1.75,
+    "hit63": 73,
+    "fwd126": 5.67,
+    "fwd252": 11.71,
+    "crash10": 12
+   },
+   "train": {
+    "share": 8.1,
+    "episodes": 15,
+    "fwd63": 3.34,
+    "hit63": 81,
+    "fwd126": 6.8,
+    "fwd252": 13.0,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 18.0,
+    "episodes": 13,
+    "fwd63": 0.15,
+    "hit63": 65,
+    "fwd126": 4.5,
+    "fwd252": 10.22,
+    "crash10": 25
+   },
+   "test": {
+    "share": 2.2,
+    "episodes": 2,
+    "fwd63": -6.98,
+    "hit63": 0,
+    "fwd126": 1.2,
+    "fwd252": 12.58,
+    "crash10": 73
+   }
+  },
+  {
+   "params": {
+    "peak": "20 日均线创历史新高",
+    "vix_le": 15,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 12.3,
+    "episodes": 36,
+    "fwd63": 1.52,
+    "hit63": 71,
+    "fwd126": 5.59,
+    "fwd252": 11.75,
+    "crash10": 14
+   },
+   "train": {
+    "share": 9.3,
+    "episodes": 19,
+    "fwd63": 3.16,
+    "hit63": 79,
+    "fwd126": 6.7,
+    "fwd252": 12.97,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 20.5,
+    "episodes": 13,
+    "fwd63": -0.0,
+    "hit63": 65,
+    "fwd126": 4.39,
+    "fwd252": 10.16,
+    "crash10": 28
+   },
+   "test": {
+    "share": 8.7,
+    "episodes": 5,
+    "fwd63": -2.63,
+    "hit63": 27,
+    "fwd126": 4.51,
+    "fwd252": 15.6,
+    "crash10": 33
+   }
+  },
+  {
+   "params": {
+    "peak": "20 日均线创历史新高",
+    "vix_le": 16,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 13.9,
+    "episodes": 42,
+    "fwd63": 1.46,
+    "hit63": 70,
+    "fwd126": 5.46,
+    "fwd252": 11.83,
+    "crash10": 15
+   },
+   "train": {
+    "share": 10.2,
+    "episodes": 19,
+    "fwd63": 3.08,
+    "hit63": 78,
+    "fwd126": 6.57,
+    "fwd252": 13.15,
+    "crash10": 1
+   },
+   "valid": {
+    "share": 22.0,
+    "episodes": 17,
+    "fwd63": -0.08,
+    "hit63": 64,
+    "fwd126": 4.27,
+    "fwd252": 9.88,
+    "crash10": 29
+   },
+   "test": {
+    "share": 18.8,
+    "episodes": 7,
+    "fwd63": -0.6,
+    "hit63": 46,
+    "fwd126": 4.6,
+    "fwd252": 16.01,
+    "crash10": 24
+   }
+  },
+  {
+   "params": {
+    "peak": "52 周新高 1% 以内",
+    "vix_le": null,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 31.9,
+    "episodes": 61,
+    "fwd63": 1.8,
+    "hit63": 70,
+    "fwd126": 4.6,
+    "fwd252": 10.84,
+    "crash10": 15
+   },
+   "train": {
+    "share": 28.5,
+    "episodes": 43,
+    "fwd63": 1.93,
+    "hit63": 69,
+    "fwd126": 4.57,
+    "fwd252": 11.05,
+    "crash10": 10
+   },
+   "valid": {
+    "share": 38.1,
+    "episodes": 16,
+    "fwd63": 1.61,
+    "hit63": 72,
+    "fwd126": 4.49,
+    "fwd252": 9.83,
+    "crash10": 25
+   },
+   "test": {
+    "share": 44.2,
+    "episodes": 3,
+    "fwd63": 1.62,
+    "hit63": 69,
+    "fwd126": 5.47,
+    "fwd252": 15.95,
+    "crash10": 15
+   }
+  },
+  {
+   "params": {
+    "peak": "52 周新高 1% 以内",
+    "vix_le": 12,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 7.0,
+    "episodes": 26,
+    "fwd63": 2.14,
+    "hit63": 71,
+    "fwd126": 5.22,
+    "fwd252": 9.65,
+    "crash10": 2
+   },
+   "train": {
+    "share": 6.4,
+    "episodes": 19,
+    "fwd63": 1.9,
+    "hit63": 66,
+    "fwd126": 4.78,
+    "fwd252": 9.3,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 9.9,
+    "episodes": 7,
+    "fwd63": 2.52,
+    "hit63": 80,
+    "fwd126": 5.93,
+    "fwd252": 10.22,
+    "crash10": 6
+   },
+   "test": {
+    "share": 0.0,
+    "episodes": 0
+   }
+  },
+  {
+   "params": {
+    "peak": "52 周新高 1% 以内",
+    "vix_le": 13,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 12.5,
+    "episodes": 33,
+    "fwd63": 2.03,
+    "hit63": 72,
+    "fwd126": 5.33,
+    "fwd252": 10.64,
+    "crash10": 8
+   },
+   "train": {
+    "share": 11.2,
+    "episodes": 20,
+    "fwd63": 2.49,
+    "hit63": 73,
+    "fwd126": 5.39,
+    "fwd252": 10.36,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 18.2,
+    "episodes": 12,
+    "fwd63": 1.36,
+    "hit63": 70,
+    "fwd126": 5.27,
+    "fwd252": 11.06,
+    "crash10": 20
+   },
+   "test": {
+    "share": 0.2,
+    "episodes": 1,
+    "fwd63": -8.06,
+    "hit63": 0,
+    "fwd126": -1.12,
+    "fwd252": 13.08,
+    "crash10": 100
+   }
+  },
+  {
+   "params": {
+    "peak": "52 周新高 1% 以内",
+    "vix_le": 14,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 16.5,
+    "episodes": 35,
+    "fwd63": 1.92,
+    "hit63": 72,
+    "fwd126": 5.3,
+    "fwd252": 10.9,
+    "crash10": 10
+   },
+   "train": {
+    "share": 14.6,
+    "episodes": 21,
+    "fwd63": 2.56,
+    "hit63": 74,
+    "fwd126": 5.51,
+    "fwd252": 10.47,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 24.3,
+    "episodes": 13,
+    "fwd63": 1.11,
+    "hit63": 69,
+    "fwd126": 5.06,
+    "fwd252": 11.53,
+    "crash10": 24
+   },
+   "test": {
+    "share": 2.2,
+    "episodes": 2,
+    "fwd63": -6.98,
+    "hit63": 0,
+    "fwd126": 1.2,
+    "fwd252": 12.58,
+    "crash10": 73
+   }
+  },
+  {
+   "params": {
+    "peak": "52 周新高 1% 以内",
+    "vix_le": 15,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 18.9,
+    "episodes": 45,
+    "fwd63": 1.76,
+    "hit63": 70,
+    "fwd126": 5.17,
+    "fwd252": 11.07,
+    "crash10": 11
+   },
+   "train": {
+    "share": 16.5,
+    "episodes": 28,
+    "fwd63": 2.41,
+    "hit63": 72,
+    "fwd126": 5.46,
+    "fwd252": 10.66,
+    "crash10": 0
+   },
+   "valid": {
+    "share": 26.8,
+    "episodes": 14,
+    "fwd63": 1.04,
+    "hit63": 69,
+    "fwd126": 4.77,
+    "fwd252": 11.54,
+    "crash10": 26
+   },
+   "test": {
+    "share": 9.5,
+    "episodes": 4,
+    "fwd63": -2.85,
+    "hit63": 27,
+    "fwd126": 4.27,
+    "fwd252": 15.45,
+    "crash10": 39
+   }
+  },
+  {
+   "params": {
+    "peak": "52 周新高 1% 以内",
+    "vix_le": 16,
+    "gap_ge": null,
+    "bad_ge": null
+   },
+   "all": {
+    "share": 21.5,
+    "episodes": 51,
+    "fwd63": 1.58,
+    "hit63": 68,
+    "fwd126": 4.93,
+    "fwd252": 10.96,
+    "crash10": 12
+   },
+   "train": {
+    "share": 18.6,
+    "episodes": 31,
+    "fwd63": 2.2,
+    "hit63": 70,
+    "fwd126": 5.15,
+    "fwd252": 10.74,
+    "crash10": 2
+   },
+   "valid": {
+    "share": 28.7,
+    "episodes": 17,
+    "fwd63": 0.92,
+    "hit63": 69,
+    "fwd126": 4.61,
+    "fwd252": 10.91,
+    "crash10": 26
+   },
+   "test": {
+    "share": 22.4,
+    "episodes": 4,
+    "fwd63": -0.88,
+    "hit63": 45,
+    "fwd126": 4.54,
+    "fwd252": 15.54,
+    "crash10": 31
+   }
+  }
+ ]
+}
