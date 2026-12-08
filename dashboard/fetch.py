@@ -9,13 +9,15 @@ import csv
 import datetime as dt
 import io
 import json
+import os
 import re
 import time
 
 import requests
 
-UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
-                    "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Accept-Language": "en-US,en;q=0.9"}
 TIMEOUT = (10, 40)  # (连接超时, 读取超时) 秒
 
 # FRED（Federal Reserve Economic Data，圣路易斯联储经济数据库）序列代码
@@ -61,10 +63,10 @@ FRED_SERIES = {
 }
 
 
-def _get(url, **kw):
+def _get(url, attempts=2, **kw):
     last = None
     kw.setdefault("headers", UA)
-    for attempt in range(2):
+    for attempt in range(attempts):
         t0 = time.time()
         try:
             r = requests.get(url, timeout=TIMEOUT, **kw)
@@ -78,18 +80,27 @@ def _get(url, **kw):
 
 
 def fetch_fred(series_id: str, start: str) -> list[tuple[str, float]]:
-    """用 FRED 的公开 CSV 下载地址（不需要 API 密钥）。返回 [(日期, 数值)]，去掉空值。"""
-    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}&cosd={start}"
-    text = _get(url).text
-    rows = list(csv.reader(io.StringIO(text)))
+    """FRED 数据。有 FRED_API_KEY（免费注册）时用官方 API；否则试公开 CSV 地址
+    （GitHub 服务器的 IP 常被这个地址拒绝）。返回 [(日期, 数值)]，去掉空值。"""
+    key = os.environ.get("FRED_API_KEY", "").strip()
     out = []
-    for row in rows[1:]:
-        if len(row) < 2:
-            continue
-        try:
-            out.append((row[0], float(row[1])))
-        except ValueError:
-            continue  # "." 表示当天无数据
+    if key:
+        j = _get("https://api.stlouisfed.org/fred/series/observations",
+                 params={"series_id": series_id, "api_key": key, "file_type": "json",
+                         "observation_start": start}).json()
+        for o in j.get("observations", []):
+            try:
+                out.append((o["date"], float(o["value"])))
+            except (KeyError, ValueError):
+                continue  # "." 表示当天无数据
+    else:
+        url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}&cosd={start}"
+        text = _get(url, attempts=1).text
+        for row in list(csv.reader(io.StringIO(text)))[1:]:
+            try:
+                out.append((row[0], float(row[1])))
+            except (IndexError, ValueError):
+                continue
     if not out:
         raise ValueError(f"{series_id} 没有数据")
     return out
@@ -165,13 +176,29 @@ def fetch_aaii() -> list[dict]:
 def fetch_all() -> dict:
     start10 = (dt.date.today() - dt.timedelta(days=365 * 6)).isoformat()
     raw = {"fred": {}, "errors": {}, "fetched_at": dt.datetime.utcnow().isoformat() + "Z"}
+    # 每日行情优先用雅虎财经（GitHub 服务器可以访问），FRED 作后备
+    yahoo_as_fred = {"SP500": "^GSPC", "VIXCLS": "^VIX", "VXVCLS": "^VIX3M"}
+    for sid, sym in yahoo_as_fred.items():
+        try:
+            raw["fred"][sid] = fetch_yahoo(sym, "6y")
+            print(f"Yahoo {sym} -> {sid}: {len(raw['fred'][sid])} 条", flush=True)
+        except Exception as e:  # noqa: BLE001
+            raw["errors"][f"yahoo:{sym}"] = str(e)[:200]
+    consecutive_fail = 0
     for sid in FRED_SERIES:
+        if sid in raw["fred"]:
+            continue
+        if consecutive_fail >= 3:
+            raw["errors"][f"FRED:{sid}"] = "FRED 连续失败，跳过（需要设置 FRED_API_KEY）"
+            continue
         t0 = time.time()
         try:
             raw["fred"][sid] = fetch_fred(sid, start10)
             print(f"FRED {sid}: {len(raw['fred'][sid])} 条，{time.time() - t0:.1f}s", flush=True)
+            consecutive_fail = 0
         except Exception as e:  # noqa: BLE001
             raw["errors"][f"FRED:{sid}"] = str(e)[:200]
+            consecutive_fail += 1
     for key, fn in [
         ("auctions", fetch_auctions),
         ("cnn", fetch_cnn_fear_greed),
