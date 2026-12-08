@@ -1,0 +1,189 @@
+"""数据抓取：从免费公开数据源拉取原始数据。
+
+每个数据源单独 try/except，一个源失败不影响其他源；失败信息记录在 errors 里，
+网页上会显示"数据缺失"。不需要任何 API 密钥。
+"""
+from __future__ import annotations
+
+import csv
+import datetime as dt
+import io
+import json
+import re
+import time
+
+import requests
+
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                    "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
+TIMEOUT = 30
+
+# FRED（Federal Reserve Economic Data，圣路易斯联储经济数据库）序列代码
+FRED_SERIES = {
+    # 第 1 灯 就业
+    "SAHMREALTIME": "萨姆规则（实时）",
+    "PAYEMS": "非农就业人数",
+    "ICSA": "初请失业金人数",
+    # 第 2 灯 通胀
+    "CPIAUCSL": "CPI",
+    "PCEPILFE": "核心 PCE",
+    # 第 3 灯 企业采购（ISM 不在 FRED，用地区联储制造业调查替代）
+    "GACDFSA066MSFRBPHI": "费城联储制造业指数",
+    "NOCDFSA066MSFRBPHI": "费城联储新订单",
+    "GACDISA066MSFRBNY": "纽约联储帝国制造业指数",
+    # 第 4 灯 实体需求
+    "IPG2211S": "电力生产指数",
+    "UMCSENT": "密歇根消费者信心",
+    "MICH": "密歇根 1 年通胀预期",
+    # 第 5 灯 长期利率
+    "DGS10": "10 年期美债收益率",
+    "DGS30": "30 年期美债收益率",
+    "DGS20": "20 年期美债收益率",
+    "DFII10": "10 年期实际利率",
+    "THREEFYTP10": "10 年期限溢价",
+    # 第 7 灯 信用与曲线
+    "BAMLH0A0HYM2": "高收益债利差",
+    "T10Y3M": "10 年减 3 个月利差",
+    # 第 8 灯 股市趋势
+    "SP500": "标普 500",
+    # 第 9 灯 情绪
+    "VIXCLS": "VIX",
+    "VXVCLS": "VIX3M",
+    # 海外
+    "DEXCHUS": "美元兑人民币",
+    "DEXJPUS": "美元兑日元",
+    "IRLTLT01ITM156N": "意大利 10 年期国债",
+    "IRLTLT01DEM156N": "德国 10 年期国债",
+    "IRLTLT01JPM156N": "日本 10 年期国债",
+    # 临时事件
+    "DCOILWTICO": "WTI 原油",
+    "USEPUINDXD": "经济政策不确定性指数",
+}
+
+
+def _get(url, **kw):
+    last = None
+    for attempt in range(3):
+        try:
+            r = requests.get(url, headers=UA, timeout=TIMEOUT, **kw)
+            r.raise_for_status()
+            return r
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(2 * (attempt + 1))
+    raise last
+
+
+def fetch_fred(series_id: str, start: str) -> list[tuple[str, float]]:
+    """用 FRED 的公开 CSV 下载地址（不需要 API 密钥）。返回 [(日期, 数值)]，去掉空值。"""
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}&cosd={start}"
+    text = _get(url).text
+    rows = list(csv.reader(io.StringIO(text)))
+    out = []
+    for row in rows[1:]:
+        if len(row) < 2:
+            continue
+        try:
+            out.append((row[0], float(row[1])))
+        except ValueError:
+            continue  # "." 表示当天无数据
+    if not out:
+        raise ValueError(f"{series_id} 没有数据")
+    return out
+
+
+def fetch_auctions() -> list[dict]:
+    """美国财政部 Fiscal Data：国债拍卖结果（只取 10/20/30 年期附息债）。"""
+    url = ("https://api.fiscaldata.treasury.gov/services/api/fiscal_service/"
+           "v1/accounting/od/auctions_query")
+    params = {
+        "filter": "security_type:in:(Note,Bond)",
+        "sort": "-auction_date",
+        "page[size]": "250",
+    }
+    data = _get(url, params=params).json()["data"]
+    return data
+
+
+def fetch_yahoo(symbol: str, rng: str = "2y") -> list[tuple[str, float]]:
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}"
+    j = _get(url, params={"range": rng, "interval": "1d"}).json()
+    res = j["chart"]["result"][0]
+    ts = res["timestamp"]
+    closes = res["indicators"]["quote"][0]["close"]
+    out = []
+    for t, c in zip(ts, closes):
+        if c is None:
+            continue
+        d = dt.datetime.utcfromtimestamp(t).strftime("%Y-%m-%d")
+        out.append((d, float(c)))
+    return out
+
+
+def fetch_cnn_fear_greed() -> dict:
+    url = "https://production.dataviz.cnn.io/index/fearandgreed/graphdata"
+    r = requests.get(url, timeout=TIMEOUT, headers={
+        **UA, "Referer": "https://edition.cnn.com/", "Origin": "https://edition.cnn.com",
+        "Accept": "application/json"})
+    r.raise_for_status()
+    j = r.json()
+    fg = j["fear_and_greed"]
+    out = {"score": float(fg["score"]), "rating": fg.get("rating"),
+           "timestamp": fg.get("timestamp")}
+    pc = j.get("put_call_options", {}).get("data") or []
+    if pc:
+        out["put_call"] = [(dt.datetime.utcfromtimestamp(p["x"] / 1000).strftime("%Y-%m-%d"),
+                            float(p["y"])) for p in pc[-60:]]
+    return out
+
+
+def fetch_aaii() -> list[dict]:
+    """AAII（American Association of Individual Investors，美国个人投资者协会）
+    每周情绪调查，抓取官网公开表格。网站常有反爬，失败时使用 manual_inputs.json。"""
+    url = "https://www.aaii.com/sentimentsurvey/sent_results"
+    html = _get(url).text
+    rows = re.findall(
+        r"<tr[^>]*>\s*<td[^>]*>\s*([A-Za-z]+ \d{1,2})\s*</td>\s*"
+        r"<td[^>]*>\s*([\d.]+)%\s*</td>\s*<td[^>]*>\s*([\d.]+)%\s*</td>\s*"
+        r"<td[^>]*>\s*([\d.]+)%\s*</td>", html)
+    if not rows:
+        raise ValueError("AAII 页面格式变化或被拦截")
+    out = []
+    today = dt.date.today()
+    for label, bull, neu, bear in rows[:12]:
+        d = dt.datetime.strptime(f"{label} {today.year}", "%B %d %Y").date()
+        if d > today + dt.timedelta(days=1):
+            d = d.replace(year=today.year - 1)
+        out.append({"date": d.isoformat(), "bull": float(bull), "neutral": float(neu),
+                    "bear": float(bear), "spread": round(float(bull) - float(bear), 1)})
+    return out
+
+
+def fetch_all() -> dict:
+    start10 = (dt.date.today() - dt.timedelta(days=365 * 6)).isoformat()
+    raw = {"fred": {}, "errors": {}, "fetched_at": dt.datetime.utcnow().isoformat() + "Z"}
+    for sid in FRED_SERIES:
+        try:
+            raw["fred"][sid] = fetch_fred(sid, start10)
+        except Exception as e:  # noqa: BLE001
+            raw["errors"][f"FRED:{sid}"] = str(e)[:200]
+    for key, fn in [
+        ("auctions", fetch_auctions),
+        ("cnn", fetch_cnn_fear_greed),
+        ("aaii", fetch_aaii),
+    ]:
+        try:
+            raw[key] = fn()
+        except Exception as e:  # noqa: BLE001
+            raw["errors"][key] = str(e)[:200]
+    raw["yahoo"] = {}
+    for sym in ["RSP", "SPY", "^MOVE"]:
+        try:
+            raw["yahoo"][sym] = fetch_yahoo(sym)
+        except Exception as e:  # noqa: BLE001
+            raw["errors"][f"yahoo:{sym}"] = str(e)[:200]
+    return raw
+
+
+if __name__ == "__main__":
+    print(json.dumps(fetch_all(), ensure_ascii=False)[:2000])

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>市场健康红绿灯</title>
+<style>
+:root{
+  --bg:#f6f6f4; --card:#ffffff; --ink:#1a1a1a; --ink2:#555; --ink3:#888;
+  --line:#e7e7e7; --axis:#c2c2c2; --ring:rgba(11,11,11,.10);
+  --good:#0aac23; --warn:#fbb315; --crit:#dc3c3d; --none:#b8b8b8;
+  --good-bg:#e9f7ec; --warn-bg:#fff6e0; --crit-bg:#fdeceb; --none-bg:#f0f0f0;
+  --s1:#2a6fdb; --s2:#e07b39;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#111; --card:#191919; --ink:#eee; --ink2:#bbb; --ink3:#888;
+  --line:#303030; --axis:#474747; --ring:rgba(255,255,255,.10);
+  --good-bg:#14301a; --warn-bg:#3a2e10; --crit-bg:#3b1716; --none-bg:#262626;
+  --s1:#6ea0ff; --s2:#f0a06a;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:24px;margin:0 0 2px}
+h2{font-size:18px;margin:32px 0 12px}
+.sub{color:var(--ink3);font-size:13px}
+.card{background:var(--card);border:1px solid var(--ring);border-radius:12px;padding:16px}
+.hero{display:grid;grid-template-columns:1fr 1.2fr 1.6fr;gap:14px;margin-top:16px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+.big{font-size:44px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.label{font-size:13px;color:var(--ink2);margin-bottom:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill .dot{width:10px;height:10px;border-radius:50%}
+.c0{background:var(--good-bg)} .c0 .dot{background:var(--good)}
+.c1{background:var(--warn-bg)} .c1 .dot{background:var(--warn)}
+.c2{background:var(--crit-bg)} .c2 .dot{background:var(--crit)}
+.cn{background:var(--none-bg)} .cn .dot{background:var(--none)}
+.scale{position:relative;height:10px;border-radius:5px;margin:14px 0 6px;
+  background:linear-gradient(90deg,var(--good) 0 35%,var(--warn) 35% 65%,var(--crit) 65% 100%)}
+.thermo{background:linear-gradient(90deg,#3b6fd8,#8fb0e8 30%,#cfcfcf 50%,#f2b36b 70%,#e0603a)}
+.marker{position:absolute;top:-5px;width:4px;height:20px;background:var(--ink);border-radius:2px;transform:translateX(-2px)}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--ink3)}
+.matrix{width:100%;border-collapse:separate;border-spacing:3px;font-size:12.5px;margin-top:6px}
+.matrix th{font-weight:600;color:var(--ink2);font-size:12px;padding:2px 4px;text-align:center}
+.matrix td{padding:6px;border-radius:6px;background:var(--none-bg);color:var(--ink2);vertical-align:top}
+.matrix td.on{outline:3px solid var(--ink);color:var(--ink);font-weight:600}
+.matrix td.buy{background:#e6eefc} .matrix td.sell{background:#fbe9e3}
+@media (prefers-color-scheme: dark){.matrix td.buy{background:#1b2a44}.matrix td.sell{background:#3a221a}}
+.action{font-size:18px;font-weight:700;margin:4px 0 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.lamp h3{margin:0;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lamp .en{color:var(--ink3);font-weight:400;font-size:12.5px}
+.lamp .meta{font-size:12px;color:var(--ink3);margin:2px 0 8px}
+.comp{border-top:1px solid var(--line);padding:7px 0}
+.comp .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.comp .nm{font-size:13px;color:var(--ink2)}
+.comp .val{font-size:14px;font-weight:600;margin-top:1px;font-variant-numeric:tabular-nums}
+.comp .rule{font-size:11.5px;color:var(--ink3)}
+.chart{position:relative;margin-top:8px}
+.chart svg{display:block;width:100%;height:110px;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--ring);border-radius:6px;
+  padding:3px 7px;font-size:12px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.12);display:none;z-index:5}
+.note{font-size:11.5px;color:var(--ink3);margin-top:4px}
+.legend{font-size:12px;color:var(--ink2);display:flex;gap:12px;margin-top:4px}
+.legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:4px}
+.sig{display:flex;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:13.5px}
+.sig b{min-width:42px}
+.ok{color:#006c10} .no{color:var(--ink3)}
+@media (prefers-color-scheme: dark){.ok{color:#53c556}}
+.banner{border-radius:10px;padding:10px 14px;margin-top:12px;font-size:14px}
+table.lst{width:100%;border-collapse:collapse;font-size:13px}
+table.lst td,table.lst th{border-top:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+details summary{cursor:pointer;color:var(--ink2)}
+.foot{font-size:12px;color:var(--ink3);margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const D = /*__DATA__*/null;
+const CN = {0:"绿",1:"黄",2:"红"}, MEAN = {0:"健康",1:"观察",2:"警告"};
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pill = (c, text) => {
+  const k = (c===null||c===undefined) ? "n" : c;
+  const t = text ?? (k==="n" ? "数据缺失" : `${CN[c]}灯 · ${MEAN[c]}`);
+  return `<span class="pill c${k}"><span class="dot"></span>${esc(t)}</span>`;
+};
+const COLS = {panic:"恐慌", neutral:"中性", optimism:"过度乐观"};
+const MATRIX = {
+  "0":{panic:["积极补仓，分 3 批","buy"],neutral:["按计划定投或持有","hold"],optimism:["持有，不追高","hold"]},
+  "1":{panic:["小幅补仓（计划量的 1/3）","buy"],neutral:["持有，暂停加仓","hold"],optimism:["适度减仓，做再平衡","sell"]},
+  "2":{panic:["分批补仓：先 1/4，见顶信号 ≥2 条再加 1/4","buy"],neutral:["减仓到防守仓位","sell"],optimism:["明显减仓","sell"]},
+};
+
+function chart(el, pts, opt={}){
+  // pts: [[date, v1, v2?], ...]
+  if(!pts || pts.length<2){ el.innerHTML = '<div class="note">暂无图表数据</div>'; return; }
+  const W=600, H=110, P={l:38,r:8,t:8,b:18};
+  const ys = pts.flatMap(p => p.slice(1).filter(v => v!==null && v!==undefined));
+  let lo=Math.min(...ys), hi=Math.max(...ys);
+  if(opt.bar) lo=Math.min(lo, ...ys) * 0.97;
+  if(hi===lo){hi+=1;lo-=1}
+  const pad=(hi-lo)*0.08; lo-=pad; hi+=pad;
+  const x = i => P.l + i*(W-P.l-P.r)/(pts.length-1);
+  const y = v => P.t + (hi-v)*(H-P.t-P.b)/(hi-lo);
+  const fmtv = v => Math.abs(v)>=1000 ? v.toLocaleString("en-US",{maximumFractionDigits:0}) : (+v).toFixed(2);
+  let s = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">`;
+  for(const g of [lo+pad, (lo+hi)/2, hi-pad]){
+    s += `<line x1="${P.l}" x2="${W-P.r}" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
+    s += `<text x="${P.l-4}" y="${y(g)+4}" font-size="10" text-anchor="end" fill="var(--ink3)">${fmtv(g)}</text>`;
+  }
+  if(opt.zero && lo<0 && hi>0) s += `<line x1="${P.l}" x2="${W-P.r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--axis)" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>`;
+  if(opt.bar){
+    const bw = Math.max(2, (W-P.l-P.r)/pts.length - 3);
+    pts.forEach((p,i)=>{ const yy=y(p[1]); s += `<rect x="${x(i)-bw/2}" y="${yy}" width="${bw}" height="${H-P.b-yy}" rx="2" fill="var(--s1)"/>`; });
+  } else {
+    const n = pts[0].length-1;
+    for(let k=1;k<=n;k++){
+      const d = pts.map((p,i)=> p[k]==null ? "" : `${i===0?"M":"L"}${x(i).toFixed(1)},${y(p[k]).toFixed(1)}`).join("");
+      s += `<path d="${d}" fill="none" stroke="var(--s${k})" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`;
+    }
+  }
+  s += `<text x="${P.l}" y="${H-3}" font-size="10" fill="var(--ink3)">${pts[0][0]}</text>`;
+  s += `<text x="${W-P.r}" y="${H-3}" font-size="10" text-anchor="end" fill="var(--ink3)">${pts[pts.length-1][0]}</text>`;
+  s += `<line class="xh" y1="${P.t}" y2="${H-P.b}" stroke="var(--ink3)" stroke-width="1" vector-effect="non-scaling-stroke" style="display:none"/>`;
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="transparent" class="hit"/></svg><div class="tip"></div>`;
+  el.innerHTML = s;
+  const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), xh = el.querySelector(".xh");
+  const names = opt.names || ["数值"];
+  const move = ev => {
+    const r = svg.getBoundingClientRect();
+    const cx = ((ev.touches?ev.touches[0].clientX:ev.clientX) - r.left) / r.width * W;
+    let i = Math.round((cx-P.l)/(W-P.l-P.r)*(pts.length-1)); i=Math.max(0,Math.min(pts.length-1,i));
+    const p = pts[i];
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.style.display="";
+    tip.innerHTML = `${p[0]}<br>` + p.slice(1).map((v,k)=>`${names[k]||""} <b>${v==null?"—":fmtv(v)}${opt.unit||""}</b>`).join("<br>");
+    tip.style.display="block";
+    const px = x(i)/W*r.width;
+    tip.style.left = Math.min(r.width-tip.offsetWidth, Math.max(0, px - tip.offsetWidth/2)) + "px";
+    tip.style.top = "-6px";
+  };
+  svg.addEventListener("mousemove", move); svg.addEventListener("touchmove", move, {passive:true});
+  svg.addEventListener("mouseleave", ()=>{ tip.style.display="none"; xh.style.display="none"; });
+}
+
+function compHTML(c, showColor=true){
+  return `<div class="comp"><div class="top"><div><div class="nm">${esc(c.name)}</div>
+    <div class="val">${esc(c.display)}</div></div>${showColor ? pill(c.color, c.color==null?"缺":CN[c.color]) : ""}</div>
+    <div class="rule">${esc(c.rule)}${c.date ? ` · 数据日期 ${esc(c.date)}` : ""}</div></div>`;
+}
+
+function render(){
+  const app = document.getElementById("app");
+  if(!D){ app.innerHTML = "没有数据"; return; }
+  const s = D.sentiment, ov = D.overall;
+  const scorePos = D.risk_score==null ? 0 : Math.min(100, D.risk_score/2*100);
+  const tPos = s.temperature==null ? 50 : s.temperature;
+  const tLab = s.temperature==null ? "—" : s.temperature<20?"极度恐慌":s.temperature<40?"恐慌":s.temperature<=60?"中性":s.temperature<=80?"乐观":"极度乐观";
+  let mx = `<table class="matrix"><tr><th>基本面＼情绪</th><th>恐慌</th><th>中性</th><th>过度乐观</th></tr>`;
+  for(const r of ["0","1","2"]){
+    mx += `<tr><th>${pill(+r, CN[r])}</th>`;
+    for(const c of ["panic","neutral","optimism"]){
+      const [t,k] = MATRIX[r][c]; const on = (String(ov)===r && s.column===c);
+      mx += `<td class="${k} ${on?"on":""}">${on?"▶ ":""}${esc(t)}</td>`;
+    }
+    mx += `</tr>`;
+  }
+  mx += `</table>`;
+
+  let h = `<h1>市场健康红绿灯</h1>
+  <div class="sub">数据更新：${esc(D.generated_at)}（每天自动更新）· 9 灯版 · 只供参考，不构成投资建议</div>
+  <div class="hero">
+    <div class="card"><div class="label">总体风险分（Risk Score，0–2，越高越危险）</div>
+      <div style="display:flex;align-items:baseline;gap:12px"><div class="big">${D.risk_score ?? "—"}</div>${pill(ov)}</div>
+      <div class="scale"><div class="marker" style="left:${scorePos}%"></div></div>
+      <div class="ticks"><span>0</span><span>0.7</span><span>1.3</span><span>2</span></div>
+      <div class="note">8 盏基本面灯按权重加权（绿 0 / 黄 1 / 红 2）${D.event_on?`；临时事件触发，已加 0.2（未加时 ${D.base_score}）`:""}。${D.missing.length?`缺数据的灯：${esc(D.missing.join("、"))}，未计入。`:""}</div>
+    </div>
+    <div class="card"><div class="label">情绪温度计（Sentiment Thermometer，0 恐慌 – 100 贪婪）</div>
+      <div style="display:flex;align-items:baseline;gap:12px"><div class="big">${s.temperature ?? "—"}</div><b>${tLab}</b></div>
+      <div class="scale thermo"><div class="marker" style="left:${tPos}%"></div></div>
+      <div class="ticks"><span>极度恐慌</span><span>中性</span><span>极度乐观</span></div>
+      <div class="note">行为矩阵所用的情绪列：<b>${COLS[s.column]}</b>${s.reasons.length?`（${esc(s.reasons.join("；"))}）`:"（VIX 13–30 且 AAII 差值 −20 至 +30）"}</div>
+    </div>
+    <div class="card"><div class="label">今日行为建议（逆向矩阵：越恐慌越补，越乐观越收）</div>
+      <div class="action">${esc(D.action)}</div>${mx}
+    </div>
+  </div>`;
+
+  if(ov===2 && s.column==="panic"){
+    h += `<div class="banner c2">基本面红灯 + 市场恐慌：“恐慌见顶”信号已满足 <b>${D.panic_signals_met}</b> / ${D.panic_signals.length} 条。满足任意 2 条后，再加计划量的 1/4。</div>`;
+  }
+  if(D.reminders.length || D.event_on){
+    h += `<div class="banner c1">${D.event_on?"<b>临时事件风险开关已触发</b>。":""}${D.reminders.map(esc).join("<br>")}</div>`;
+  }
+
+  h += `<h2>8 盏基本面风险灯</h2><div class="grid">`;
+  D.lamps.forEach((l,i)=>{
+    h += `<div class="card lamp"><h3><span>${l.num}. ${esc(l.name)} <span class="en">${esc(l.name_en)}</span></span>${pill(l.color)}</h3>
+      <div class="meta">${esc(l.layer)} · 权重 ${l.weight}</div>
+      ${l.components.length ? l.components.map(c=>compHTML(c)).join("") : '<div class="comp"><div class="nm">本次没有拿到数据</div></div>'}
+      <div class="chart" id="ch${i}"></div>
+      ${l.chart_kind==="price_ma" ? `<div class="legend"><span><i style="background:var(--s1)"></i>标普 500</span><span><i style="background:var(--s2)"></i>150 日均线</span></div>` : ""}
+      <div class="note">${esc(l.note)}</div></div>`;
+  });
+  h += `</div>`;
+
+  h += `<h2>9. 情绪温度计（单独一条轴，不计入风险分）</h2><div class="grid">
+    <div class="card lamp">${s.components.map(c=>compHTML(c,false)).join("") || "暂无数据"}</div>
+    <div class="card lamp"><div class="label">VIX 恐慌指数（近一年）</div><div class="chart" id="chv"></div>
+      <div class="note">VIX &gt; 30 为恐慌，&gt; 40 为极度恐慌；&lt; 13 为过度乐观。</div></div>
+    <div class="card lamp"><div class="label">“恐慌见顶”信号（基本面红灯时用来决定第二批补仓）</div>
+      ${D.panic_signals.map(g=>`<div class="sig"><b class="${g.on?"ok":"no"}">${g.on?"✓ 满足":"○ 未满足"}</b><div>${esc(g.name)}<div class="rule">${esc(g.detail)}</div></div></div>`).join("")}
+    </div></div>`;
+
+  h += `<h2>海外与临时事件（修正项）</h2><div class="grid">`;
+  for(const k of ["china","europe","japan"]){
+    const r = D.regions[k];
+    h += `<div class="card lamp"><h3><span>${esc(r.name)}</span>${pill(r.color)}</h3><div class="meta">权重 ${r.weight}，只在红灯时计入风险分</div>
+      ${r.components.map(c=>compHTML(c)).join("") || '<div class="comp"><div class="nm">暂无数据</div></div>'}</div>`;
+  }
+  h += `<div class="card lamp"><h3><span>临时事件风险开关</span>${pill(D.event_on?1:0, D.event_on?"已触发 +0.2":"未触发")}</h3>
+    <div class="meta">任一触发，风险分 +0.2</div>
+    ${D.events.map(e=>`<div class="comp"><div class="top"><div><div class="nm">${esc(e.name)}</div><div class="val">${esc(e.display)}</div></div>${pill(e.on?1:0, e.on?"触发":"正常")}</div><div class="rule">${esc(e.rule)} · 数据日期 ${esc(e.date)}</div></div>`).join("")}
+    <div class="note">地缘政治风险指数（GPR）暂未自动接入。</div></div></div>`;
+
+  h += `<h2>风险分历史</h2><div class="card"><div class="chart" id="chh"></div>
+    <div class="note">从仪表盘上线开始每天记录一个点。0.7 以下绿，0.7–1.3 黄，1.3 以上红。</div></div>`;
+
+  h += `<h2>怎么用这个仪表盘</h2><div class="card" style="font-size:14px">
+    <p><b>先看右上角的行为建议</b>，它由“总体风险分”（基本面）和“情绪列”交叉决定。基本面决定<b>力度</b>，情绪决定<b>方向</b>：越恐慌越倾向补仓，越乐观越倾向不追高或减仓。</p>
+    <p><b>单个红灯不等于要卖出。</b>每个指标都有误报，要看多个灯是否同时变红。经济类指标每月才更新一次，是“慢变量”；债市和股市每天都变，是“快变量”。</p>
+    <details><summary>缩写与术语对照</summary><table class="lst">
+      <tr><td>FRED</td><td>Federal Reserve Economic Data，圣路易斯联储经济数据库（主要数据来源）</td></tr>
+      <tr><td>NFP</td><td>Nonfarm Payrolls，非农就业人数</td></tr>
+      <tr><td>CPI / PCE</td><td>Consumer Price Index 消费者物价指数 / Personal Consumption Expenditures 个人消费支出物价指数</td></tr>
+      <tr><td>PMI / ISM</td><td>Purchasing Managers' Index 采购经理人指数 / Institute for Supply Management 美国供应管理协会</td></tr>
+      <tr><td>TIPS</td><td>Treasury Inflation-Protected Securities，通胀保值国债，其收益率即“实际利率”</td></tr>
+      <tr><td>HY OAS</td><td>High Yield Option-Adjusted Spread，高收益债（垃圾债）期权调整利差</td></tr>
+      <tr><td>VIX / VIX3M</td><td>CBOE Volatility Index，芝加哥期权交易所波动率指数（30 天 / 3 个月）</td></tr>
+      <tr><td>AAII</td><td>American Association of Individual Investors，美国个人投资者协会情绪调查</td></tr>
+      <tr><td>MOVE</td><td>Merrill Lynch Option Volatility Estimate，美债波动率指数</td></tr>
+      <tr><td>FOMC</td><td>Federal Open Market Committee，联邦公开市场委员会（美联储议息会议）</td></tr>
+      <tr><td>WTI / EPU</td><td>West Texas Intermediate 美国基准原油 / Economic Policy Uncertainty 经济政策不确定性指数</td></tr>
+      <tr><td>基点（bp）</td><td>basis point，1 个基点 = 0.01 个百分点</td></tr>
+    </table></details></div>`;
+
+  const errs = Object.entries(D.errors||{});
+  h += `<div class="foot">${errs.length?`<details><summary>本次有 ${errs.length} 个数据源抓取失败（相关指标显示“缺”）</summary><table class="lst">${errs.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table></details>`:"本次所有数据源抓取成功。"}
+    数据来源：FRED、美国财政部 Fiscal Data、AAII、CNN、雅虎财经。阈值来自调研报告的经验值，尚未回测。</div>`;
+  app.innerHTML = h;
+
+  D.lamps.forEach((l,i)=>{
+    const el = document.getElementById("ch"+i);
+    if(l.chart_kind==="price_ma") chart(el, l.chart, {names:["标普 500","150 日均线"]});
+    else if(l.chart_kind==="bar") chart(el, l.chart, {bar:true, names:["投标倍数"]});
+    else chart(el, l.chart, {zero:true});
+  });
+  chart(document.getElementById("chv"), s.chart, {names:["VIX"]});
+  chart(document.getElementById("chh"), (D.history||[]).filter(x=>x.risk_score!=null).map(x=>[x.date, x.risk_score]), {names:["风险分"]});
+}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "_说明": "可选的手动录入项。自动抓不到的数据在这里填，留空（null 或 []）就用自动数据/替代口径。日期格式 YYYY-MM-DD。ISM 超过 45 天自动失效。",
+  "ism_manufacturing": {"date": null, "pmi": null, "new_orders": null, "prices": null},
+  "ism_services": {"date": null, "pmi": null},
+  "china_nbs_pmi": [],
+  "euro_pmi": {"date": null, "value": null},
+  "aaii": []
+}
