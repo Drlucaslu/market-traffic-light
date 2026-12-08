@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08 04:49 UTC",
+ "generated_at": "2026-12-08 04:55 UTC",
  "as_of": "2026-12-08",
  "lamps": [
   {
@@ -4927,6 +4927,16 @@
    "name": "趋势破位：标普跌破 150 日均线",
    "on": true,
    "detail": "偏离均线 -4.3%"
+  },
+  {
+   "name": "高位：标普 20 日均线创历史新高",
+   "on": false,
+   "detail": "距历史最高 -5.0%"
+  },
+  {
+   "name": "过度乐观：VIX ≤ 15",
+   "on": false,
+   "detail": "现在 23.3"
   }
  ],
  "fund_bad": false,
