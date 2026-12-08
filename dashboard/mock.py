@@ -74,7 +74,7 @@ def make_raw():
         "DGS2": _daily(4.0, 1400, 0.03, seed=50),
         "DFF": _daily(4.3, 1400, 0.0, seed=51),
         "WALCL": _weekly(6.8e6, 300, 2e4, seed=52),
-        "WTREGEN": _weekly(800, 300, 30, seed=53),
+        "WTREGEN": _weekly(8e5, 300, 3e4, seed=53),
         "RRPONTSYD": _daily(200, 1400, 5, seed=54, lo=0),
         "DCOILWTICO": _daily(75, 1400, 1.2, 0, seed=32, lo=40),
         "USEPUINDXD": _daily(150, 1400, 20, 0, seed=33, lo=30),

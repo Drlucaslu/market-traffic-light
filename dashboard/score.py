@@ -633,7 +633,8 @@ def policy_liquidity(f):
     if w and t and r:
         def net(d):
             a, b, c = _asof(w, d), _asof(t, d), _asof(r, d)
-            return None if None in (a, b, c) else a / 1000 - b - c  # 十亿美元
+            # WALCL、WTREGEN 单位是百万美元，RRPONTSYD 是十亿美元；统一成十亿美元
+            return None if None in (a, b, c) else a / 1000 - b / 1000 - c
         dates = [d for d, _ in w][-80:]
         chart = [[d, round(net(d) / 1000, 3)] for d in dates if net(d) is not None]  # 万亿美元
         if len(chart) > 13:
