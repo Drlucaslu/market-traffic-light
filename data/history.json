@@ -1,18 +1,18 @@
 [
  {
   "date": "2026-12-08",
-  "risk_score": 1.52,
+  "risk_score": 1.48,
   "overall": 2,
   "column": "neutral",
   "temperature": 44,
   "lamps": {
-   "jobs": null,
-   "inflation": null,
-   "pmi": null,
-   "demand": null,
+   "jobs": 1,
+   "inflation": 2,
+   "pmi": 1,
+   "demand": 2,
    "rates": 2,
    "auction": 2,
-   "credit": null,
+   "credit": 0,
    "trend": 1
   }
  }
