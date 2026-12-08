@@ -33,7 +33,8 @@ def pill(c, text=None):
 def build(d: dict) -> tuple[str, str]:
     e = html.escape
     ov = d.get("overall")
-    subject = f"【市场红绿灯】{CN[ov]}灯 · {d.get('state', '')} · {d.get('action', '')[:24]}"
+    subject = (f"【市场红绿灯】买入{CN[ov]}灯 · 状况{CN[d.get('cond_color')]}灯 · "
+               f"{d.get('action', '')[:20]}")
     checks = "".join(
         f'<tr><td style="padding:4px 8px 4px 0;color:{"#006c10" if c["on"] else "#888"}">{"✓" if c["on"] else "○"}</td>'
         f'<td style="padding:4px 0">{e(c["name"])}<br><span style="color:#888;font-size:12px">{e(c["detail"])}</span></td></tr>'
@@ -53,8 +54,10 @@ def build(d: dict) -> tuple[str, str]:
 <h2 style="margin:0 0 4px">市场健康红绿灯 · 每日摘要</h2>
 <div style="color:#888;font-size:12.5px">数据更新：{e(d.get('generated_at', ''))} · 只供参考，不构成投资建议</div>
 <div style="margin:14px 0;padding:14px;border-radius:10px;background:{BG[ov]}">
-  <div style="font-size:13px;color:#555">今日信号灯（补仓时机）</div>
-  <div style="font-size:20px;font-weight:700;margin:4px 0"><span style="color:{FG[ov]}">●</span> {CN[ov]}灯 · {e(d.get('state', ''))}</div>
+  <div style="font-size:13px;color:#555">① 买入信号灯（看情绪）</div>
+  <div style="font-size:20px;font-weight:700;margin:4px 0"><span style="color:{FG[ov]}">●</span> {e(d.get('state', ''))}</div>
+  <div style="font-size:13px;color:#555;margin-top:6px">② 市场状况灯（看基本面和趋势）</div>
+  <div style="font-size:17px;font-weight:700;margin:4px 0"><span style="color:{FG[d.get('cond_color')]}">●</span> {e(d.get('cond_state', ''))}</div>
   <div style="font-size:16px;font-weight:600">建议：{e(d.get('action', ''))}</div>
 </div>
 <table style="border-collapse:collapse;font-size:13.5px">{checks}</table>

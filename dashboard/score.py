@@ -766,65 +766,91 @@ def macro_flags(f):
 
 
 def market_state(f, ts):
+    """两套灯（2026-12-08 第五版，按用户要求拆分）：
+    买入信号灯（看情绪和价格位置）：绿 = 恐慌 + 打折；红 = 高位 + 过度乐观；黄 = 其他。
+    市场状况灯（看基本面和趋势）：红 = 基本面差 + 跌破 150 日均线；绿 = 基本面不差 + 在均线上方且均线向上；黄 = 其他。
+    操作建议 = 买入信号灯决定方向，市场状况灯决定力度。"""
     vix = f.get("VIXCLS", [])
     v = vix[-1][1] if vix else None
     dd = ts["dd"] if ts else None
     gap = ts["gap"] if ts else None
+    slope = ts["slope"] if ts else None
     flags = macro_flags(f)
     nbad = sum(1 for x in flags if x["on"])
     bad = nbad >= BAD_K
     panic = v is not None and v >= GREEN_VIX
+    strong = v is not None and v >= STRONG_VIX and dd is not None and dd <= STRONG_DD
     discount = dd is not None and dd <= GREEN_DD
     hot = gap is not None and v is not None and gap >= HOT_GAP and v <= HOT_VIX
     broken = gap is not None and gap < 0
+    rising = gap is not None and gap > 0 and slope is not None and slope > 0
     sp = [x for _, x in f.get("SP500", [])]
     ma20 = [mean(sp[i - 19:i + 1]) for i in range(19, len(sp))] if len(sp) > 40 else []
     ma20_ath = bool(ma20) and ma20[-1] >= max(ma20) - 1e-9
     ma20_gap = (ma20[-1] / max(ma20) - 1) * 100 if ma20 else None
     euphoric = v is not None and v <= EUPH_VIX
-    checks = [
+
+    buy_checks = [
         {"name": f"恐慌：VIX ≥ {GREEN_VIX}（≥ {STRONG_VIX} 为强烈恐慌）", "on": panic,
          "detail": "—" if v is None else f"现在 {v:.1f}"},
         {"name": f"打折：标普距 52 周高点回撤 ≥ {-GREEN_DD}%（≥ {-STRONG_DD}% 为深度打折）", "on": discount,
          "detail": "—" if dd is None else f"现在 {dd:+.1f}%"},
-        {"name": f"基本面差：6 个恶化信号中亮了 ≥ {BAD_K} 个", "on": bad,
-         "detail": f"亮了 {nbad} 个" + (f"：{'、'.join(x['name'].split('（')[0] for x in flags if x['on'])}" if nbad else "")},
-        {"name": "趋势破位：标普跌破 150 日均线", "on": broken,
-         "detail": "—" if gap is None else f"偏离均线 {gap:+.1f}%"},
         {"name": "高位：标普 20 日均线创历史新高", "on": ma20_ath,
          "detail": "—" if ma20_gap is None else ("正在创新高" if ma20_ath else f"距历史最高 {ma20_gap:+.1f}%")},
         {"name": f"过度乐观：VIX ≤ {EUPH_VIX}", "on": euphoric, "detail": "—" if v is None else f"现在 {v:.1f}"},
     ]
-    res = {"checks": checks, "bad": bad, "nbad": nbad, "macro_flags": flags}
+    cond_checks = [
+        {"name": f"基本面差：6 个恶化信号中亮了 ≥ {BAD_K} 个", "on": bad,
+         "detail": f"亮了 {nbad} 个" + (f"：{'、'.join(x['name'].split('（')[0] for x in flags if x['on'])}" if nbad else "")},
+        {"name": "趋势破位：标普跌破 150 日均线", "on": broken,
+         "detail": "—" if gap is None else f"偏离均线 {gap:+.1f}%"},
+        {"name": "趋势向上：在 150 日均线上方且均线上升", "on": rising,
+         "detail": "—" if slope is None else f"均线 20 日变化 {slope:+.2f}%"},
+    ]
+    res = {"buy_checks": buy_checks, "cond_checks": cond_checks, "checks": buy_checks + cond_checks,
+           "bad": bad, "nbad": nbad, "macro_flags": flags}
     if v is None or dd is None:
-        return {**res, "color": None, "state": "数据不足", "action": "数据不足", "kind": "hold"}
+        return {**res, "color": None, "state": "数据不足", "cond_color": None, "cond_state": "数据不足",
+                "action": "数据不足", "kind": "hold"}
+
+    # 买入信号灯
     if panic and discount:
-        if not bad and v >= STRONG_VIX and dd <= STRONG_DD:
-            return {**res, "color": G, "state": "强绿：深度恐慌 + 深度打折，基本面不差",
-                    "action": "积极补仓，分 3 批，每批计划量的 1/3（历史上 3 个月后平均 +11%，9 成上涨）",
-                    "kind": "buy"}
-        if not bad:
-            return {**res, "color": G, "state": "绿灯：恐慌 + 打折，基本面不差",
-                    "action": "补仓计划量的 1/2，分 2 批（历史上 3 个月后平均 +6.5%，约 77% 上涨）", "kind": "buy"}
-        return {**res, "color": G, "state": "浅绿：恐慌 + 打折，但基本面差",
-                "action": "试探性补仓：先投计划量的 1/4，满足任意两条“恐慌见顶”信号后再加 1/4", "kind": "buy"}
-    if ma20_ath and euphoric:
-        if bad:
-            return {**res, "color": R, "state": "红灯：高位 + 过度乐观 + 基本面差",
-                    "action": "暂停加仓，不追高；把超配部分减到目标仓位下限，留现金等下一次恐慌", "kind": "sell"}
-        return {**res, "color": R, "state": "红灯：高位 + 过度乐观",
-                "action": "暂停加仓，不追高；超出目标仓位的部分可以再平衡（不是清仓）", "kind": "sell"}
-    if bad and broken and v < RED_VIX:
-        return {**res, "color": Y, "state": "黄灯：破位警示（基本面差 + 跌破均线 + 还没恐慌）",
-                "action": "暂停加仓；仓位偏重可降到目标下限。等 VIX ≥ 25 的恐慌出现再分批补",
-                "kind": "wait"}
-    if hot:
-        return {**res, "color": Y, "state": "黄灯：过热", "action": "持有，不追高；仓位超出目标时可再平衡",
-                "kind": "hold"}
-    if bad:
-        return {**res, "color": Y, "state": "黄灯：基本面差但趋势未破",
-                "action": "按计划定投，不额外加码；若跌破 150 日均线会转红灯", "kind": "hold"}
-    return {**res, "color": Y, "state": "黄灯：正常", "action": "按计划定投或持有", "kind": "hold"}
+        buy, buy_state = G, ("强绿：深度恐慌 + 深度打折" if strong else "绿灯：恐慌 + 打折")
+    elif ma20_ath and euphoric:
+        buy, buy_state = R, "红灯：高位 + 过度乐观"
+    else:
+        buy, buy_state = Y, ("黄灯：过热" if hot else "黄灯：打折但不恐慌" if discount else "黄灯：正常")
+    # 市场状况灯
+    if bad and broken:
+        cond, cond_state = R, "红灯：基本面差 + 趋势破位"
+    elif not bad and rising:
+        cond, cond_state = G, "绿灯：基本面不差 + 趋势向上"
+    else:
+        cond, cond_state = Y, ("黄灯：基本面差但趋势未破" if bad else "黄灯：趋势走平或偏弱" if not rising else "黄灯")
+
+    # 操作建议：买入灯定方向，状况灯定力度
+    if buy == G:
+        if cond == R or bad:
+            action = "试探性补仓：先投计划量的 1/4，满足任意两条“恐慌见顶”信号后再加 1/4（基本面差，历史上之后可能还会再跌）"
+        elif strong:
+            action = "积极补仓，分 3 批，每批计划量的 1/3（历史上 3 个月后平均 +11%，9 成上涨）"
+        else:
+            action = "补仓计划量的 1/2，分 2 批（历史上 3 个月后平均 +6.5%，约 77% 上涨）"
+        kind = "buy"
+    elif buy == R:
+        if cond == R or bad:
+            action, kind = "暂停加仓；把超配部分减到目标仓位下限，留现金等下一次恐慌", "sell"
+        else:
+            action, kind = "暂停加仓、不追高；超出目标仓位的部分可以再平衡（不是清仓）", "sell"
+    else:
+        if cond == R and v < RED_VIX:
+            action, kind = "暂停加仓；仓位偏重可降到目标下限，等 VIX ≥ 25 的恐慌出现再分批补（历史上这阶段下跌风险最高）", "wait"
+        elif hot:
+            action, kind = "持有，不追高；仓位超出目标时可再平衡", "hold"
+        else:
+            action, kind = "按计划定投或持有", "hold"
+    return {**res, "color": buy, "state": buy_state, "cond_color": cond, "cond_state": cond_state,
+            "action": action, "kind": kind}
 
 
 def compute(raw: dict, manual: dict, aaii_hist: list, today: dt.date | None = None) -> dict:
@@ -906,6 +932,10 @@ def compute(raw: dict, manual: dict, aaii_hist: list, today: dt.date | None = No
         "overall": ms["color"],
         "state": ms["state"],
         "state_checks": ms["checks"],
+        "buy_checks": ms["buy_checks"],
+        "cond_checks": ms["cond_checks"],
+        "cond_color": ms["cond_color"],
+        "cond_state": ms["cond_state"],
         "fund_bad": ms["bad"],
         "macro_flags": ms["macro_flags"],
         "nbad": ms["nbad"],

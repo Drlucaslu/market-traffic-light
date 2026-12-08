@@ -157,36 +157,41 @@ function render(){
   const scorePos = D.risk_score==null ? 0 : Math.min(100, D.risk_score/2*100);
   const tPos = s.temperature==null ? 50 : s.temperature;
   const tLab = s.temperature==null ? "—" : s.temperature<20?"极度恐慌":s.temperature<40?"恐慌":s.temperature<=60?"中性":s.temperature<=80?"乐观":"极度乐观";
-  const chk = (D.state_checks||[]).map(g=>`<div class="sig"><b class="${g.on?"ok":"no"}">${g.on?"✓ 是":"○ 否"}</b><div>${esc(g.name)}<div class="rule">${esc(g.detail)}</div></div></div>`).join("");
-  const rules = [
-    [0,"恐慌 + 打折：VIX ≥ 25 且回撤 ≥ 7%","基本面不差：补 1/2（VIX ≥ 30 且回撤 ≥ 10% 时分 3 批积极补）｜基本面差：先 1/4，见顶信号 ≥2 条再加"],
-    [1,"其他情况；其中“破位警示”= 基本面差 + 跌破 150 日均线 + VIX < 25","按计划定投；破位警示时暂停加仓，偏重可降到目标下限"],
-    [2,"高位 + 过度乐观：20 日均线创历史新高 且 VIX ≤ 15","暂停加仓、不追高，超配部分再平衡（基本面差时减到目标下限）"],
-  ];
-  const mx = `<table class="matrix"><tr><th>灯</th><th>条件</th><th>做法</th></tr>${rules.map(([c,cond,act])=>`<tr><th>${pill(c, CN[c])}</th><td class="${ov===c?"on":""}">${ov===c?"▶ ":""}${esc(cond)}</td><td class="${ov===c?"on":""}">${esc(act)}</td></tr>`).join("")}</table>`;
+  const chkHTML = arr => (arr||[]).map(g=>`<div class="sig"><b class="${g.on?"ok":"no"}">${g.on?"✓ 是":"○ 否"}</b><div>${esc(g.name)}<div class="rule">${esc(g.detail)}</div></div></div>`).join("");
+  const cv = D.cond_color;
+  const M = {
+    "0":{"0":"补 1/2；强绿时分 3 批积极补","1":"补 1/2（基本面差时先 1/4）","2":"先 1/4，见顶信号 ≥2 条再加 1/4"},
+    "1":{"0":"按计划定投","1":"按计划定投；过热不追高","2":"暂停加仓，偏重降到目标下限"},
+    "2":{"0":"不追高，超配部分再平衡","1":"不追高，超配再平衡（基本面差时减到下限）","2":"减到目标仓位下限，留现金"},
+  };
+  let mx = `<table class="matrix"><tr><th>买入灯＼状况灯</th><th>${pill(0,"绿")}</th><th>${pill(1,"黄")}</th><th>${pill(2,"红")}</th></tr>`;
+  for(const r of ["0","1","2"]){
+    mx += `<tr><th>${pill(+r, CN[r])}</th>`;
+    for(const c of ["0","1","2"]){ const on = String(ov)===r && String(cv)===c; mx += `<td class="${r==="0"?"buy":r==="2"?"sell":""} ${on?"on":""}">${on?"▶ ":""}${esc(M[r][c])}</td>`; }
+    mx += `</tr>`;
+  }
+  mx += `</table>`;
 
   let h = `<h1>市场健康红绿灯</h1>
   <div class="sub">数据更新：${esc(D.generated_at)}（每天自动更新）· 只供参考，不构成投资建议 · <a href="backtest.html" style="color:var(--s1)">查看过去两年回测 →</a></div>
   <div class="hero">
-    <div class="card"><div class="label">今日信号灯（补仓时机）</div>
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">${pill(ov, ov==null?"数据缺失":`${CN[ov]}灯`)}<div class="action" style="margin:0">${esc(D.state)}</div></div>
-      ${chk}
-      <details style="margin-top:8px"><summary style="font-size:13px">6 个基本面恶化信号（亮了 ${D.nbad ?? 0} 个）</summary>
-        ${(D.macro_flags||[]).map(g=>`<div class="sig"><b class="${g.on?"ok":"no"}" style="${g.on?"color:var(--crit)":""}">${g.on?"● 亮":"○ 无"}</b><div>${esc(g.name)}<div class="rule">${esc(g.detail)}</div></div></div>`).join("")}
-      </details>
-      <div class="note">规则用 1990 年以来的数据做参数搜索选出，详见回测页。</div>
-    </div>
-    <div class="card"><div class="label">情绪温度计（Sentiment Thermometer，0 恐慌 – 100 贪婪）</div>
-      <div style="display:flex;align-items:baseline;gap:12px"><div class="big">${s.temperature ?? "—"}</div><b>${tLab}</b></div>
+    <div class="card"><div class="label">① 买入信号灯（看情绪：恐慌时买，乐观时不追）</div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">${pill(ov, ov==null?"数据缺失":`${CN[ov]}灯`)}<b>${esc(D.state)}</b></div>
+      ${chkHTML(D.buy_checks)}
+      <div class="label" style="margin-top:12px">情绪温度计（0 恐慌 – 100 贪婪）：<b style="font-size:18px">${s.temperature ?? "—"}</b> ${tLab}</div>
       <div class="scale thermo"><div class="marker" style="left:${tPos}%"></div></div>
-      <div class="ticks"><span>极度恐慌</span><span>中性</span><span>极度乐观</span></div>
-      <div class="note">来源：${esc(s.temp_source||"")}。${s.composite!=null?`自制综合分（VIX、VIX 期限结构、AAII 平均）为 ${s.composite}，只作对照。`:""}情绪只用来理解市场，信号灯用的是 VIX 本身。</div>
-      <div class="label" style="margin-top:14px">基本面背景分（Risk Score，0–2，越高越差）</div>
-      <div style="display:flex;align-items:baseline;gap:10px"><div class="big" style="font-size:30px">${D.risk_score ?? "—"}</div>${pill(D.risk_color)}</div>
-      <div class="scale"><div class="marker" style="left:${scorePos}%"></div></div>
-      <div class="note">9 盏基本面灯加权${D.event_on?`（含临时事件 +0.2，未加时 ${D.base_score}）`:""}。回测显示它不适合单独择时，只作背景参考，不直接决定操作。</div>
+      <div class="note">来源：${esc(s.temp_source||"")}。绿灯 = VIX ≥ 25 且回撤 ≥ 7%；红灯 = 20 日均线创历史新高且 VIX ≤ 15。</div>
     </div>
-    <div class="card"><div class="label">今日行动建议</div>
+    <div class="card"><div class="label">② 市场状况灯（看基本面和趋势）</div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">${pill(cv, cv==null?"数据缺失":`${CN[cv]}灯`)}<b>${esc(D.cond_state||"")}</b></div>
+      ${chkHTML(D.cond_checks)}
+      <details style="margin-top:6px"><summary style="font-size:13px">6 个基本面恶化信号（亮了 ${D.nbad ?? 0} 个）</summary>
+        ${(D.macro_flags||[]).map(g=>`<div class="sig"><b class="no" style="${g.on?"color:var(--crit)":""}">${g.on?"● 亮":"○ 无"}</b><div>${esc(g.name)}<div class="rule">${esc(g.detail)}</div></div></div>`).join("")}
+      </details>
+      <div class="label" style="margin-top:12px">9 灯基本面背景分：<b style="font-size:18px">${D.risk_score ?? "—"}</b> ${pill(D.risk_color)}</div>
+      <div class="note">背景分只作参考${D.event_on?`（含临时事件 +0.2，未加时 ${D.base_score}）`:""}。</div>
+    </div>
+    <div class="card"><div class="label">③ 今日操作建议（买入灯定方向，状况灯定力度）</div>
       <div class="action">${esc(D.action)}</div>${mx}
     </div>
   </div>`;
@@ -243,7 +248,7 @@ function render(){
     <div class="note">从仪表盘上线开始每天记录一个点。0.7 以下绿，0.7–1.3 黄，1.3 以上红。</div></div>`;
 
   h += `<h2>怎么用这个仪表盘</h2><div class="card" style="font-size:14px">
-    <p><b>先看左上角的信号灯和右上角的行动建议。</b>绿灯在“恐慌 + 打折”时亮，是历史上最好的补仓时机；6 个基本面恶化信号决定补仓的<b>力度</b>；红灯是“高位 + 过度乐观”，提醒不追高、做再平衡；黄灯里的“破位警示”（基本面差 + 跌破均线 + 还没恐慌）是历史上下跌风险最高的阶段。9 盏基本面灯和背景分帮你理解经济处在什么位置，但回测显示它们不适合单独用来择时。</p>
+    <p><b>两套灯：</b>①“买入信号灯”看情绪，回答“现在是不是好的买点”；②“市场状况灯”看基本面和趋势，回答“经济和市场健不健康”。③ 操作建议由两者交叉得出：买入灯定方向，状况灯定力度。</p><p>绿灯在“恐慌 + 打折”时亮，是历史上最好的补仓时机；6 个基本面恶化信号决定补仓的<b>力度</b>；红灯是“高位 + 过度乐观”，提醒不追高、做再平衡；黄灯里的“破位警示”（基本面差 + 跌破均线 + 还没恐慌）是历史上下跌风险最高的阶段。9 盏基本面灯和背景分帮你理解经济处在什么位置，但回测显示它们不适合单独用来择时。</p>
     <p><b>单个红灯不等于要卖出。</b>每个指标都有误报，要看多个灯是否同时变红。经济类指标每月才更新一次，是“慢变量”；债市和股市每天都变，是“快变量”。</p>
     <details><summary>缩写与术语对照</summary><table class="lst">
       <tr><td>FRED</td><td>Federal Reserve Economic Data，圣路易斯联储经济数据库（主要数据来源）</td></tr>

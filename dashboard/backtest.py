@@ -99,6 +99,8 @@ def run(raw: dict, aaii_hist: list, days: int = 730, step: int = 1) -> dict:
             "regions": {k: r["color"] for k, r in res["regions"].items()},
             "alt_score": None if alt is None else round(alt, 3),
             "state": res["state"],
+            "cond": res["cond_color"],
+            "cond_state": res["cond_state"],
             "old_overall": res["risk_color"],
             "old_action": res["old_action"],
             "old_action_kind": res["old_action_kind"],
@@ -137,7 +139,7 @@ def run(raw: dict, aaii_hist: list, days: int = 730, step: int = 1) -> dict:
         "generated_at": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"),
         "rows": rows,
         "stats": {
-            "overall": stats("overall"), "old_overall": stats("old_overall"),
+            "overall": stats("overall"), "old_overall": stats("old_overall"), "cond": stats("cond"),
             "action_kind": stats("action_kind"), "old_action_kind": stats("old_action_kind"),
             "column": stats("column"),
         },
