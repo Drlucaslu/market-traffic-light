@@ -31,13 +31,13 @@ def _monthly(start_val, n, vol, drift=0.0, seed=2):
     return out
 
 
-def _weekly(start_val, n, vol, seed=3):
+def _weekly(start_val, n, vol, seed=3, floor=0):
     random.seed(seed)
     d = dt.date.today() - dt.timedelta(weeks=n)
     out, v = [], start_val
     for _ in range(n):
         d += dt.timedelta(weeks=1)
-        v = max(180000, v + random.gauss(0, vol))
+        v = max(floor, v + random.gauss(0, vol))
         out.append((d.isoformat(), round(v)))
     return out
 
@@ -47,7 +47,7 @@ def make_raw():
     f = {
         "SAHMREALTIME": _monthly(0.1, 60, 0.05, seed=11),
         "PAYEMS": _monthly(155000, 60, 60, 0.0008, seed=12),
-        "ICSA": _weekly(225000, 300, 6000),
+        "ICSA": _weekly(225000, 300, 6000, floor=180000),
         "CPIAUCSL": _monthly(300, 72, 0.3, 0.0028, seed=13),
         "PCEPILFE": _monthly(120, 72, 0.08, 0.0024, seed=14),
         "GACDFSA066MSFRBPHI": _monthly(5, 60, 6, seed=15),
@@ -71,6 +71,11 @@ def make_raw():
         "IRLTLT01ITM156N": _monthly(3.8, 60, 0.1, seed=29),
         "IRLTLT01DEM156N": _monthly(2.5, 60, 0.08, seed=30),
         "IRLTLT01JPM156N": _monthly(1.0, 60, 0.08, 0.02, seed=31),
+        "DGS2": _daily(4.0, 1400, 0.03, seed=50),
+        "DFF": _daily(4.3, 1400, 0.0, seed=51),
+        "WALCL": _weekly(6.8e6, 300, 2e4, seed=52),
+        "WTREGEN": _weekly(800, 300, 30, seed=53),
+        "RRPONTSYD": _daily(200, 1400, 5, seed=54, lo=0),
         "DCOILWTICO": _daily(75, 1400, 1.2, 0, seed=32, lo=40),
         "USEPUINDXD": _daily(150, 1400, 20, 0, seed=33, lo=30),
     }

@@ -217,6 +217,14 @@ function render(){
       ${D.panic_signals.map(g=>`<div class="sig"><b class="${g.on?"ok":"no"}">${g.on?"✓ 满足":"○ 未满足"}</b><div>${esc(g.name)}<div class="rule">${esc(g.detail)}</div></div></div>`).join("")}
     </div></div>`;
 
+  if(D.policy){
+    const P = D.policy;
+    h += `<h2>政策与流动性（观察面板，暂不计入风险分）</h2><div class="grid">
+      <div class="card lamp"><div class="label">当前判断</div><div class="action" style="font-size:16px">${esc(P.regime)}</div>
+        ${P.components.map(c=>compHTML(c,false)).join("") || "暂无数据"}
+        <div class="note">思路：债务高、利率高时，美联储可能被迫降息，带来流动性和估值上升。但要区分“预防式”（无衰退，股市多上涨）和“救火式”（衰退已开始，股市常先跌）。美联储只管短期利率，长期利率还看通胀。</div></div>
+      <div class="card lamp"><div class="label">净流动性（万亿美元，周度）</div><div class="chart" id="chp"></div></div></div>`;
+  }
   h += `<h2>海外与临时事件（修正项）</h2><div class="grid">`;
   for(const k of ["china","europe","japan"]){
     const r = D.regions[k];
@@ -261,6 +269,7 @@ function render(){
     else chart(el, l.chart, {zero:true});
   });
   chart(document.getElementById("chv"), s.chart, {names:["VIX"]});
+  if(D.policy) chart(document.getElementById("chp"), D.policy.chart, {names:["净流动性"], unit:" 万亿"});
   chart(document.getElementById("chh"), (D.history||[]).filter(x=>x.risk_score!=null).map(x=>[x.date, x.risk_score]), {names:["风险分"]});
 }
 render();

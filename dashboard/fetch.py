@@ -57,6 +57,12 @@ FRED_SERIES = {
     "IRLTLT01ITM156N": "意大利 10 年期国债",
     "IRLTLT01DEM156N": "德国 10 年期国债",
     "IRLTLT01JPM156N": "日本 10 年期国债",
+    # 政策与流动性（观察面板，不计分）
+    "DGS2": "2 年期美债收益率",
+    "DFF": "联邦基金有效利率",
+    "WALCL": "美联储总资产",
+    "WTREGEN": "财政部 TGA 账户余额",
+    "RRPONTSYD": "隔夜逆回购余额",
     # 临时事件
     "DCOILWTICO": "WTI 原油",
     "USEPUINDXD": "经济政策不确定性指数",

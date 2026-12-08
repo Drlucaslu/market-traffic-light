@@ -608,6 +608,58 @@ def events(f, today):
     return items, reminders
 
 
+# ---------- 政策与流动性（观察面板，不计入风险分） ----------
+
+def _asof(s, d):
+    vals = [v for dd, v in s if dd <= d]
+    return vals[-1] if vals else None
+
+
+def policy_liquidity(f):
+    comps = []
+    exp = None
+    d2, ff = f.get("DGS2", []), f.get("DFF", [])
+    if d2 and ff:
+        gap = d2[-1][1] - _asof(ff, d2[-1][0])
+        exp = "cut" if gap < -0.25 else "hike" if gap > 0.25 else "hold"
+        lab = {"cut": "市场押注降息", "hike": "市场押注加息", "hold": "市场预期按兵不动"}[exp]
+        comps.append(comp("降息/加息预期：2 年期美债收益率 − 联邦基金利率", gap, d2[-1][0], None,
+                          "< −0.25 预期降息 / −0.25 至 +0.25 观望 / > +0.25 预期加息",
+                          display=f"{gap:+.2f} 个百分点（2 年期 {d2[-1][1]:.2f}%，联邦基金 "
+                                  f"{_asof(ff, d2[-1][0]):.2f}%，{lab}）"))
+    w, t, r = f.get("WALCL", []), f.get("WTREGEN", []), f.get("RRPONTSYD", [])
+    chart = []
+    liq_chg = None
+    if w and t and r:
+        def net(d):
+            a, b, c = _asof(w, d), _asof(t, d), _asof(r, d)
+            return None if None in (a, b, c) else a / 1000 - b - c  # 十亿美元
+        dates = [d for d, _ in w][-80:]
+        chart = [[d, round(net(d) / 1000, 3)] for d in dates if net(d) is not None]  # 万亿美元
+        if len(chart) > 13:
+            cur, prev = chart[-1][1], chart[-14][1]
+            liq_chg = (cur / prev - 1) * 100
+            lab = "增加" if liq_chg > 1 else "减少" if liq_chg < -1 else "大致持平"
+            comps.append(comp("净流动性（Net Liquidity）= 美联储总资产 − TGA − 逆回购", cur, chart[-1][0], None,
+                              "13 周变化 > +1% 视为流动性增加，< −1% 视为减少",
+                              display=f"{cur:.2f} 万亿美元，13 周 {liq_chg:+.1f}%（{lab}）"))
+    sahm = f.get("SAHMREALTIME", [])
+    hy = f.get("BAMLH0A0HYM2", [])
+    recession = (sahm and sahm[-1][1] >= 0.5) or (hy and hy[-1][1] > 5.5)
+    if exp == "cut":
+        regime = ("救火式宽松：衰退信号已亮，降息不当作利好，先防守" if recession else
+                  "预防式宽松：降息预期升温且无衰退信号，对股市估值偏利好")
+    elif exp == "hike":
+        regime = "紧缩：市场预期继续加息，估值承压"
+    elif exp == "hold":
+        regime = "观望：利率方向未明"
+    else:
+        regime = "数据不足"
+    if liq_chg is not None:
+        regime += "；流动性" + ("在增加" if liq_chg > 1 else "在减少" if liq_chg < -1 else "大致持平")
+    return {"components": comps, "regime": regime, "chart": chart}
+
+
 # ---------- 合成 ----------
 
 MATRIX = {
@@ -679,6 +731,7 @@ def compute(raw: dict, manual: dict, aaii_hist: list, today: dt.date | None = No
 
     sent = sentiment(f, y, raw.get("cnn"), aaii_hist, ts)
     regs = regions(f, manual)
+    policy = policy_liquidity(f)
     ev, reminders = events(f, today)
 
     num = den = 0.0
@@ -705,6 +758,7 @@ def compute(raw: dict, manual: dict, aaii_hist: list, today: dt.date | None = No
         "lamps": lamps,
         "sentiment": sent,
         "regions": regs,
+        "policy": policy,
         "events": ev,
         "event_on": event_on,
         "reminders": reminders,
