@@ -44,7 +44,7 @@ h2{font-size:18px;margin:32px 0 12px}
 .matrix{width:100%;border-collapse:separate;border-spacing:3px;font-size:12.5px;margin-top:6px}
 .matrix th{font-weight:600;color:var(--ink2);font-size:12px;padding:2px 4px;text-align:center}
 .matrix td{padding:6px;border-radius:6px;background:var(--none-bg);color:var(--ink2);vertical-align:top}
-.matrix td.on{outline:3px solid var(--ink);color:var(--ink);font-weight:600}
+.matrix td.on{background:var(--warn-bg);color:var(--ink);font-weight:600}
 .matrix td.buy{background:#e6eefc} .matrix td.sell{background:#fbe9e3}
 @media (prefers-color-scheme: dark){.matrix td.buy{background:#1b2a44}.matrix td.sell{background:#3a221a}}
 .action{font-size:18px;font-weight:700;margin:4px 0 4px}
@@ -157,48 +157,48 @@ function render(){
   const scorePos = D.risk_score==null ? 0 : Math.min(100, D.risk_score/2*100);
   const tPos = s.temperature==null ? 50 : s.temperature;
   const tLab = s.temperature==null ? "—" : s.temperature<20?"极度恐慌":s.temperature<40?"恐慌":s.temperature<=60?"中性":s.temperature<=80?"乐观":"极度乐观";
-  let mx = `<table class="matrix"><tr><th>基本面＼情绪</th><th>恐慌</th><th>中性</th><th>过度乐观</th></tr>`;
-  for(const r of ["0","1","2"]){
-    mx += `<tr><th>${pill(+r, CN[r])}</th>`;
-    for(const c of ["panic","neutral","optimism"]){
-      const [t,k] = MATRIX[r][c]; const on = (String(ov)===r && s.column===c);
-      mx += `<td class="${k} ${on?"on":""}">${on?"▶ ":""}${esc(t)}</td>`;
-    }
-    mx += `</tr>`;
-  }
-  mx += `</table>`;
+  const chk = (D.state_checks||[]).map(g=>`<div class="sig"><b class="${g.on?"ok":"no"}">${g.on?"✓ 是":"○ 否"}</b><div>${esc(g.name)}<div class="rule">${esc(g.detail)}</div></div></div>`).join("");
+  const rules = [
+    [0,"恐慌且打折：VIX ≥ 30 且回撤 ≥ 10%","基本面没恶化：积极补仓，分 3 批｜基本面恶化：先 1/4，见顶信号 ≥2 条再加 1/4"],
+    [1,"其他情况（含“过热”和“打折但不恐慌”）","按计划定投或持有；过热时不追高，可再平衡"],
+    [2,"阴跌且基本面恶化：回撤 ≥ 10%、VIX < 30，且萨姆规则 ≥ 0.5 或信用利差扩大","暂停加仓，等恐慌出现再补"],
+  ];
+  const mx = `<table class="matrix"><tr><th>灯</th><th>条件</th><th>做法</th></tr>${rules.map(([c,cond,act])=>`<tr><th>${pill(c, CN[c])}</th><td class="${ov===c?"on":""}">${ov===c?"▶ ":""}${esc(cond)}</td><td class="${ov===c?"on":""}">${esc(act)}</td></tr>`).join("")}</table>`;
 
   let h = `<h1>市场健康红绿灯</h1>
-  <div class="sub">数据更新：${esc(D.generated_at)}（每天自动更新）· 9 灯版 · 只供参考，不构成投资建议 · <a href="backtest.html" style="color:var(--s1)">查看过去两年回测 →</a></div>
+  <div class="sub">数据更新：${esc(D.generated_at)}（每天自动更新）· 只供参考，不构成投资建议 · <a href="backtest.html" style="color:var(--s1)">查看过去两年回测 →</a></div>
   <div class="hero">
-    <div class="card"><div class="label">总体风险分（Risk Score，0–2，越高越危险）</div>
-      <div style="display:flex;align-items:baseline;gap:12px"><div class="big">${D.risk_score ?? "—"}</div>${pill(ov)}</div>
-      <div class="scale"><div class="marker" style="left:${scorePos}%"></div></div>
-      <div class="ticks"><span>0</span><span>0.7</span><span>1.3</span><span>2</span></div>
-      <div class="note">8 盏基本面灯按权重加权（绿 0 / 黄 1 / 红 2）${D.event_on?`；临时事件触发，已加 0.2（未加时 ${D.base_score}）`:""}。${D.missing.length?`缺数据的灯：${esc(D.missing.join("、"))}，未计入。`:""}</div>
+    <div class="card"><div class="label">今日信号灯（补仓时机）</div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">${pill(ov, ov==null?"数据缺失":`${CN[ov]}灯`)}<div class="action" style="margin:0">${esc(D.state)}</div></div>
+      ${chk}
+      <div class="note">规则用 1990 年以来的数据做参数搜索选出，详见回测页。</div>
     </div>
     <div class="card"><div class="label">情绪温度计（Sentiment Thermometer，0 恐慌 – 100 贪婪）</div>
       <div style="display:flex;align-items:baseline;gap:12px"><div class="big">${s.temperature ?? "—"}</div><b>${tLab}</b></div>
       <div class="scale thermo"><div class="marker" style="left:${tPos}%"></div></div>
       <div class="ticks"><span>极度恐慌</span><span>中性</span><span>极度乐观</span></div>
-      <div class="note">行为矩阵所用的情绪列：<b>${COLS[s.column]}</b>${s.reasons.length?`（${esc(s.reasons.join("；"))}）`:"（VIX 13–30 且 AAII 差值 −20 至 +30）"}</div>
+      <div class="note">综合 VIX、VIX 期限结构、AAII 散户情绪和 CNN 恐惧与贪婪指数。</div>
+      <div class="label" style="margin-top:14px">基本面背景分（Risk Score，0–2，越高越差）</div>
+      <div style="display:flex;align-items:baseline;gap:10px"><div class="big" style="font-size:30px">${D.risk_score ?? "—"}</div>${pill(D.risk_color)}</div>
+      <div class="scale"><div class="marker" style="left:${scorePos}%"></div></div>
+      <div class="note">8 盏基本面灯加权${D.event_on?`（含临时事件 +0.2，未加时 ${D.base_score}）`:""}。回测显示它不适合单独择时，只作背景参考，不直接决定操作。</div>
     </div>
-    <div class="card"><div class="label">今日行为建议（逆向矩阵：越恐慌越补，越乐观越收）</div>
+    <div class="card"><div class="label">今日行动建议</div>
       <div class="action">${esc(D.action)}</div>${mx}
     </div>
   </div>`;
 
   if(D.coverage_weight < 50){
-    h += `<div class="banner c2"><b>数据不全：</b>只有权重合计 ${D.coverage_weight} / 75 的灯拿到了数据（缺：${esc(D.missing.join("、"))}），总体风险分和建议暂时不可靠。</div>`;
+    h += `<div class="banner c2"><b>数据不全：</b>只有权重合计 ${D.coverage_weight} / 75 的灯拿到了数据（缺：${esc(D.missing.join("、"))}），基本面背景分暂时不可靠。</div>`;
   }
-  if(ov===2 && s.column==="panic"){
-    h += `<div class="banner c2">基本面红灯 + 市场恐慌：“恐慌见顶”信号已满足 <b>${D.panic_signals_met}</b> / ${D.panic_signals.length} 条。满足任意 2 条后，再加计划量的 1/4。</div>`;
+  if(ov===0 && D.fund_bad){
+    h += `<div class="banner c1">恐慌补仓中，但基本面已恶化：“恐慌见顶”信号已满足 <b>${D.panic_signals_met}</b> / ${D.panic_signals.length} 条。满足任意 2 条后，再加计划量的 1/4。</div>`;
   }
   if(D.reminders.length || D.event_on){
     h += `<div class="banner c1">${D.event_on?"<b>临时事件风险开关已触发</b>。":""}${D.reminders.map(esc).join("<br>")}</div>`;
   }
 
-  h += `<h2>8 盏基本面风险灯</h2><div class="grid">`;
+  h += `<h2>8 盏基本面灯（背景参考）</h2><div class="grid">`;
   D.lamps.forEach((l,i)=>{
     h += `<div class="card lamp"><h3><span>${l.num}. ${esc(l.name)} <span class="en">${esc(l.name_en)}</span></span>${pill(l.color)}</h3>
       <div class="meta">${esc(l.layer)} · 权重 ${l.weight}</div>
@@ -213,7 +213,7 @@ function render(){
     <div class="card lamp">${s.components.map(c=>compHTML(c,false)).join("") || "暂无数据"}</div>
     <div class="card lamp"><div class="label">VIX 恐慌指数（近一年）</div><div class="chart" id="chv"></div>
       <div class="note">VIX &gt; 30 为恐慌，&gt; 40 为极度恐慌；&lt; 13 为过度乐观。</div></div>
-    <div class="card lamp"><div class="label">“恐慌见顶”信号（基本面红灯时用来决定第二批补仓）</div>
+    <div class="card lamp"><div class="label">“恐慌见顶”信号（绿灯且基本面恶化时，用来决定第二批补仓）</div>
       ${D.panic_signals.map(g=>`<div class="sig"><b class="${g.on?"ok":"no"}">${g.on?"✓ 满足":"○ 未满足"}</b><div>${esc(g.name)}<div class="rule">${esc(g.detail)}</div></div></div>`).join("")}
     </div></div>`;
 
@@ -240,7 +240,7 @@ function render(){
     <div class="note">从仪表盘上线开始每天记录一个点。0.7 以下绿，0.7–1.3 黄，1.3 以上红。</div></div>`;
 
   h += `<h2>怎么用这个仪表盘</h2><div class="card" style="font-size:14px">
-    <p><b>先看右上角的行为建议</b>，它由“总体风险分”（基本面）和“情绪列”交叉决定。基本面决定<b>力度</b>，情绪决定<b>方向</b>：越恐慌越倾向补仓，越乐观越倾向不追高或减仓。</p>
+    <p><b>先看左上角的信号灯和右上角的行动建议。</b>绿灯只在“恐慌且打折”时亮，是历史上最好的补仓时机；基本面（萨姆规则、信用利差）决定补仓的<b>力度</b>。8 盏基本面灯和背景分帮你理解经济处在什么位置，但回测显示它们不适合单独用来择时。</p>
     <p><b>单个红灯不等于要卖出。</b>每个指标都有误报，要看多个灯是否同时变红。经济类指标每月才更新一次，是“慢变量”；债市和股市每天都变，是“快变量”。</p>
     <details><summary>缩写与术语对照</summary><table class="lst">
       <tr><td>FRED</td><td>Federal Reserve Economic Data，圣路易斯联储经济数据库（主要数据来源）</td></tr>

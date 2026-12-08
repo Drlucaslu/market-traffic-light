@@ -82,6 +82,7 @@ def main():
         from dashboard import backtest
         t0 = time.time()
         bt = backtest.run(raw, aaii_hist)
+        bt["research"] = {k: load_json(ROOT / "research" / f"{k}.json", None) for k in ("iter2", "iter3")}
         print(f"回测完成：{len(bt['rows'])} 个交易日，用时 {time.time() - t0:.0f}s")
         if not args.mock:
             (DATA / "backtest.json").write_text(json.dumps(bt, ensure_ascii=False))

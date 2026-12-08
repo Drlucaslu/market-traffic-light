@@ -86,7 +86,6 @@ def run(raw: dict, aaii_hist: list, days: int = 730, step: int = 1) -> dict:
         alt_colors = {**colors, "policy": pol}
         alt_w = ALT_WEIGHTS["auction"] * (2 if auction_w == 12 else 1)
         alt = _score_from(alt_colors, ALT_WEIGHTS, alt_w, res["regions"], res["event_on"])
-        alt_overall = _overall(alt)
         col = res["sentiment"]["column"]
         rows.append({
             "date": d,
@@ -99,9 +98,10 @@ def run(raw: dict, aaii_hist: list, days: int = 730, step: int = 1) -> dict:
             "lamps": {**colors, "policy": pol},
             "regions": {k: r["color"] for k, r in res["regions"].items()},
             "alt_score": None if alt is None else round(alt, 3),
-            "alt_overall": alt_overall,
-            "alt_action": score.MATRIX.get((alt_overall, col), ("数据不足", "hold"))[0],
-            "alt_action_kind": score.MATRIX.get((alt_overall, col), ("数据不足", "hold"))[1],
+            "state": res["state"],
+            "old_overall": res["risk_color"],
+            "old_action": res["old_action"],
+            "old_action_kind": res["old_action_kind"],
         })
     # 往后 3 个月（63 个交易日）标普 500 涨跌幅，用来检验信号
     closes = {d: v for d, v in sp}
@@ -137,8 +137,8 @@ def run(raw: dict, aaii_hist: list, days: int = 730, step: int = 1) -> dict:
         "generated_at": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"),
         "rows": rows,
         "stats": {
-            "overall": stats("overall"), "alt_overall": stats("alt_overall"),
-            "action_kind": stats("action_kind"), "alt_action_kind": stats("alt_action_kind"),
+            "overall": stats("overall"), "old_overall": stats("old_overall"),
+            "action_kind": stats("action_kind"), "old_action_kind": stats("old_action_kind"),
             "column": stats("column"),
         },
         "alt_weights": ALT_WEIGHTS,

@@ -712,6 +712,61 @@ def panic_top_signals(f, aaii_hist, ts):
     return sig
 
 
+# ---------- 总信号灯（2026-12-08 第二版，经 1990 年以来数据参数搜索确定） ----------
+# 绿 = 恐慌且打折：VIX ≥ 30 且 标普距 52 周高点回撤 ≥ 10%
+# 红 = 阴跌且基本面恶化：回撤 ≥ 10% 但 VIX < 30，同时 萨姆规则 ≥ 0.5 或 Baa 信用利差 3 个月扩大 ≥ 0.5
+# 黄 = 其他；其中“过热”（高出 150 日均线 ≥ 10% 且 VIX ≤ 16）提示不追高
+GREEN_VIX, GREEN_DD = 30, -10
+HOT_GAP, HOT_VIX = 10, 16
+BAD_SAHM, BAD_BAA = 0.5, 0.5
+
+
+def market_state(f, ts):
+    vix = f.get("VIXCLS", [])
+    v = vix[-1][1] if vix else None
+    dd = ts["dd"] if ts else None
+    gap = ts["gap"] if ts else None
+    sahm = f.get("SAHMREALTIME", [])
+    sv = sahm[-1][1] if sahm else None
+    baa = f.get("BAA10Y", [])
+    bchg = baa[-1][1] - baa[-64][1] if len(baa) > 64 else None
+    bad = (sv is not None and sv >= BAD_SAHM) or (bchg is not None and bchg >= BAD_BAA)
+    checks = [
+        {"name": f"VIX 恐慌指数 ≥ {GREEN_VIX}（恐慌）", "on": v is not None and v >= GREEN_VIX,
+         "detail": "—" if v is None else f"现在 {v:.1f}"},
+        {"name": f"标普 500 距 52 周高点回撤 ≥ {-GREEN_DD}%（打折）", "on": dd is not None and dd <= GREEN_DD,
+         "detail": "—" if dd is None else f"现在 {dd:+.1f}%"},
+        {"name": f"基本面恶化：萨姆规则 ≥ {BAD_SAHM}，或 Baa 信用利差 3 个月扩大 ≥ {BAD_BAA}", "on": bad,
+         "detail": f"萨姆规则 {sv:+.2f}；Baa 利差 3 个月 {bchg:+.2f}" if sv is not None and bchg is not None else "数据不全"},
+        {"name": f"过热：高出 150 日均线 ≥ {HOT_GAP}% 且 VIX ≤ {HOT_VIX}",
+         "on": gap is not None and v is not None and gap >= HOT_GAP and v <= HOT_VIX,
+         "detail": "—" if gap is None else f"偏离均线 {gap:+.1f}%"},
+    ]
+    panic, discount, hot = checks[0]["on"], checks[1]["on"], checks[3]["on"]
+    if v is None or dd is None:
+        return {"color": None, "state": "数据不足", "action": "数据不足", "kind": "hold",
+                "checks": checks, "bad": bad}
+    if panic and discount:
+        color, state = G, "补仓时机：恐慌且打折"
+        if bad:
+            action, kind = ("分批补仓：先投计划量的 1/4，满足任意两条“恐慌见顶”信号后再加 1/4"
+                            "（基本面已恶化，历史上之后平均还会再跌约 9%）"), "buy"
+        else:
+            action, kind = "积极补仓，分 3 批，每批计划量的 1/3（基本面未恶化，历史上 3 个月后上涨概率约 9 成）", "buy"
+    elif discount and bad:
+        color, state = R, "高风险：阴跌且基本面恶化"
+        action, kind = "暂停加仓，不急着抄底，等 VIX ≥ 30 的恐慌出现再分批补", "wait"
+    else:
+        color = Y
+        if hot:
+            state, action, kind = "过热", "持有，不追高；仓位超出目标时可再平衡", "hold"
+        elif discount:
+            state, action, kind = "打折但不恐慌", "按计划定投，不额外加码，等恐慌出现", "hold"
+        else:
+            state, action, kind = "正常", "按计划定投或持有", "hold"
+    return {"color": color, "state": state, "action": action, "kind": kind, "checks": checks, "bad": bad}
+
+
 def compute(raw: dict, manual: dict, aaii_hist: list, today: dt.date | None = None) -> dict:
     today = today or dt.date.today()
     f = {k: [tuple(x) for x in v] for k, v in raw.get("fred", {}).items()}
@@ -760,7 +815,8 @@ def compute(raw: dict, manual: dict, aaii_hist: list, today: dt.date | None = No
     event_on = any(e["on"] for e in ev)
     score = None if base is None else min(2.0, base + (EVENT_BUMP if event_on else 0))
     overall = None if score is None else (G if score < 0.7 else Y if score <= 1.3 else R)
-    action, action_kind = MATRIX.get((overall, sent["column"]), ("数据不足", "hold"))
+    old_action, old_kind = MATRIX.get((overall, sent["column"]), ("数据不足", "hold"))
+    ms = market_state(f, ts)
     signals = panic_top_signals(f, aaii_hist, ts)
     n_sig = sum(1 for s in signals if s["on"])
 
@@ -777,9 +833,15 @@ def compute(raw: dict, manual: dict, aaii_hist: list, today: dt.date | None = No
         "reminders": reminders,
         "risk_score": None if score is None else round(score, 2),
         "base_score": None if base is None else round(base, 2),
-        "overall": overall,
-        "action": action,
-        "action_kind": action_kind,
+        "risk_color": overall,
+        "old_action": old_action,
+        "old_action_kind": old_kind,
+        "overall": ms["color"],
+        "state": ms["state"],
+        "state_checks": ms["checks"],
+        "fund_bad": ms["bad"],
+        "action": ms["action"],
+        "action_kind": ms["kind"],
         "panic_signals": signals,
         "panic_signals_met": n_sig,
         "missing": missing,

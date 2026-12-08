@@ -45,7 +45,7 @@ const LBG={0:"var(--good-bg)",1:"var(--warn-bg)",2:"var(--crit-bg)"}, LFG={0:"va
 const COLS={panic:"恐慌",neutral:"中性",optimism:"过度乐观"};
 let MODE="base";
 const R=B.rows;
-const ov=r=>MODE==="base"?r.overall:r.alt_overall, sc=r=>MODE==="base"?r.score:r.alt_score, act=r=>MODE==="base"?r.action:r.alt_action;
+const ov=r=>MODE==="base"?r.overall:r.old_overall, sc=r=>r.score, act=r=>MODE==="base"?r.action:r.old_action;
 
 function hover(el, svg, W, P, n, html){
   const tip=el.querySelector(".tip"), xh=svg.querySelector(".xh");
@@ -69,7 +69,7 @@ function priceChart(){
   [0,Math.floor(n/4),Math.floor(n/2),Math.floor(3*n/4),n-1].forEach(i=>s+=`<text x="${x(i)}" y="${H-5}" font-size="11" text-anchor="middle" fill="var(--ink3)">${R[i].date.slice(0,7)}</text>`);
   s+=`<line class="xh" y1="${P.t}" y2="${H-P.b}" stroke="var(--ink3)" style="display:none"/></svg><div class="tip"></div>`;
   el.innerHTML=s;
-  hover(el, el.querySelector("svg"), W, P, n, i=>{const r=R[i];return `<b>${r.date}</b><br>标普 500 <b>${r.sp500.toLocaleString()}</b><br>总灯 <b>${CN[ov(r)]??"—"}</b>，风险分 ${sc(r)?.toFixed(2)??"—"}${r.event_on?"（含事件 +0.2）":""}<br>情绪 ${COLS[r.column]}（VIX ${r.vix?.toFixed(1)??"—"}）<br>建议：${esc(act(r))}${r.fwd3m!=null?`<br>之后 3 个月：<b>${r.fwd3m>0?"+":""}${r.fwd3m}%</b>`:""}`});
+  hover(el, el.querySelector("svg"), W, P, n, i=>{const r=R[i];return `<b>${r.date}</b><br>标普 500 <b>${r.sp500.toLocaleString()}</b><br>信号灯 <b>${CN[r.overall]??"—"}</b>（${esc(r.state||"")}）<br>旧版风险分 ${sc(r)?.toFixed(2)??"—"}（${CN[r.old_overall]??"—"}）<br>情绪 ${COLS[r.column]}（VIX ${r.vix?.toFixed(1)??"—"}）<br>建议：${esc(act(r))}${r.fwd3m!=null?`<br>之后 3 个月：<b>${r.fwd3m>0?"+":""}${r.fwd3m}%</b>`:""}`});
 }
 
 function scoreChart(){
@@ -80,21 +80,20 @@ function scoreChart(){
   [0,0.7,1.3,2].forEach(g=>s+=`<text x="${P.l-6}" y="${y(g)+4}" font-size="11" text-anchor="end" fill="var(--ink3)">${g}</text>`);
   const path=f=>R.map((r,i)=>f(r)==null?"":`${i?"L":"M"}${x(i).toFixed(1)},${y(f(r)).toFixed(1)}`).join("");
   s+=`<path d="${path(r=>r.score)}" fill="none" stroke="var(--s1)" stroke-width="2"/>`;
-  s+=`<path d="${path(r=>r.alt_score)}" fill="none" stroke="var(--s2)" stroke-width="2"/>`;
   [0,Math.floor(n/2),n-1].forEach(i=>s+=`<text x="${x(i)}" y="${H-5}" font-size="11" text-anchor="middle" fill="var(--ink3)">${R[i].date.slice(0,7)}</text>`);
   s+=`<line class="xh" y1="${P.t}" y2="${H-P.b}" stroke="var(--ink3)" style="display:none"/></svg><div class="tip"></div>`;
   el.innerHTML=s;
-  hover(el, el.querySelector("svg"), W, P, n, i=>{const r=R[i];return `<b>${r.date}</b><br>现行 9 灯版 <b>${r.score?.toFixed(2)??"—"}</b><br>加政策灯版 <b>${r.alt_score?.toFixed(2)??"—"}</b>${r.event_on?"<br>临时事件开关：已触发 +0.2":""}`});
+  hover(el, el.querySelector("svg"), W, P, n, i=>{const r=R[i];return `<b>${r.date}</b><br>基本面背景分 <b>${r.score?.toFixed(2)??"—"}</b>${r.event_on?"<br>临时事件开关：已触发 +0.2":""}`});
 }
 
-const ROWS=[["jobs","1 就业"],["inflation","2 通胀"],["pmi","3 企业采购"],["demand","4 实体需求"],["rates","5 长期利率"],["auction","6 国债拍卖"],["credit","7 信用与曲线"],["trend","8 股市趋势"],["policy","政策与流动性"],["china","中国"],["europe","欧洲"],["japan","日本"],["event","临时事件"],["column","情绪列"],["overall","总灯"]];
+const ROWS=[["jobs","1 就业"],["inflation","2 通胀"],["pmi","3 企业采购"],["demand","4 实体需求"],["rates","5 长期利率"],["auction","6 国债拍卖"],["credit","7 信用与曲线"],["trend","8 股市趋势"],["policy","政策与流动性"],["china","中国"],["europe","欧洲"],["japan","日本"],["event","临时事件"],["column","情绪列"],["old","旧版风险分灯"],["overall","新版信号灯"]];
 function heat(){
   const el=document.getElementById("c3"), n=R.length, rowH=18, lab=100, W=1100, H=ROWS.length*rowH+24, cw=(W-lab)/n;
   let s=`<svg viewBox="0 0 ${W} ${H}">`;
   ROWS.forEach(([k,name],j)=>{
     s+=`<text x="${lab-8}" y="${j*rowH+13}" font-size="11.5" text-anchor="end" fill="var(--ink2)">${name}</text>`;
     let prev=null,start=0;
-    const val=r=>k==="column"?r.column:k==="overall"?ov(r):k==="event"?(r.event_on?1:0):(k in r.lamps?r.lamps[k]:r.regions[k]);
+    const val=r=>k==="column"?r.column:k==="overall"?r.overall:k==="old"?r.old_overall:k==="event"?(r.event_on?1:0):(k in r.lamps?r.lamps[k]:r.regions[k]);
     const col=v=>k==="column"?({panic:"var(--panic)",neutral:"var(--neu)",optimism:"var(--opt)"}[v]):(v==null?"var(--none)":LFG[v]);
     for(let i=0;i<=n;i++){const v=i<n?val(R[i]):"__end";
       if(v!==prev){ if(i>0) s+=`<rect x="${lab+start*cw}" y="${j*rowH+2}" width="${(i-start)*cw+0.4}" height="${rowH-4}" fill="${col(prev)}"/>`; prev=v;start=i; } }
@@ -106,7 +105,7 @@ function heat(){
 }
 
 function statTable(){
-  const st=B.stats[MODE==="base"?"overall":"alt_overall"], sa=B.stats[MODE==="base"?"action_kind":"alt_action_kind"];
+  const st=B.stats[MODE==="base"?"overall":"old_overall"], sa=B.stats[MODE==="base"?"action_kind":"old_action_kind"];
   const row=(name,o)=>o?`<tr><td>${name}</td><td>${o.days}</td><td>${o.fwd1m_avg??"—"}%</td><td>${o.fwd1m_pos??"—"}%</td><td>${o.fwd3m_avg??"—"}%</td><td>${o.fwd3m_pos??"—"}%</td></tr>`:`<tr><td>${name}</td><td>0</td><td colspan="4">—</td></tr>`;
   const all={days:R.length}; const f1=R.filter(r=>r.fwd1m!=null).map(r=>r.fwd1m), f3=R.filter(r=>r.fwd3m!=null).map(r=>r.fwd3m);
   const avg=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(2):"—", pos=a=>a.length?Math.round(a.filter(x=>x>0).length/a.length*100):"—";
@@ -114,7 +113,7 @@ function statTable(){
   document.getElementById("t1").innerHTML=`<table><tr><th>状态</th><th>天数</th><th>之后 1 个月平均涨跌</th><th>上涨概率</th><th>之后 3 个月平均涨跌</th><th>上涨概率</th></tr>
     ${row("总灯 绿",st["0"])}${row("总灯 黄",st["1"])}${row("总灯 红",st["2"])}
     <tr><td colspan="6" style="height:6px;border:0"></td></tr>
-    ${row("建议 补仓类",sa["buy"])}${row("建议 持有类",sa["hold"])}${row("建议 减仓类",sa["sell"])}
+    ${row("建议 补仓类",sa["buy"])}${row("建议 持有/定投类",sa["hold"])}${MODE==="base"?row("建议 暂停加仓",sa["wait"]):row("建议 减仓类",sa["sell"])}
     <tr><td colspan="6" style="height:6px;border:0"></td></tr>${row("全部交易日（对照）",all)}</table>`;
 }
 
@@ -122,37 +121,56 @@ function kpis(){
   const cnt=k=>R.filter(r=>ov(r)===k).length, n=R.length;
   const last=R[R.length-1];
   let flips=0; for(let i=1;i<n;i++) if(ov(R[i])!==ov(R[i-1])) flips++;
-  document.getElementById("k").innerHTML=[["绿灯天数",`${cnt(0)}（${Math.round(cnt(0)/n*100)}%）`],["黄灯天数",`${cnt(1)}（${Math.round(cnt(1)/n*100)}%）`],["红灯天数",`${cnt(2)}（${Math.round(cnt(2)/n*100)}%）`],["总灯变色次数",flips],["标普 500 区间涨跌",`${((last.sp500/R[0].sp500-1)*100).toFixed(1)}%`]]
+  document.getElementById("k").innerHTML=[["绿灯天数",`${cnt(0)}（${Math.round(cnt(0)/n*100)}%）`],["黄灯天数",`${cnt(1)}（${Math.round(cnt(1)/n*100)}%）`],["红灯天数",`${cnt(2)}（${Math.round(cnt(2)/n*100)}%）`],["变色次数",flips],["标普 500 区间涨跌",`${((last.sp500/R[0].sp500-1)*100).toFixed(1)}%`]]
     .map(([l,v])=>`<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div></div>`).join("");
 }
 
-function draw(){ priceChart(); scoreChart(); heat(); statTable(); kpis();
+function research(){
+  const el=document.getElementById("rs"); const r3=(B.research||{}).iter3, r2=(B.research||{}).iter2;
+  if(!r3){ el.innerHTML='<div class="note">参数搜索结果暂缺。</div>'; return; }
+  const P={train:"1990–2014（找参数）",valid:"2015–2024（验证）",test:"最近两年（最终检验）"};
+  const f=(x,u="%")=>x==null?"—":`${x>0?"+":""}${x.toFixed(1)}${u}`;
+  const rows=["绿：恐慌且打折","红c：阴跌且基本面恶化（萨姆≥0.5 或信用利差扩大≥0.5）","红a：阴跌（打折不恐慌）","红b：过热","黄：其他","全部"];
+  let t=`<p style="font-size:14px;margin-top:0">我测试了 600 多种“回撤幅度 × VIX 水平 × 均线偏离 × 确认条件”的组合，只用 1990–2014 年的数据挑参数，再拿 2015–2024 年和最近两年检验。表里是“信号当天买入、持有 3 个月”的平均涨跌和上涨概率，对照是“任何一天买入”。</p>
+  <table><tr><th>状态</th>${Object.values(P).map(p=>`<th>${p}</th>`).join("")}</tr>`;
+  rows.forEach(k=>{ if(!r3[k]) return; t+=`<tr><td>${esc(k.replace(/^[^：]+：/,"").replace("全部","任何一天（对照）"))}</td>${Object.keys(P).map(p=>{const x=r3[k][p];return `<td>${x.days?`${f(x.fwd63)}，${Math.round(x.hit63)}% 上涨<br><span class="note">${x.share}% 的日子，${x.episodes} 次</span>`:"没出现"}</td>`}).join("")}</tr>`;});
+  t+=`</table>`;
+  if(r2){ t+=`<p style="font-size:14px">绿灯日按基本面分组（1990 年至今，3 个月后）：</p><table><tr><th>分组</th><th>平均涨跌</th><th>上涨概率</th><th>期间平均最大浮亏</th></tr>`;
+    ["萨姆规则 <0.3（无衰退迹象）","萨姆规则 ≥0.5（衰退已开始）","信用利差 3 个月扩大 <0.5","信用利差 3 个月扩大 ≥0.5","回撤≥10% 但 VIX<30（打折不恐慌）","所有交易日（对照）"].forEach(k=>{const x=r2[k]; if(x) t+=`<tr><td>${esc(k)}</td><td>${f(x.fwd63)}</td><td>${x.hit63}%</td><td>${f(x.pain63)}</td></tr>`;});
+    t+=`</table>`; }
+  el.innerHTML=t;
+}
+
+function draw(){ research(); priceChart(); scoreChart(); heat(); statTable(); kpis();
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.m===MODE)); }
 
 document.getElementById("app").innerHTML=`
 <h1>红绿灯回测：过去两年每天是什么灯</h1>
 <div class="sub">${esc(R[0].date)} 至 ${esc(R[R.length-1].date)}，共 ${R.length} 个交易日 · 生成于 ${esc(B.generated_at)} · <a href="./">← 回到今日仪表盘</a></div>
-<div class="tabs"><button data-m="base">现行 9 灯版</button><button data-m="alt">加“政策与流动性”灯（权重 8，方案待确认）</button></div>
+<div class="tabs"><button data-m="base">新版：恐慌信号灯</button><button data-m="old">旧版：基本面风险分</button></div>
 <div class="kpis" id="k"></div>
-<h2>标普 500 与每日总灯</h2>
+<h2>标普 500 与每日信号灯</h2>
 <div class="card"><div id="c1"></div>
   <div class="legend"><span><i style="background:var(--good-bg);border:1px solid var(--good)"></i>总灯 绿</span><span><i style="background:var(--warn-bg);border:1px solid var(--warn)"></i>总灯 黄</span><span><i style="background:var(--crit-bg);border:1px solid var(--crit)"></i>总灯 红</span><span><i class="ln" style="background:var(--ink)"></i>标普 500 收盘</span></div>
   <div class="note">把鼠标移到图上（手机上用手指滑动），可以看到当天的灯、建议和之后 3 个月的实际涨跌。</div></div>
-<h2>风险分曲线（0–2）</h2>
+<h2>基本面背景分曲线（0–2）</h2>
 <div class="card"><div id="c2"></div>
-  <div class="legend"><span><i class="ln" style="background:var(--s1)"></i>现行 9 灯版</span><span><i class="ln" style="background:var(--s2)"></i>加政策灯版</span><span>背景：0.7 以下绿 / 0.7–1.3 黄 / 1.3 以上红</span></div></div>
+  <div class="legend"><span><i class="ln" style="background:var(--s1)"></i>基本面背景分（旧版用它定灯）</span><span>背景：0.7 以下绿 / 0.7–1.3 黄 / 1.3 以上红</span></div></div>
 <h2>每盏灯的历史颜色</h2>
 <div class="card"><div id="c3"></div>
   <div class="legend"><span><i style="background:var(--good)"></i>绿</span><span><i style="background:var(--warn)"></i>黄</span><span><i style="background:var(--crit)"></i>红</span><span><i style="background:var(--none)"></i>缺数据</span><span><i style="background:var(--panic)"></i>情绪：恐慌</span><span><i style="background:var(--neu)"></i>中性</span><span><i style="background:var(--opt)"></i>过度乐观</span></div></div>
-<h2>信号之后标普 500 的实际表现</h2>
+<h2>信号之后标普 500 的实际表现（过去两年）</h2>
 <div class="card"><div id="t1"></div>
   <div class="note">“之后 3 个月”指信号当天收盘到 63 个交易日后的涨跌幅。最近 3 个月的信号还没有结果，不计入。样本只有两年，而且相邻日子高度重叠，只能看方向，不能当作统计结论。</div></div>
+<h2>规则是怎么选出来的（1990 年以来）</h2>
+<div class="card" id="rs"></div>
 <h2>回测的局限</h2>
 <div class="card note" style="font-size:13.5px;color:var(--ink2)">
   <p>1. 每个数据都按公布时间延后处理（例如 10 月 CPI 在 11 月中旬之后才“可见”），尽量避免用到当时还不知道的数据。但 FRED 上多数经济数据是<b>修订后的值</b>，和当时公布的初值可能有差别（萨姆规则用的是实时版本）。</p>
   <p>2. AAII 散户调查只有最近几个月的记录，CNN 恐惧与贪婪指数没有历史，所以回测里的“情绪列”主要由 VIX 决定。</p>
   <p>3. ISM PMI 的手动录入不参与回测，企业采购灯用费城和纽约联储调查代替。</p>
-  <p>4. 阈值和权重是在看过近期市场后定的，回测结果偏乐观的可能性存在（过度拟合，Overfitting）。</p>
+  <p>4. 红灯（阴跌且基本面恶化）只在 2000–2002 年和 2008 年这类熊市里有效，2015 年以后出现的几次反而之后上涨，所以它的意思是“别急着抄底”，不是“卖出”。</p>
+  <p>5. 旧版阈值和权重是在看过近期市场后定的，回测结果偏乐观的可能性存在（过度拟合，Overfitting）。</p>
 </div>`;
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{MODE=b.dataset.m;draw();});
 draw();
