@@ -211,7 +211,15 @@ def fetch_aaii() -> list[dict]:
     out = []
     today = dt.date.today()
     for label, bull, neu, bear in rows[:12]:
-        d = dt.datetime.strptime(f"{label} {today.year}", "%B %d %Y").date()
+        d = None
+        for fmt_ in ("%B %d %Y", "%b %d %Y"):
+            try:
+                d = dt.datetime.strptime(f"{label} {today.year}", fmt_).date()
+                break
+            except ValueError:
+                continue
+        if d is None:
+            continue
         if d > today + dt.timedelta(days=1):
             d = d.replace(year=today.year - 1)
         out.append({"date": d.isoformat(), "bull": float(bull), "neutral": float(neu),
