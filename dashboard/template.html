@@ -251,7 +251,7 @@ function render(){
 
   const errs = Object.entries(D.errors||{});
   h += `<div class="foot">${errs.length?`<details><summary>本次有 ${errs.length} 个数据源抓取失败（相关指标显示“缺”）</summary><table class="lst">${errs.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table></details>`:"本次所有数据源抓取成功。"}
-    数据来源：FRED、TreasuryDirect（美国财政部拍卖结果）、CNN、雅虎财经；AAII 与 ISM 为手动录入。阈值来自调研报告的经验值，尚未回测。</div>`;
+    数据来源：FRED、TreasuryDirect（美国财政部拍卖结果）、AAII、CNN、雅虎财经；ISM PMI 需手动录入。阈值来自调研报告的经验值，尚未回测。</div>`;
   app.innerHTML = h;
 
   D.lamps.forEach((l,i)=>{
