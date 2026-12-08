@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08 04:35 UTC",
+ "generated_at": "2026-12-08 04:47 UTC",
  "as_of": "2026-12-08",
  "lamps": [
   {
@@ -3955,7 +3955,9 @@
   ],
   "column": "neutral",
   "reasons": [],
-  "temperature": 48,
+  "temperature": 32,
+  "temp_source": "CNN 恐惧与贪婪指数（官方数据）",
+  "composite": 48,
   "chart": [
    [
     "2025-11-28",
@@ -4904,30 +4906,69 @@
  "old_action": "减仓到防守仓位",
  "old_action_kind": "sell",
  "overall": 1,
- "state": "正常",
+ "state": "黄灯：正常",
  "state_checks": [
   {
-   "name": "VIX 恐慌指数 ≥ 30（恐慌）",
+   "name": "恐慌：VIX ≥ 25（≥ 30 为强烈恐慌）",
    "on": false,
    "detail": "现在 23.3"
   },
   {
-   "name": "标普 500 距 52 周高点回撤 ≥ 10%（打折）",
-   "on": false,
+   "name": "打折：标普距 52 周高点回撤 ≥ 7%（≥ 10% 为深度打折）",
+   "on": true,
    "detail": "现在 -7.6%"
   },
   {
-   "name": "基本面恶化：萨姆规则 ≥ 0.5，或 Baa 信用利差 3 个月扩大 ≥ 0.5",
+   "name": "基本面差：6 个恶化信号中亮了 ≥ 2 个",
    "on": false,
-   "detail": "萨姆规则 -0.03；Baa 利差 3 个月 -0.02"
+   "detail": "亮了 1 个：CPI 同比 > 4%"
   },
   {
-   "name": "过热：高出 150 日均线 ≥ 10% 且 VIX ≤ 16",
-   "on": false,
+   "name": "趋势破位：标普跌破 150 日均线",
+   "on": true,
    "detail": "偏离均线 -4.3%"
   }
  ],
  "fund_bad": false,
+ "macro_flags": [
+  {
+   "name": "萨姆规则 ≥ 0.3（失业率开始上升）",
+   "on": false,
+   "known": true,
+   "detail": "-0.03"
+  },
+  {
+   "name": "初请失业金 4 周均值比 52 周低点高 ≥ 20%",
+   "on": false,
+   "known": true,
+   "detail": "+0%"
+  },
+  {
+   "name": "Baa 公司债信用利差 3 个月扩大 ≥ 0.3",
+   "on": false,
+   "known": true,
+   "detail": "-0.02"
+  },
+  {
+   "name": "收益率曲线倒挂（10 年减 3 个月 < 0）",
+   "on": false,
+   "known": true,
+   "detail": "+0.64"
+  },
+  {
+   "name": "CPI 同比 > 4%",
+   "on": true,
+   "known": true,
+   "detail": "4.1%"
+  },
+  {
+   "name": "10 年期利率 3 个月上升 ≥ 0.75",
+   "on": false,
+   "known": true,
+   "detail": "+0.22"
+  }
+ ],
+ "nbad": 1,
  "action": "按计划定投或持有",
  "action_kind": "hold",
  "panic_signals": [
