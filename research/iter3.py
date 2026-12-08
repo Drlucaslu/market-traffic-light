@@ -10,10 +10,16 @@ import numpy as np
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from research import optimize as op  # noqa: E402
+from dashboard import fetch  # noqa: E402
+import datetime as dt  # noqa: E402
 
 
 def main():
     f = op.build()
+    sahm = fetch.fetch_fred("SAHMREALTIME", "1985-01-01")
+    av = {(dt.date.fromisoformat(d) + dt.timedelta(days=37)).isoformat(): v for d, v in sahm}
+    f["sahm"] = op.ffill(list(f["date"]), av)
+    bad = (f["sahm"] >= 0.5) | (f["baa_chg"] >= 0.5)
     green = (f["vix"] >= 30) & (f["dd"] <= -0.10)
     grind = (f["vix"] < 30) & (f["dd"] <= -0.10)
     hot = (f["gap"] >= 0.10) & (f["vix"] <= 16)
@@ -22,6 +28,11 @@ def main():
         "绿：恐慌且打折": green,
         "红a：阴跌（打折不恐慌）": grind,
         "红a'：阴跌且在 150 日线下": grind & (f["gap"] < 0),
+        "红c：阴跌且基本面恶化（萨姆≥0.5 或信用利差扩大≥0.5）": grind & bad,
+        "阴跌但基本面没恶化": grind & ~bad,
+        "绿且基本面恶化": green & bad,
+        "绿且基本面没恶化": green & ~bad,
+        "红d：过热且基本面恶化": hot & bad,
         "红b：过热": hot,
         "红（a 或 b）": grind | hot,
         "黄：其他": yellow,
