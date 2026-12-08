@@ -22,14 +22,21 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      - name: 检查数据源连通性
+        continue-on-error: true
+        run: |
+          for u in "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2026-11-01" "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?page%5Bsize%5D=1" "https://query1.finance.yahoo.com/v8/finance/chart/SPY?range=5d&interval=1d" "https://production.dataviz.cnn.io/index/fearandgreed/graphdata" "https://www.aaii.com/sentimentsurvey/sent_results"; do
+            curl -s -m 25 -A "Mozilla/5.0" -o /dev/null -w "%{http_code} %{time_total}s $u\n" "$u" || echo "失败 $u"
+          done
       - name: 抓数据、打分、生成网页
-        run: python run.py
+        run: python -u run.py
       - name: 保存历史数据
         run: |
           git config user.name "dashboard-bot"

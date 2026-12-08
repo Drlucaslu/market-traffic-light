@@ -16,7 +16,7 @@ import requests
 
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
                     "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
-TIMEOUT = 30
+TIMEOUT = (10, 40)  # (连接超时, 读取超时) 秒
 
 # FRED（Federal Reserve Economic Data，圣路易斯联储经济数据库）序列代码
 FRED_SERIES = {
@@ -63,14 +63,17 @@ FRED_SERIES = {
 
 def _get(url, **kw):
     last = None
-    for attempt in range(3):
+    kw.setdefault("headers", UA)
+    for attempt in range(2):
+        t0 = time.time()
         try:
-            r = requests.get(url, headers=UA, timeout=TIMEOUT, **kw)
+            r = requests.get(url, timeout=TIMEOUT, **kw)
             r.raise_for_status()
             return r
         except Exception as e:  # noqa: BLE001
             last = e
-            time.sleep(2 * (attempt + 1))
+            print(f"  失败 {url[:90]} 用时 {time.time() - t0:.0f}s：{str(e)[:120]}", flush=True)
+            time.sleep(3)
     raise last
 
 
@@ -163,8 +166,10 @@ def fetch_all() -> dict:
     start10 = (dt.date.today() - dt.timedelta(days=365 * 6)).isoformat()
     raw = {"fred": {}, "errors": {}, "fetched_at": dt.datetime.utcnow().isoformat() + "Z"}
     for sid in FRED_SERIES:
+        t0 = time.time()
         try:
             raw["fred"][sid] = fetch_fred(sid, start10)
+            print(f"FRED {sid}: {len(raw['fred'][sid])} 条，{time.time() - t0:.1f}s", flush=True)
         except Exception as e:  # noqa: BLE001
             raw["errors"][f"FRED:{sid}"] = str(e)[:200]
     for key, fn in [
@@ -174,6 +179,7 @@ def fetch_all() -> dict:
     ]:
         try:
             raw[key] = fn()
+            print(f"{key}: OK", flush=True)
         except Exception as e:  # noqa: BLE001
             raw["errors"][key] = str(e)[:200]
     raw["yahoo"] = {}
