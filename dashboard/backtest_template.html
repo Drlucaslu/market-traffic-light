@@ -126,18 +126,32 @@ function kpis(){
 }
 
 function research(){
-  const el=document.getElementById("rs"); const r3=(B.research||{}).iter3, r2=(B.research||{}).iter2;
-  if(!r3){ el.innerHTML='<div class="note">参数搜索结果暂缺。</div>'; return; }
-  const P={train:"1990–2014（找参数）",valid:"2015–2024（验证）",test:"最近两年（最终检验）"};
-  const f=(x,u="%")=>x==null?"—":`${x>0?"+":""}${x.toFixed(1)}${u}`;
-  const rows=["绿：恐慌且打折","红c：阴跌且基本面恶化（萨姆≥0.5 或信用利差扩大≥0.5）","红a：阴跌（打折不恐慌）","红b：过热","黄：其他","全部"];
-  let t=`<p style="font-size:14px;margin-top:0">我测试了 600 多种“回撤幅度 × VIX 水平 × 均线偏离 × 确认条件”的组合，只用 1990–2014 年的数据挑参数，再拿 2015–2024 年和最近两年检验。表里是“信号当天买入、持有 3 个月”的平均涨跌和上涨概率，对照是“任何一天买入”。</p>
-  <table><tr><th>状态</th>${Object.values(P).map(p=>`<th>${p}</th>`).join("")}</tr>`;
-  rows.forEach(k=>{ if(!r3[k]) return; t+=`<tr><td>${esc(k.replace(/^[^：]+：/,"").replace("全部","任何一天（对照）"))}</td>${Object.keys(P).map(p=>{const x=r3[k][p];return `<td>${x.days?`${f(x.fwd63)}，${Math.round(x.hit63)}% 上涨<br><span class="note">${x.share}% 的日子，${x.episodes} 次</span>`:"没出现"}</td>`}).join("")}</tr>`;});
-  t+=`</table>`;
-  if(r2){ t+=`<p style="font-size:14px">绿灯日按基本面分组（1990 年至今，3 个月后）：</p><table><tr><th>分组</th><th>平均涨跌</th><th>上涨概率</th><th>期间平均最大浮亏</th></tr>`;
-    ["萨姆规则 <0.3（无衰退迹象）","萨姆规则 ≥0.5（衰退已开始）","信用利差 3 个月扩大 <0.5","信用利差 3 个月扩大 ≥0.5","回撤≥10% 但 VIX<30（打折不恐慌）","所有交易日（对照）"].forEach(k=>{const x=r2[k]; if(x) t+=`<tr><td>${esc(k)}</td><td>${f(x.fwd63)}</td><td>${x.hit63}%</td><td>${f(x.pain63)}</td></tr>`;});
-    t+=`</table>`; }
+  const el=document.getElementById("rs"); const RS=B.research||{};
+  const f=(x,u="%")=>x==null?"—":`${x>0?"+":""}${(+x).toFixed(1)}${u}`;
+  const P={train:"1990–2014<br>找参数",valid:"2015–2024<br>验证",test:"最近两年<br>最终检验"};
+  let t=`<p style="font-size:14px;margin-top:0">做法：只用 1990–2014 年的数据挑参数，再拿 2015–2024 年和最近两年检验。“3 个月后”指信号当天买入、持有 63 个交易日的平均涨跌；“6 个月内跌 ≥15%”指之后半年里出现过一次 15% 以上下跌的概率。</p>`;
+  const g4=(RS.iter4&&RS.iter4.grid||[]).find(g=>g.params.panic_vix===30&&g.params.greed_vix===13&&g.params.greed_gap===10&&g.params.bad_k===2);
+  if(g4){
+    t+=`<h3 style="font-size:15px">一、情绪 × 基本面 四象限（1990 年至今）</h3><p class="note">恐慌 = VIX ≥ 30；乐观 = VIX ≤ 13 或高出 150 日均线 10% 以上；基本面差 = 6 个恶化信号亮了 2 个以上。</p>
+    <table><tr><th>组合</th><th>占全部日子</th><th>3 个月后平均</th><th>上涨概率</th><th>6 个月内跌 ≥15%</th></tr>`;
+    Object.entries(g4.q).forEach(([k,v])=>{const a=v.all; t+=`<tr><td>${esc(k)}</td><td>${a.share??"—"}%</td><td>${f(a.fwd63)}</td><td>${a.hit63??"—"}%</td><td>${a.crash15??"—"}%</td></tr>`;});
+    const b=RS.iter4.base.all; t+=`<tr><td>任何一天（对照）</td><td>100%</td><td>${f(b.fwd63)}</td><td>${b.hit63}%</td><td>${b.crash15}%</td></tr></table>`;
+  }
+  const rows=[];
+  const wg=(RS.iter4&&RS.iter4.wide_green)||[];
+  const pick=(vx,dd,bl)=>wg.find(w=>w.params.vix===vx&&w.params.dd===dd&&w.params.bad_lt===bl);
+  const add=(name,o)=>{ if(o) rows.push([name,o]); };
+  add("强绿：VIX ≥ 30、回撤 ≥ 10%、基本面不差", pick(30,-0.1,2));
+  add("绿：VIX ≥ 25、回撤 ≥ 7%、基本面不差", pick(25,-0.07,2));
+  add("绿灯全部（含浅绿）：VIX ≥ 25、回撤 ≥ 7%", pick(25,-0.07,7));
+  const r5=(RS.iter5||[]).find(r=>r.params.bad_ge===2&&r.params.trend==="below_ma"&&r.params.vix_lt===25);
+  add("红：基本面差 + 跌破 150 日线 + VIX < 25", r5);
+  if(RS.iter4) add("任何一天（对照）", RS.iter4.base);
+  if(rows.length){
+    t+=`<h3 style="font-size:15px">二、最终规则在三个时间段的表现</h3><table><tr><th>规则</th>${Object.values(P).map(p=>`<th>${p}</th>`).join("")}</tr>`;
+    rows.forEach(([n,o])=>{ t+=`<tr><td>${esc(n)}</td>${Object.keys(P).map(p=>{const x=o[p]||{};return x.fwd63==null?"<td>没出现</td>":`<td>${f(x.fwd63)}，${x.hit63}% 涨<br><span class="note">半年跌≥10%：${x.crash10??"—"}%｜${x.share??"—"}% 的日子</span></td>`}).join("")}</tr>`;});
+    t+=`</table>`;
+  }
   el.innerHTML=t;
 }
 
@@ -169,8 +183,9 @@ document.getElementById("app").innerHTML=`
   <p>1. 每个数据都按公布时间延后处理（例如 10 月 CPI 在 11 月中旬之后才“可见”），尽量避免用到当时还不知道的数据。但 FRED 上多数经济数据是<b>修订后的值</b>，和当时公布的初值可能有差别（萨姆规则用的是实时版本）。</p>
   <p>2. AAII 散户调查只有最近几个月的记录，CNN 恐惧与贪婪指数没有历史，所以回测里的“情绪列”主要由 VIX 决定。</p>
   <p>3. ISM PMI 的手动录入不参与回测，企业采购灯用费城和纽约联储调查代替。</p>
-  <p>4. 红灯（阴跌且基本面恶化）只在 2000–2002 年和 2008 年这类熊市里有效，2015 年以后出现的几次反而之后上涨，所以它的意思是“别急着抄底”，不是“卖出”。</p>
-  <p>5. 旧版阈值和权重是在看过近期市场后定的，回测结果偏乐观的可能性存在（过度拟合，Overfitting）。</p>
+  <p>4. 红灯的意思是“下跌风险明显升高”，不是“一定会跌”：历史上它出现后半年内跌 10% 以上的概率约为平时的 1.5–3 倍，但也有之后快速反弹的情况（例如 2025 年 4 月）。所以建议是暂停加仓、适度降到目标下限，而不是清仓。</p>
+  <p>5. “乐观 + 基本面差”在历史上并不是好的崩盘信号：VIX 很低时，半年内大跌的概率反而很低。真正危险的是基本面差、价格已经跌破均线、但大家还没恐慌的阶段。</p>
+  <p>6. 旧版阈值和权重是在看过近期市场后定的，回测结果偏乐观的可能性存在（过度拟合，Overfitting）。</p>
 </div>`;
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{MODE=b.dataset.m;draw();});
 draw();

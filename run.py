@@ -82,7 +82,11 @@ def main():
         from dashboard import backtest
         t0 = time.time()
         bt = backtest.run(raw, aaii_hist)
-        bt["research"] = {k: load_json(ROOT / "research" / f"{k}.json", None) for k in ("iter2", "iter3")}
+        bt["research"] = {k: load_json(ROOT / "research" / f"{k}.json", None) for k in ("iter2", "iter3", "iter4", "iter5")}
+        if bt["research"].get("iter4"):
+            r4 = bt["research"]["iter4"]
+            r4["grid"] = [g for g in r4.get("grid", []) if g["params"] == {"panic_vix": 30, "greed_vix": 13, "greed_gap": 10, "bad_k": 2}]
+            r4.pop("red", None)
         print(f"回测完成：{len(bt['rows'])} 个交易日，用时 {time.time() - t0:.0f}s")
         if not args.mock:
             (DATA / "backtest.json").write_text(json.dumps(bt, ensure_ascii=False))

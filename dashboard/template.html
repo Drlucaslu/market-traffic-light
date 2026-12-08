@@ -159,9 +159,9 @@ function render(){
   const tLab = s.temperature==null ? "—" : s.temperature<20?"极度恐慌":s.temperature<40?"恐慌":s.temperature<=60?"中性":s.temperature<=80?"乐观":"极度乐观";
   const chk = (D.state_checks||[]).map(g=>`<div class="sig"><b class="${g.on?"ok":"no"}">${g.on?"✓ 是":"○ 否"}</b><div>${esc(g.name)}<div class="rule">${esc(g.detail)}</div></div></div>`).join("");
   const rules = [
-    [0,"恐慌且打折：VIX ≥ 30 且回撤 ≥ 10%","基本面没恶化：积极补仓，分 3 批｜基本面恶化：先 1/4，见顶信号 ≥2 条再加 1/4"],
-    [1,"其他情况（含“过热”和“打折但不恐慌”）","按计划定投或持有；过热时不追高，可再平衡"],
-    [2,"阴跌且基本面恶化：回撤 ≥ 10%、VIX < 30，且萨姆规则 ≥ 0.5 或信用利差扩大","暂停加仓，等恐慌出现再补"],
+    [0,"恐慌 + 打折：VIX ≥ 25 且回撤 ≥ 7%","基本面不差：补 1/2（VIX ≥ 30 且回撤 ≥ 10% 时分 3 批积极补）｜基本面差：先 1/4，见顶信号 ≥2 条再加"],
+    [1,"其他情况（含“过热”和“基本面差但趋势未破”）","按计划定投或持有；过热不追高"],
+    [2,"基本面差 + 跌破 150 日均线 + VIX < 25（还没恐慌）","暂停加仓，偏重可降到目标下限，等恐慌再补"],
   ];
   const mx = `<table class="matrix"><tr><th>灯</th><th>条件</th><th>做法</th></tr>${rules.map(([c,cond,act])=>`<tr><th>${pill(c, CN[c])}</th><td class="${ov===c?"on":""}">${ov===c?"▶ ":""}${esc(cond)}</td><td class="${ov===c?"on":""}">${esc(act)}</td></tr>`).join("")}</table>`;
 
@@ -171,13 +171,16 @@ function render(){
     <div class="card"><div class="label">今日信号灯（补仓时机）</div>
       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">${pill(ov, ov==null?"数据缺失":`${CN[ov]}灯`)}<div class="action" style="margin:0">${esc(D.state)}</div></div>
       ${chk}
+      <details style="margin-top:8px"><summary style="font-size:13px">6 个基本面恶化信号（亮了 ${D.nbad ?? 0} 个）</summary>
+        ${(D.macro_flags||[]).map(g=>`<div class="sig"><b class="${g.on?"ok":"no"}" style="${g.on?"color:var(--crit)":""}">${g.on?"● 亮":"○ 无"}</b><div>${esc(g.name)}<div class="rule">${esc(g.detail)}</div></div></div>`).join("")}
+      </details>
       <div class="note">规则用 1990 年以来的数据做参数搜索选出，详见回测页。</div>
     </div>
     <div class="card"><div class="label">情绪温度计（Sentiment Thermometer，0 恐慌 – 100 贪婪）</div>
       <div style="display:flex;align-items:baseline;gap:12px"><div class="big">${s.temperature ?? "—"}</div><b>${tLab}</b></div>
       <div class="scale thermo"><div class="marker" style="left:${tPos}%"></div></div>
       <div class="ticks"><span>极度恐慌</span><span>中性</span><span>极度乐观</span></div>
-      <div class="note">综合 VIX、VIX 期限结构、AAII 散户情绪和 CNN 恐惧与贪婪指数。</div>
+      <div class="note">来源：${esc(s.temp_source||"")}。${s.composite!=null?`自制综合分（VIX、VIX 期限结构、AAII 平均）为 ${s.composite}，只作对照。`:""}情绪只用来理解市场，信号灯用的是 VIX 本身。</div>
       <div class="label" style="margin-top:14px">基本面背景分（Risk Score，0–2，越高越差）</div>
       <div style="display:flex;align-items:baseline;gap:10px"><div class="big" style="font-size:30px">${D.risk_score ?? "—"}</div>${pill(D.risk_color)}</div>
       <div class="scale"><div class="marker" style="left:${scorePos}%"></div></div>
@@ -192,7 +195,7 @@ function render(){
     h += `<div class="banner c2"><b>数据不全：</b>只有权重合计 ${D.coverage_weight} / 75 的灯拿到了数据（缺：${esc(D.missing.join("、"))}），基本面背景分暂时不可靠。</div>`;
   }
   if(ov===0 && D.fund_bad){
-    h += `<div class="banner c1">恐慌补仓中，但基本面已恶化：“恐慌见顶”信号已满足 <b>${D.panic_signals_met}</b> / ${D.panic_signals.length} 条。满足任意 2 条后，再加计划量的 1/4。</div>`;
+    h += `<div class="banner c1">浅绿：恐慌补仓中，但基本面差：“恐慌见顶”信号已满足 <b>${D.panic_signals_met}</b> / ${D.panic_signals.length} 条。满足任意 2 条后，再加计划量的 1/4。</div>`;
   }
   if(D.reminders.length || D.event_on){
     h += `<div class="banner c1">${D.event_on?"<b>临时事件风险开关已触发</b>。":""}${D.reminders.map(esc).join("<br>")}</div>`;
@@ -213,7 +216,7 @@ function render(){
     <div class="card lamp">${s.components.map(c=>compHTML(c,false)).join("") || "暂无数据"}</div>
     <div class="card lamp"><div class="label">VIX 恐慌指数（近一年）</div><div class="chart" id="chv"></div>
       <div class="note">VIX &gt; 30 为恐慌，&gt; 40 为极度恐慌；&lt; 13 为过度乐观。</div></div>
-    <div class="card lamp"><div class="label">“恐慌见顶”信号（绿灯且基本面恶化时，用来决定第二批补仓）</div>
+    <div class="card lamp"><div class="label">“恐慌见顶”信号（浅绿灯时用来决定第二批补仓）</div>
       ${D.panic_signals.map(g=>`<div class="sig"><b class="${g.on?"ok":"no"}">${g.on?"✓ 满足":"○ 未满足"}</b><div>${esc(g.name)}<div class="rule">${esc(g.detail)}</div></div></div>`).join("")}
     </div></div>`;
 

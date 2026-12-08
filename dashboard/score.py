@@ -523,8 +523,14 @@ def sentiment(f, y, cnn, aaii, ts):
         reasons.append(f"AAII 差值 {spread:+.0f} > +30")
     if overheat:
         reasons.append(f"标普高出 150 日均线 {ts['gap']:.1f}% > 12%")
-    temp = round(mean(temps)) if temps else None
+    composite = round(mean(temps)) if temps else None
+    # 温度计优先用 CNN 官方恐惧与贪婪指数（直接取自 CNN），拿不到时才用自制综合分
+    if cnn and cnn.get("score") is not None:
+        temp, temp_src = round(cnn["score"]), "CNN 恐惧与贪婪指数（官方数据）"
+    else:
+        temp, temp_src = composite, "自制综合分（CNN 数据缺失时的替代）"
     return {"components": comps, "column": col, "reasons": reasons, "temperature": temp,
+            "temp_source": temp_src, "composite": composite,
             "chart": series_tail(vix, 260, 2)}
 
 
@@ -713,13 +719,48 @@ def panic_top_signals(f, aaii_hist, ts):
     return sig
 
 
-# ---------- 总信号灯（2026-12-08 第二版，经 1990 年以来数据参数搜索确定） ----------
-# 绿 = 恐慌且打折：VIX ≥ 30 且 标普距 52 周高点回撤 ≥ 10%
-# 红 = 阴跌且基本面恶化：回撤 ≥ 10% 但 VIX < 30，同时 萨姆规则 ≥ 0.5 或 Baa 信用利差 3 个月扩大 ≥ 0.5
-# 黄 = 其他；其中“过热”（高出 150 日均线 ≥ 10% 且 VIX ≤ 16）提示不追高
-GREEN_VIX, GREEN_DD = 30, -10
+# ---------- 总信号灯（2026-12-08 第三版，经 1990 年以来数据参数搜索确定，见 research/） ----------
+# 基本面恶化信号（6 个，计数）：萨姆规则≥0.3、初请 4 周均值比 52 周低点高 20%、Baa 信用利差 3 个月扩大≥0.3、
+#   收益率曲线倒挂（10 年减 3 个月<0）、CPI 同比>4%、10 年期利率 3 个月上升≥0.75。≥2 个算“基本面差”。
+# 绿 = 恐慌且打折：VIX≥25 且回撤≥7%。其中 VIX≥30、回撤≥10% 且基本面不差 = 强绿。
+# 红 = 崩盘风险高：基本面差 + 标普跌破 150 日均线 + VIX<25（还没恐慌）。
+# 黄 = 其他；“过热”（高出 150 日均线≥10% 且 VIX≤16）提示不追高。
+GREEN_VIX, GREEN_DD = 25, -7
+STRONG_VIX, STRONG_DD = 30, -10
+RED_VIX = 25
 HOT_GAP, HOT_VIX = 10, 16
-BAD_SAHM, BAD_BAA = 0.5, 0.5
+BAD_K = 2
+
+
+def macro_flags(f):
+    flags = []
+    s = f.get("SAHMREALTIME", [])
+    v = s[-1][1] if s else None
+    flags.append(("萨姆规则 ≥ 0.3（失业率开始上升）", None if v is None else v >= 0.3,
+                  "—" if v is None else f"{v:+.2f}"))
+    s = f.get("ICSA", [])
+    if len(s) >= 56:
+        vals = [x for _, x in s]
+        ma4 = [mean(vals[i - 3:i + 1]) for i in range(3, len(vals))]
+        rise = (ma4[-1] / min(ma4[-52:]) - 1) * 100
+        flags.append(("初请失业金 4 周均值比 52 周低点高 ≥ 20%", rise >= 20, f"{rise:+.0f}%"))
+    else:
+        flags.append(("初请失业金 4 周均值比 52 周低点高 ≥ 20%", None, "—"))
+    s = f.get("BAA10Y", [])
+    chg = s[-1][1] - s[-64][1] if len(s) > 64 else None
+    flags.append(("Baa 公司债信用利差 3 个月扩大 ≥ 0.3", None if chg is None else chg >= 0.3,
+                  "—" if chg is None else f"{chg:+.2f}"))
+    s = f.get("T10Y3M", [])
+    v = s[-1][1] if s else None
+    flags.append(("收益率曲线倒挂（10 年减 3 个月 < 0）", None if v is None else v < 0,
+                  "—" if v is None else f"{v:+.2f}"))
+    v = yoy_monthly(f.get("CPIAUCSL", []))
+    flags.append(("CPI 同比 > 4%", None if v is None else v > 4, "—" if v is None else f"{v:.1f}%"))
+    s = f.get("DGS10", [])
+    chg = s[-1][1] - s[-64][1] if len(s) > 64 else None
+    flags.append(("10 年期利率 3 个月上升 ≥ 0.75", None if chg is None else chg >= 0.75,
+                  "—" if chg is None else f"{chg:+.2f}"))
+    return [{"name": n, "on": bool(o), "known": o is not None, "detail": d} for n, o, d in flags]
 
 
 def market_state(f, ts):
@@ -727,45 +768,47 @@ def market_state(f, ts):
     v = vix[-1][1] if vix else None
     dd = ts["dd"] if ts else None
     gap = ts["gap"] if ts else None
-    sahm = f.get("SAHMREALTIME", [])
-    sv = sahm[-1][1] if sahm else None
-    baa = f.get("BAA10Y", [])
-    bchg = baa[-1][1] - baa[-64][1] if len(baa) > 64 else None
-    bad = (sv is not None and sv >= BAD_SAHM) or (bchg is not None and bchg >= BAD_BAA)
+    flags = macro_flags(f)
+    nbad = sum(1 for x in flags if x["on"])
+    bad = nbad >= BAD_K
+    panic = v is not None and v >= GREEN_VIX
+    discount = dd is not None and dd <= GREEN_DD
+    hot = gap is not None and v is not None and gap >= HOT_GAP and v <= HOT_VIX
+    broken = gap is not None and gap < 0
     checks = [
-        {"name": f"VIX 恐慌指数 ≥ {GREEN_VIX}（恐慌）", "on": v is not None and v >= GREEN_VIX,
+        {"name": f"恐慌：VIX ≥ {GREEN_VIX}（≥ {STRONG_VIX} 为强烈恐慌）", "on": panic,
          "detail": "—" if v is None else f"现在 {v:.1f}"},
-        {"name": f"标普 500 距 52 周高点回撤 ≥ {-GREEN_DD}%（打折）", "on": dd is not None and dd <= GREEN_DD,
+        {"name": f"打折：标普距 52 周高点回撤 ≥ {-GREEN_DD}%（≥ {-STRONG_DD}% 为深度打折）", "on": discount,
          "detail": "—" if dd is None else f"现在 {dd:+.1f}%"},
-        {"name": f"基本面恶化：萨姆规则 ≥ {BAD_SAHM}，或 Baa 信用利差 3 个月扩大 ≥ {BAD_BAA}", "on": bad,
-         "detail": f"萨姆规则 {sv:+.2f}；Baa 利差 3 个月 {bchg:+.2f}" if sv is not None and bchg is not None else "数据不全"},
-        {"name": f"过热：高出 150 日均线 ≥ {HOT_GAP}% 且 VIX ≤ {HOT_VIX}",
-         "on": gap is not None and v is not None and gap >= HOT_GAP and v <= HOT_VIX,
+        {"name": f"基本面差：6 个恶化信号中亮了 ≥ {BAD_K} 个", "on": bad,
+         "detail": f"亮了 {nbad} 个" + (f"：{'、'.join(x['name'].split('（')[0] for x in flags if x['on'])}" if nbad else "")},
+        {"name": "趋势破位：标普跌破 150 日均线", "on": broken,
          "detail": "—" if gap is None else f"偏离均线 {gap:+.1f}%"},
     ]
-    panic, discount, hot = checks[0]["on"], checks[1]["on"], checks[3]["on"]
+    res = {"checks": checks, "bad": bad, "nbad": nbad, "macro_flags": flags}
     if v is None or dd is None:
-        return {"color": None, "state": "数据不足", "action": "数据不足", "kind": "hold",
-                "checks": checks, "bad": bad}
+        return {**res, "color": None, "state": "数据不足", "action": "数据不足", "kind": "hold"}
     if panic and discount:
-        color, state = G, "补仓时机：恐慌且打折"
-        if bad:
-            action, kind = ("分批补仓：先投计划量的 1/4，满足任意两条“恐慌见顶”信号后再加 1/4"
-                            "（基本面已恶化，历史上之后平均还会再跌约 9%）"), "buy"
-        else:
-            action, kind = "积极补仓，分 3 批，每批计划量的 1/3（基本面未恶化，历史上 3 个月后上涨概率约 9 成）", "buy"
-    elif discount and bad:
-        color, state = R, "高风险：阴跌且基本面恶化"
-        action, kind = "暂停加仓，不急着抄底，等 VIX ≥ 30 的恐慌出现再分批补", "wait"
-    else:
-        color = Y
-        if hot:
-            state, action, kind = "过热", "持有，不追高；仓位超出目标时可再平衡", "hold"
-        elif discount:
-            state, action, kind = "打折但不恐慌", "按计划定投，不额外加码，等恐慌出现", "hold"
-        else:
-            state, action, kind = "正常", "按计划定投或持有", "hold"
-    return {"color": color, "state": state, "action": action, "kind": kind, "checks": checks, "bad": bad}
+        if not bad and v >= STRONG_VIX and dd <= STRONG_DD:
+            return {**res, "color": G, "state": "强绿：深度恐慌 + 深度打折，基本面不差",
+                    "action": "积极补仓，分 3 批，每批计划量的 1/3（历史上 3 个月后平均 +11%，9 成上涨）",
+                    "kind": "buy"}
+        if not bad:
+            return {**res, "color": G, "state": "绿灯：恐慌 + 打折，基本面不差",
+                    "action": "补仓计划量的 1/2，分 2 批（历史上 3 个月后平均 +6.5%，约 77% 上涨）", "kind": "buy"}
+        return {**res, "color": G, "state": "浅绿：恐慌 + 打折，但基本面差",
+                "action": "试探性补仓：先投计划量的 1/4，满足任意两条“恐慌见顶”信号后再加 1/4", "kind": "buy"}
+    if bad and broken and v < RED_VIX:
+        return {**res, "color": R, "state": "红灯：基本面差 + 趋势破位 + 还没恐慌",
+                "action": "暂停加仓；仓位偏重可适度降到目标下限。等 VIX ≥ 25 的恐慌出现再分批补",
+                "kind": "sell"}
+    if hot:
+        return {**res, "color": Y, "state": "黄灯：过热", "action": "持有，不追高；仓位超出目标时可再平衡",
+                "kind": "hold"}
+    if bad:
+        return {**res, "color": Y, "state": "黄灯：基本面差但趋势未破",
+                "action": "按计划定投，不额外加码；若跌破 150 日均线会转红灯", "kind": "hold"}
+    return {**res, "color": Y, "state": "黄灯：正常", "action": "按计划定投或持有", "kind": "hold"}
 
 
 def compute(raw: dict, manual: dict, aaii_hist: list, today: dt.date | None = None) -> dict:
@@ -848,6 +891,8 @@ def compute(raw: dict, manual: dict, aaii_hist: list, today: dt.date | None = No
         "state": ms["state"],
         "state_checks": ms["checks"],
         "fund_bad": ms["bad"],
+        "macro_flags": ms["macro_flags"],
+        "nbad": ms["nbad"],
         "action": ms["action"],
         "action_kind": ms["kind"],
         "panic_signals": signals,
