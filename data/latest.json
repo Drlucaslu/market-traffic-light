@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08 02:40 UTC",
+ "generated_at": "2026-12-08 02:41 UTC",
  "as_of": "2026-12-08",
  "lamps": [
   {
@@ -3570,6 +3570,14 @@
     "rule": "<0.9 平静 / 0.9–1.0 紧张 / >1.0 恐慌（倒挂）"
    },
    {
+    "name": "AAII 散户情绪：看多减看空（American Association of Individual Investors）",
+    "value": 8.0,
+    "display": "+8.0（看多 42.7%，看空 34.7%，正常）",
+    "date": "2026-12-02",
+    "color": null,
+    "rule": ">+30 过度乐观 / −20 至 +30 正常 / <−20 过度悲观"
+   },
+   {
     "name": "看跌/看涨期权比率（Put/Call Ratio，CNN 口径 5 日平均）",
     "value": 0.79968938940026,
     "display": "0.80（正常）",
@@ -3596,7 +3604,7 @@
   ],
   "column": "neutral",
   "reasons": [],
-  "temperature": 44,
+  "temperature": 48,
   "chart": [
    [
     "2025-11-28",
@@ -4212,15 +4220,18 @@
    "detail": "近 60 日高点 3.77%，现在 3.55%，收窄 0.22"
   },
   {
+   "name": "AAII 看多减看空从 −20 以下回升转正",
+   "on": true,
+   "detail": "最近几周：-4、-14、-21、-9、-8、+8"
+  },
+  {
    "name": "标普 500 重新站上 150 日均线，或均线停止下行",
    "on": true,
    "detail": "偏离均线 -4.3%，均线 20 日变化 +0.55%"
   }
  ],
- "panic_signals_met": 2,
+ "panic_signals_met": 3,
  "missing": [],
  "coverage_weight": 75.0,
- "errors": {
-  "aaii": "time data 'Dec 2 2026' does not match format '%B %d %Y'"
- }
+ "errors": {}
 }
