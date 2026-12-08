@@ -1,7 +1,7 @@
 [
  {
   "date": "2026-12-08",
-  "risk_score": 0.71,
+  "risk_score": 1.0,
   "overall": 1,
   "column": "neutral",
   "temperature": 44,
@@ -11,7 +11,7 @@
    "pmi": null,
    "demand": null,
    "rates": null,
-   "auction": 0,
+   "auction": null,
    "credit": null,
    "trend": 1
   }
