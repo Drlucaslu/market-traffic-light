@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08 04:55 UTC",
+ "generated_at": "2026-12-08 04:59 UTC",
  "as_of": "2026-12-08",
  "lamps": [
   {
@@ -4906,7 +4906,7 @@
  "old_action": "减仓到防守仓位",
  "old_action_kind": "sell",
  "overall": 1,
- "state": "黄灯：正常",
+ "state": "黄灯：打折但不恐慌",
  "state_checks": [
   {
    "name": "恐慌：VIX ≥ 25（≥ 30 为强烈恐慌）",
@@ -4919,6 +4919,16 @@
    "detail": "现在 -7.6%"
   },
   {
+   "name": "高位：标普 20 日均线创历史新高",
+   "on": false,
+   "detail": "距历史最高 -5.0%"
+  },
+  {
+   "name": "过度乐观：VIX ≤ 15",
+   "on": false,
+   "detail": "现在 23.3"
+  },
+  {
    "name": "基本面差：6 个恶化信号中亮了 ≥ 2 个",
    "on": false,
    "detail": "亮了 1 个：CPI 同比 > 4%"
@@ -4927,6 +4937,23 @@
    "name": "趋势破位：标普跌破 150 日均线",
    "on": true,
    "detail": "偏离均线 -4.3%"
+  },
+  {
+   "name": "趋势向上：在 150 日均线上方且均线上升",
+   "on": false,
+   "detail": "均线 20 日变化 +0.55%"
+  }
+ ],
+ "buy_checks": [
+  {
+   "name": "恐慌：VIX ≥ 25（≥ 30 为强烈恐慌）",
+   "on": false,
+   "detail": "现在 23.3"
+  },
+  {
+   "name": "打折：标普距 52 周高点回撤 ≥ 7%（≥ 10% 为深度打折）",
+   "on": true,
+   "detail": "现在 -7.6%"
   },
   {
    "name": "高位：标普 20 日均线创历史新高",
@@ -4939,6 +4966,25 @@
    "detail": "现在 23.3"
   }
  ],
+ "cond_checks": [
+  {
+   "name": "基本面差：6 个恶化信号中亮了 ≥ 2 个",
+   "on": false,
+   "detail": "亮了 1 个：CPI 同比 > 4%"
+  },
+  {
+   "name": "趋势破位：标普跌破 150 日均线",
+   "on": true,
+   "detail": "偏离均线 -4.3%"
+  },
+  {
+   "name": "趋势向上：在 150 日均线上方且均线上升",
+   "on": false,
+   "detail": "均线 20 日变化 +0.55%"
+  }
+ ],
+ "cond_color": 1,
+ "cond_state": "黄灯：趋势走平或偏弱",
  "fund_bad": false,
  "macro_flags": [
   {
