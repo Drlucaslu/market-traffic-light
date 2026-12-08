@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08 03:55 UTC",
+ "generated_at": "2026-12-08 04:26 UTC",
  "as_of": "2026-12-08",
  "lamps": [
   {
@@ -4549,9 +4549,36 @@
  ],
  "risk_score": 1.48,
  "base_score": 1.28,
- "overall": 2,
- "action": "减仓到防守仓位",
- "action_kind": "sell",
+ "risk_color": 2,
+ "old_action": "减仓到防守仓位",
+ "old_action_kind": "sell",
+ "overall": 1,
+ "state": "正常",
+ "state_checks": [
+  {
+   "name": "VIX 恐慌指数 ≥ 30（恐慌）",
+   "on": false,
+   "detail": "现在 23.3"
+  },
+  {
+   "name": "标普 500 距 52 周高点回撤 ≥ 10%（打折）",
+   "on": false,
+   "detail": "现在 -7.6%"
+  },
+  {
+   "name": "基本面恶化：萨姆规则 ≥ 0.5，或 Baa 信用利差 3 个月扩大 ≥ 0.5",
+   "on": false,
+   "detail": "萨姆规则 -0.03；Baa 利差 3 个月 -0.02"
+  },
+  {
+   "name": "过热：高出 150 日均线 ≥ 10% 且 VIX ≤ 16",
+   "on": false,
+   "detail": "偏离均线 -4.3%"
+  }
+ ],
+ "fund_bad": false,
+ "action": "按计划定投或持有",
+ "action_kind": "hold",
  "panic_signals": [
   {
    "name": "VIX 冲过 30 后回落，连续 3 天收在 25 以下",
