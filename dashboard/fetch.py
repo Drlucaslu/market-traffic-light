@@ -234,13 +234,13 @@ def fetch_aaii() -> list[dict]:
 
 
 def fetch_all() -> dict:
-    start10 = (dt.date.today() - dt.timedelta(days=365 * 6)).isoformat()
+    start10 = (dt.date.today() - dt.timedelta(days=365 * 8)).isoformat()
     raw = {"fred": {}, "errors": {}, "fetched_at": dt.datetime.utcnow().isoformat() + "Z"}
     # 每日行情优先用雅虎财经（GitHub 服务器可以访问），FRED 作后备
     yahoo_as_fred = {"SP500": "^GSPC", "VIXCLS": "^VIX", "VXVCLS": "^VIX3M"}
     for sid, sym in yahoo_as_fred.items():
         try:
-            raw["fred"][sid] = fetch_yahoo(sym, "6y")
+            raw["fred"][sid] = fetch_yahoo(sym, "10y")
             print(f"Yahoo {sym} -> {sid}: {len(raw['fred'][sid])} 条", flush=True)
         except Exception as e:  # noqa: BLE001
             raw["errors"][f"yahoo:{sym}"] = str(e)[:200]
@@ -272,7 +272,7 @@ def fetch_all() -> dict:
     raw["yahoo"] = {}
     for sym in ["RSP", "SPY", "^MOVE"]:
         try:
-            raw["yahoo"][sym] = fetch_yahoo(sym)
+            raw["yahoo"][sym] = fetch_yahoo(sym, "5y")
         except Exception as e:  # noqa: BLE001
             raw["errors"][f"yahoo:{sym}"] = str(e)[:200]
     # FRED 拿不到时，10 年/30 年收益率用雅虎财经 ^TNX/^TYX 顶上

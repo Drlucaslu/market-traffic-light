@@ -35,6 +35,7 @@ def merge_aaii(hist, new):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mock", action="store_true")
+    ap.add_argument("--no-backtest", action="store_true")
     args = ap.parse_args()
     DATA.mkdir(exist_ok=True)
     SITE.mkdir(exist_ok=True)
@@ -75,6 +76,16 @@ def main():
 
     html = render.render(result)
     (SITE / "index.html").write_text(html, encoding="utf-8")
+
+    if not args.no_backtest:
+        import time
+        from dashboard import backtest
+        t0 = time.time()
+        bt = backtest.run(raw, aaii_hist)
+        print(f"回测完成：{len(bt['rows'])} 个交易日，用时 {time.time() - t0:.0f}s")
+        if not args.mock:
+            (DATA / "backtest.json").write_text(json.dumps(bt, ensure_ascii=False))
+        (SITE / "backtest.html").write_text(render.render_backtest(bt), encoding="utf-8")
     print(f"风险分 {result['risk_score']}，总灯 {score.COLOR_NAME[result['overall']]}，"
           f"情绪 {result['sentiment']['column']}，建议：{result['action']}")
     if result["errors"]:

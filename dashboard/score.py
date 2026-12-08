@@ -267,7 +267,7 @@ def _num(v):
         return None
 
 
-def lamp_auction(f, auctions):
+def lamp_auction(f, auctions, today=None):
     """国债拍卖热度：10/20/30 年期（含增发 reopening），与同期限前 6 次平均比较。"""
     if not auctions:
         return [], [], 6
@@ -335,7 +335,7 @@ def lamp_auction(f, auctions):
                       "d_pd": d_pd, "color": c})
             scored.append(r)
     scored.sort(key=lambda r: r["date"])
-    cutoff = (dt.date.today() - dt.timedelta(days=75)).isoformat()
+    cutoff = ((today or dt.date.today()) - dt.timedelta(days=75)).isoformat()
     comps = []
     for term in (10, 20, 30):
         rs = [r for r in scored if r["term"] == term and r["date"] >= cutoff]
@@ -656,9 +656,21 @@ def policy_liquidity(f):
         regime = "观望：利率方向未明"
     else:
         regime = "数据不足"
+    # 计分方案（待用户确认权重）：绿=预防式宽松且流动性不减；红=预期加息且流动性减少，或救火式宽松
+    liq_down = liq_chg is not None and liq_chg < -1
+    if exp is None:
+        color = None
+    elif exp == "cut" and recession:
+        color = R
+    elif exp == "cut" and not liq_down:
+        color = G
+    elif exp == "hike" and liq_down:
+        color = R
+    else:
+        color = Y
     if liq_chg is not None:
         regime += "；流动性" + ("在增加" if liq_chg > 1 else "在减少" if liq_chg < -1 else "大致持平")
-    return {"components": comps, "regime": regime, "chart": chart}
+    return {"components": comps, "regime": regime, "chart": chart, "color": color}
 
 
 # ---------- 合成 ----------
@@ -722,7 +734,7 @@ def compute(raw: dict, manual: dict, aaii_hist: list, today: dt.date | None = No
         note="图：费城联储制造业指数。ISM PMI 没有免费接口，可在 manual_inputs.json 手动录入，录入后优先使用")
     add("demand", 4, "实体需求", "Real Demand", "底层经济", lamp_demand(f), note="图：电力生产指数")
     add("rates", 5, "长期利率", "Long-Term Rates", "债市", lamp_rates(f), note="图：10 年期美债收益率 %")
-    ac, achart, aw = lamp_auction(f, raw.get("auctions"))
+    ac, achart, aw = lamp_auction(f, raw.get("auctions"), today)
     add("auction", 6, "国债拍卖热度", "Treasury Auction Demand", "债市", (ac, achart), weight=aw,
         chart_kind="bar", note="图：10 年期拍卖投标倍数。尾差用拍卖日收盘收益率近似" +
                                ("；最近两场长期限拍卖连续红灯，权重加倍" if aw == 12 else ""))
