@@ -113,28 +113,38 @@ def _td_auctions() -> list[dict]:
         rows = _get("https://www.treasurydirect.gov/TA_WS/securities/auctioned",
                     params={"format": "json", "type": typ, "pagesize": "250"}).json()
         if rows and typ == "Note":
-            print("  TreasuryDirect 字段：", sorted(rows[0].keys()), flush=True)
-            print("  示例：", {k: rows[0][k] for k in list(rows[0])[:12]}, flush=True)
+            print("  示例：", {k: rows[0].get(k) for k in ("competitiveAuctionCloseDate", "type",
+                  "securityTerm", "highYield", "bidToCoverRatio", "indirectBiddersCompetitiveParAwarded")},
+                  flush=True)
         for r0 in rows:
-            r = {k.lower(): v for k, v in r0.items()}
-            r.update({k: v for k, v in r0.items()})
+            def num(k):
+                try:
+                    return float(r0.get(k) or 0)
+                except ValueError:
+                    return 0.0
+            ind = num("indirectBiddersCompetitiveParAwarded")
+            pdl = num("primaryDealersCompetitiveParAwarded")
+            dirc = num("directBiddersCompetitiveParAwarded")
+            comp_total = ind + pdl + dirc
             out.append({
-                "auction_date": ((r.get("auctionDate") or r.get("auctiondate")) or "")[:10],
-                "issue_date": ((r.get("issueDate") or r.get("issuedate")) or "")[:10],
-                "maturity_date": ((r.get("maturityDate") or r.get("maturitydate")) or "")[:10],
-                "security_term": (r.get("securityTerm") or r.get("securityterm")),
-                "security_type": r.get("type") or typ,
-                "bid_to_cover_ratio": (r.get("bidToCoverRatio") or r.get("bidtocoverratio")),
-                "high_yield": (r.get("highYield") or r.get("highyield")),
-                "indirect_bidder_accepted": (r.get("indirectBidderAccepted") or r.get("indirectbidderaccepted")),
-                "primary_dealer_accepted": (r.get("primaryDealerAccepted") or r.get("primarydealeraccepted")),
-                "total_accepted": (r.get("totalAccepted") or r.get("totalaccepted")),
-                "inflation_index_security": r.get("tips") or (r.get("inflationIndexSecurity") or r.get("inflationindexsecurity")),
-                "floating_rate": (r.get("floatingRate") or r.get("floatingrate")),
+                "auction_date": (r0.get("auctionDate") or r0.get("competitiveAuctionCloseDate")
+                                 or "")[:10],
+                "issue_date": (r0.get("issueDate") or "")[:10],
+                "maturity_date": (r0.get("maturityDate") or "")[:10],
+                "security_term": r0.get("securityTerm"),
+                "security_type": r0.get("type") or r0.get("securityType") or typ,
+                "bid_to_cover_ratio": r0.get("bidToCoverRatio"),
+                "high_yield": r0.get("highYield"),
+                # 按竞争性投标中标额计算各类投标人占比（市场惯例）
+                "indirect_bidder_accepted": ind if comp_total else None,
+                "primary_dealer_accepted": pdl if comp_total else None,
+                "total_accepted": comp_total or None,
+                "inflation_index_security": "Yes" if "TIPS" in str(r0.get("type", "")) else "No",
+                "floating_rate": r0.get("floatingRate"),
                 "source": "TreasuryDirect",
             })
-    if not out:
-        raise ValueError("TreasuryDirect 没有数据")
+    if not any(r["auction_date"] and r["bid_to_cover_ratio"] for r in out):
+        raise ValueError("TreasuryDirect 没有可用数据")
     return out
 
 
