@@ -1,0 +1,1326 @@
+[
+ {
+  "params": {
+   "bad_ge": 1,
+   "trend": "below_ma",
+   "vix_lt": null
+  },
+  "all": {
+   "share": 20.4,
+   "episodes": 40,
+   "fwd63": 1.06,
+   "hit63": 57,
+   "crash10": 48,
+   "crash15": 31
+  },
+  "train": {
+   "share": 22.6,
+   "episodes": 27,
+   "fwd63": -0.27,
+   "hit63": 53,
+   "crash10": 53,
+   "crash15": 37
+  },
+  "valid": {
+   "share": 16.6,
+   "episodes": 11,
+   "fwd63": 4.36,
+   "hit63": 67,
+   "crash10": 32,
+   "crash15": 14
+  },
+  "test": {
+   "share": 12.3,
+   "episodes": 2,
+   "fwd63": 12.66,
+   "hit63": 100,
+   "crash10": 38,
+   "crash15": 0
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 1,
+   "trend": "below_ma",
+   "vix_lt": 20
+  },
+  "all": {
+   "share": 2.6,
+   "episodes": 32,
+   "fwd63": 1.07,
+   "hit63": 68,
+   "crash10": 31,
+   "crash15": 19
+  },
+  "train": {
+   "share": 2.8,
+   "episodes": 20,
+   "fwd63": -0.09,
+   "hit63": 67,
+   "crash10": 32,
+   "crash15": 25
+  },
+  "valid": {
+   "share": 2.4,
+   "episodes": 10,
+   "fwd63": 4.2,
+   "hit63": 68,
+   "crash10": 22,
+   "crash15": 2
+  },
+  "test": {
+   "share": 1.4,
+   "episodes": 2,
+   "fwd63": 5.64,
+   "hit63": 100,
+   "crash10": 100,
+   "crash15": 0
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 1,
+   "trend": "below_ma",
+   "vix_lt": 25
+  },
+  "all": {
+   "share": 9.4,
+   "episodes": 42,
+   "fwd63": -1.7,
+   "hit63": 49,
+   "crash10": 57,
+   "crash15": 39
+  },
+  "train": {
+   "share": 10.3,
+   "episodes": 28,
+   "fwd63": -3.24,
+   "hit63": 42,
+   "crash10": 63,
+   "crash15": 48
+  },
+  "valid": {
+   "share": 7.5,
+   "episodes": 12,
+   "fwd63": 2.03,
+   "hit63": 62,
+   "crash10": 36,
+   "crash15": 13
+  },
+  "test": {
+   "share": 7.1,
+   "episodes": 2,
+   "fwd63": 9.34,
+   "hit63": 100,
+   "crash10": 56,
+   "crash15": 0
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 1,
+   "trend": "below_falling",
+   "vix_lt": null
+  },
+  "all": {
+   "share": 15.9,
+   "episodes": 20,
+   "fwd63": 0.6,
+   "hit63": 55,
+   "crash10": 51,
+   "crash15": 34
+  },
+  "train": {
+   "share": 18.2,
+   "episodes": 13,
+   "fwd63": -0.87,
+   "hit63": 50,
+   "crash10": 59,
+   "crash15": 42
+  },
+  "valid": {
+   "share": 12.4,
+   "episodes": 6,
+   "fwd63": 5.03,
+   "hit63": 71,
+   "crash10": 22,
+   "crash15": 4
+  },
+  "test": {
+   "share": 4.2,
+   "episodes": 1,
+   "fwd63": 15.26,
+   "hit63": 100,
+   "crash10": 0,
+   "crash15": 0
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 1,
+   "trend": "below_falling",
+   "vix_lt": 20
+  },
+  "all": {
+   "share": 1.5,
+   "episodes": 15,
+   "fwd63": -0.57,
+   "hit63": 65,
+   "crash10": 36,
+   "crash15": 25
+  },
+  "train": {
+   "share": 1.7,
+   "episodes": 11,
+   "fwd63": -2.0,
+   "hit63": 65,
+   "crash10": 45,
+   "crash15": 33
+  },
+  "valid": {
+   "share": 1.5,
+   "episodes": 4,
+   "fwd63": 3.36,
+   "hit63": 66,
+   "crash10": 11,
+   "crash15": 3
+  },
+  "test": {
+   "days": 0,
+   "episodes": 0
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 1,
+   "trend": "below_falling",
+   "vix_lt": 25
+  },
+  "all": {
+   "share": 6.6,
+   "episodes": 22,
+   "fwd63": -2.98,
+   "hit63": 42,
+   "crash10": 62,
+   "crash15": 45
+  },
+  "train": {
+   "share": 7.5,
+   "episodes": 15,
+   "fwd63": -4.62,
+   "hit63": 36,
+   "crash10": 73,
+   "crash15": 57
+  },
+  "valid": {
+   "share": 5.2,
+   "episodes": 6,
+   "fwd63": 1.68,
+   "hit63": 62,
+   "crash10": 26,
+   "crash15": 5
+  },
+  "test": {
+   "share": 2.2,
+   "episodes": 1,
+   "fwd63": 12.74,
+   "hit63": 100,
+   "crash10": 0,
+   "crash15": 0
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 1,
+   "trend": "dd5",
+   "vix_lt": null
+  },
+  "all": {
+   "share": 24.4,
+   "episodes": 41,
+   "fwd63": 1.7,
+   "hit63": 60,
+   "crash10": 44,
+   "crash15": 29
+  },
+  "train": {
+   "share": 25.5,
+   "episodes": 26,
+   "fwd63": 0.17,
+   "hit63": 54,
+   "crash10": 51,
+   "crash15": 36
+  },
+  "valid": {
+   "share": 23.9,
+   "episodes": 13,
+   "fwd63": 5.02,
+   "hit63": 72,
+   "crash10": 24,
+   "crash15": 12
+  },
+  "test": {
+   "share": 12.3,
+   "episodes": 2,
+   "fwd63": 12.66,
+   "hit63": 100,
+   "crash10": 38,
+   "crash15": 0
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 1,
+   "trend": "dd5",
+   "vix_lt": 20
+  },
+  "all": {
+   "share": 3.1,
+   "episodes": 35,
+   "fwd63": -0.26,
+   "hit63": 61,
+   "crash10": 37,
+   "crash15": 30
+  },
+  "train": {
+   "share": 2.5,
+   "episodes": 20,
+   "fwd63": -4.93,
+   "hit63": 44,
+   "crash10": 56,
+   "crash15": 49
+  },
+  "valid": {
+   "share": 4.8,
+   "episodes": 13,
+   "fwd63": 5.73,
+   "hit63": 82,
+   "crash10": 9,
+   "crash15": 6
+  },
+  "test": {
+   "share": 1.4,
+   "episodes": 2,
+   "fwd63": 5.64,
+   "hit63": 100,
+   "crash10": 100,
+   "crash15": 0
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 1,
+   "trend": "dd5",
+   "vix_lt": 25
+  },
+  "all": {
+   "share": 11.3,
+   "episodes": 45,
+   "fwd63": -1.29,
+   "hit63": 50,
+   "crash10": 53,
+   "crash15": 38
+  },
+  "train": {
+   "share": 11.2,
+   "episodes": 29,
+   "fwd63": -3.58,
+   "hit63": 40,
+   "crash10": 66,
+   "crash15": 51
+  },
+  "valid": {
+   "share": 12.2,
+   "episodes": 14,
+   "fwd63": 3.1,
+   "hit63": 69,
+   "crash10": 23,
+   "crash15": 12
+  },
+  "test": {
+   "share": 7.1,
+   "episodes": 2,
+   "fwd63": 9.34,
+   "hit63": 100,
+   "crash10": 56,
+   "crash15": 0
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 1,
+   "trend": "none",
+   "vix_lt": null
+  },
+  "all": {
+   "share": 52.2,
+   "episodes": 36,
+   "fwd63": 1.95,
+   "hit63": 66,
+   "crash10": 30,
+   "crash15": 20
+  },
+  "train": {
+   "share": 48.9,
+   "episodes": 23,
+   "fwd63": 0.69,
+   "hit63": 60,
+   "crash10": 35,
+   "crash15": 23
+  },
+  "valid": {
+   "share": 59.3,
+   "episodes": 9,
+   "fwd63": 4.32,
+   "hit63": 77,
+   "crash10": 21,
+   "crash15": 12
+  },
+  "test": {
+   "share": 58.4,
+   "episodes": 5,
+   "fwd63": 3.4,
+   "hit63": 67,
+   "crash10": 34,
+   "crash15": 24
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 1,
+   "trend": "none",
+   "vix_lt": 20
+  },
+  "all": {
+   "share": 25.9,
+   "episodes": 50,
+   "fwd63": 1.54,
+   "hit63": 68,
+   "crash10": 20,
+   "crash15": 14
+  },
+  "train": {
+   "share": 22.2,
+   "episodes": 30,
+   "fwd63": 0.51,
+   "hit63": 64,
+   "crash10": 19,
+   "crash15": 13
+  },
+  "valid": {
+   "share": 32.0,
+   "episodes": 16,
+   "fwd63": 3.57,
+   "hit63": 78,
+   "crash10": 18,
+   "crash15": 11
+  },
+  "test": {
+   "share": 41.8,
+   "episodes": 5,
+   "fwd63": 0.57,
+   "hit63": 56,
+   "crash10": 38,
+   "crash15": 33
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 1,
+   "trend": "none",
+   "vix_lt": 25
+  },
+  "all": {
+   "share": 38.1,
+   "episodes": 48,
+   "fwd63": 1.03,
+   "hit63": 64,
+   "crash10": 29,
+   "crash15": 19
+  },
+  "train": {
+   "share": 33.9,
+   "episodes": 31,
+   "fwd63": -0.41,
+   "hit63": 57,
+   "crash10": 33,
+   "crash15": 23
+  },
+  "valid": {
+   "share": 45.6,
+   "episodes": 14,
+   "fwd63": 3.5,
+   "hit63": 77,
+   "crash10": 20,
+   "crash15": 12
+  },
+  "test": {
+   "share": 52.5,
+   "episodes": 4,
+   "fwd63": 2.25,
+   "hit63": 64,
+   "crash10": 37,
+   "crash15": 26
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 2,
+   "trend": "below_ma",
+   "vix_lt": null
+  },
+  "all": {
+   "share": 11.1,
+   "episodes": 20,
+   "fwd63": 0.11,
+   "hit63": 53,
+   "crash10": 52,
+   "crash15": 38
+  },
+  "train": {
+   "share": 12.8,
+   "episodes": 14,
+   "fwd63": -1.22,
+   "hit63": 50,
+   "crash10": 58,
+   "crash15": 44
+  },
+  "valid": {
+   "share": 8.4,
+   "episodes": 5,
+   "fwd63": 3.95,
+   "hit63": 63,
+   "crash10": 32,
+   "crash15": 15
+  },
+  "test": {
+   "share": 4.0,
+   "episodes": 1,
+   "fwd63": 13.59,
+   "hit63": 100,
+   "crash10": 35,
+   "crash15": 0
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 2,
+   "trend": "below_ma",
+   "vix_lt": 20
+  },
+  "all": {
+   "share": 0.5,
+   "episodes": 10,
+   "fwd63": -3.52,
+   "hit63": 49,
+   "crash10": 55,
+   "crash15": 51
+  },
+  "train": {
+   "share": 0.7,
+   "episodes": 9,
+   "fwd63": -5.09,
+   "hit63": 45,
+   "crash10": 60,
+   "crash15": 55
+  },
+  "valid": {
+   "share": 0.2,
+   "episodes": 1,
+   "fwd63": 14.93,
+   "hit63": 100,
+   "crash10": 0,
+   "crash15": 0
+  },
+  "test": {
+   "days": 0,
+   "episodes": 0
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 2,
+   "trend": "below_ma",
+   "vix_lt": 25
+  },
+  "all": {
+   "share": 4.3,
+   "episodes": 20,
+   "fwd63": -3.34,
+   "hit63": 41,
+   "crash10": 62,
+   "crash15": 51
+  },
+  "train": {
+   "share": 5.2,
+   "episodes": 13,
+   "fwd63": -4.66,
+   "hit63": 36,
+   "crash10": 67,
+   "crash15": 58
+  },
+  "valid": {
+   "share": 2.5,
+   "episodes": 6,
+   "fwd63": 0.75,
+   "hit63": 56,
+   "crash10": 35,
+   "crash15": 24
+  },
+  "test": {
+   "share": 2.6,
+   "episodes": 1,
+   "fwd63": 10.36,
+   "hit63": 100,
+   "crash10": 54,
+   "crash15": 0
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 2,
+   "trend": "below_falling",
+   "vix_lt": null
+  },
+  "all": {
+   "share": 9.7,
+   "episodes": 14,
+   "fwd63": -0.44,
+   "hit63": 51,
+   "crash10": 55,
+   "crash15": 40
+  },
+  "train": {
+   "share": 11.5,
+   "episodes": 9,
+   "fwd63": -1.84,
+   "hit63": 46,
+   "crash10": 63,
+   "crash15": 48
+  },
+  "valid": {
+   "share": 6.7,
+   "episodes": 4,
+   "fwd63": 4.9,
+   "hit63": 69,
+   "crash10": 25,
+   "crash15": 7
+  },
+  "test": {
+   "share": 1.6,
+   "episodes": 1,
+   "fwd63": 14.44,
+   "hit63": 100,
+   "crash10": 0,
+   "crash15": 0
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 2,
+   "trend": "below_falling",
+   "vix_lt": 20
+  },
+  "all": {
+   "share": 0.3,
+   "episodes": 5,
+   "fwd63": -11.27,
+   "hit63": 16,
+   "crash10": 90,
+   "crash15": 84
+  },
+  "train": {
+   "share": 0.5,
+   "episodes": 5,
+   "fwd63": -11.27,
+   "hit63": 16,
+   "crash10": 90,
+   "crash15": 84
+  },
+  "valid": {
+   "days": 0,
+   "episodes": 0
+  },
+  "test": {
+   "days": 0,
+   "episodes": 0
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 2,
+   "trend": "below_falling",
+   "vix_lt": 25
+  },
+  "all": {
+   "share": 3.5,
+   "episodes": 12,
+   "fwd63": -5.14,
+   "hit63": 33,
+   "crash10": 70,
+   "crash15": 59
+  },
+  "train": {
+   "share": 4.5,
+   "episodes": 8,
+   "fwd63": -6.17,
+   "hit63": 28,
+   "crash10": 77,
+   "crash15": 66
+  },
+  "valid": {
+   "share": 1.6,
+   "episodes": 3,
+   "fwd63": -0.58,
+   "hit63": 56,
+   "crash10": 31,
+   "crash15": 13
+  },
+  "test": {
+   "share": 1.2,
+   "episodes": 1,
+   "fwd63": 13.49,
+   "hit63": 100,
+   "crash10": 0,
+   "crash15": 0
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 2,
+   "trend": "dd5",
+   "vix_lt": null
+  },
+  "all": {
+   "share": 14.3,
+   "episodes": 22,
+   "fwd63": 1.78,
+   "hit63": 61,
+   "crash10": 42,
+   "crash15": 31
+  },
+  "train": {
+   "share": 14.7,
+   "episodes": 15,
+   "fwd63": 0.15,
+   "hit63": 55,
+   "crash10": 52,
+   "crash15": 40
+  },
+  "valid": {
+   "share": 15.3,
+   "episodes": 6,
+   "fwd63": 5.11,
+   "hit63": 73,
+   "crash10": 19,
+   "crash15": 9
+  },
+  "test": {
+   "share": 4.0,
+   "episodes": 1,
+   "fwd63": 13.59,
+   "hit63": 100,
+   "crash10": 35,
+   "crash15": 0
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 2,
+   "trend": "dd5",
+   "vix_lt": 20
+  },
+  "all": {
+   "share": 1.1,
+   "episodes": 12,
+   "fwd63": 0.5,
+   "hit63": 62,
+   "crash10": 32,
+   "crash15": 31
+  },
+  "train": {
+   "share": 0.6,
+   "episodes": 8,
+   "fwd63": -9.66,
+   "hit63": 21,
+   "crash10": 82,
+   "crash15": 79
+  },
+  "valid": {
+   "share": 2.5,
+   "episodes": 4,
+   "fwd63": 6.64,
+   "hit63": 87,
+   "crash10": 2,
+   "crash15": 2
+  },
+  "test": {
+   "days": 0,
+   "episodes": 0
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 2,
+   "trend": "dd5",
+   "vix_lt": 25
+  },
+  "all": {
+   "share": 5.9,
+   "episodes": 23,
+   "fwd63": -1.21,
+   "hit63": 51,
+   "crash10": 48,
+   "crash15": 40
+  },
+  "train": {
+   "share": 5.8,
+   "episodes": 15,
+   "fwd63": -3.64,
+   "hit63": 40,
+   "crash10": 63,
+   "crash15": 54
+  },
+  "valid": {
+   "share": 6.9,
+   "episodes": 7,
+   "fwd63": 3.12,
+   "hit63": 70,
+   "crash10": 16,
+   "crash15": 12
+  },
+  "test": {
+   "share": 2.6,
+   "episodes": 1,
+   "fwd63": 10.36,
+   "hit63": 100,
+   "crash10": 54,
+   "crash15": 0
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 2,
+   "trend": "none",
+   "vix_lt": null
+  },
+  "all": {
+   "share": 22.9,
+   "episodes": 22,
+   "fwd63": 2.53,
+   "hit63": 69,
+   "crash10": 30,
+   "crash15": 21
+  },
+  "train": {
+   "share": 19.9,
+   "episodes": 17,
+   "fwd63": 0.75,
+   "hit63": 61,
+   "crash10": 39,
+   "crash15": 30
+  },
+  "valid": {
+   "share": 33.1,
+   "episodes": 4,
+   "fwd63": 5.18,
+   "hit63": 82,
+   "crash10": 15,
+   "crash15": 7
+  },
+  "test": {
+   "share": 8.7,
+   "episodes": 2,
+   "fwd63": 3.44,
+   "hit63": 52,
+   "crash10": 70,
+   "crash15": 48
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 2,
+   "trend": "none",
+   "vix_lt": 20
+  },
+  "all": {
+   "share": 7.5,
+   "episodes": 18,
+   "fwd63": 2.73,
+   "hit63": 76,
+   "crash10": 13,
+   "crash15": 10
+  },
+  "train": {
+   "share": 5.2,
+   "episodes": 12,
+   "fwd63": 1.23,
+   "hit63": 71,
+   "crash10": 10,
+   "crash15": 9
+  },
+  "valid": {
+   "share": 14.0,
+   "episodes": 5,
+   "fwd63": 4.64,
+   "hit63": 85,
+   "crash10": 11,
+   "crash15": 7
+  },
+  "test": {
+   "share": 3.8,
+   "episodes": 2,
+   "fwd63": -6.4,
+   "hit63": 0,
+   "crash10": 100,
+   "crash15": 100
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 2,
+   "trend": "none",
+   "vix_lt": 25
+  },
+  "all": {
+   "share": 14.1,
+   "episodes": 26,
+   "fwd63": 1.51,
+   "hit63": 68,
+   "crash10": 26,
+   "crash15": 20
+  },
+  "train": {
+   "share": 11.1,
+   "episodes": 17,
+   "fwd63": -0.74,
+   "hit63": 57,
+   "crash10": 34,
+   "crash15": 29
+  },
+  "valid": {
+   "share": 23.0,
+   "episodes": 8,
+   "fwd63": 4.32,
+   "hit63": 83,
+   "crash10": 13,
+   "crash15": 7
+  },
+  "test": {
+   "share": 7.1,
+   "episodes": 2,
+   "fwd63": 0.45,
+   "hit63": 44,
+   "crash10": 83,
+   "crash15": 56
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 3,
+   "trend": "below_ma",
+   "vix_lt": null
+  },
+  "all": {
+   "share": 4.1,
+   "episodes": 13,
+   "fwd63": -1.54,
+   "hit63": 54,
+   "crash10": 50,
+   "crash15": 41
+  },
+  "train": {
+   "share": 5.2,
+   "episodes": 9,
+   "fwd63": -3.67,
+   "hit63": 48,
+   "crash10": 58,
+   "crash15": 48
+  },
+  "valid": {
+   "share": 2.1,
+   "episodes": 4,
+   "fwd63": 11.93,
+   "hit63": 98,
+   "crash10": 2,
+   "crash15": 2
+  },
+  "test": {
+   "days": 0,
+   "episodes": 0
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 3,
+   "trend": "below_ma",
+   "vix_lt": 20
+  },
+  "all": {
+   "share": 0.1,
+   "episodes": 2,
+   "fwd63": -17.83,
+   "hit63": 38,
+   "crash10": 62,
+   "crash15": 62
+  },
+  "train": {
+   "share": 0.1,
+   "episodes": 2,
+   "fwd63": -17.83,
+   "hit63": 38,
+   "crash10": 62,
+   "crash15": 62
+  },
+  "valid": {
+   "days": 0,
+   "episodes": 0
+  },
+  "test": {
+   "days": 0,
+   "episodes": 0
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 3,
+   "trend": "below_ma",
+   "vix_lt": 25
+  },
+  "all": {
+   "share": 1.2,
+   "episodes": 8,
+   "fwd63": -6.64,
+   "hit63": 45,
+   "crash10": 63,
+   "crash15": 54
+  },
+  "train": {
+   "share": 1.7,
+   "episodes": 7,
+   "fwd63": -7.23,
+   "hit63": 43,
+   "crash10": 66,
+   "crash15": 56
+  },
+  "valid": {
+   "share": 0.2,
+   "episodes": 1,
+   "fwd63": 5.86,
+   "hit63": 100,
+   "crash10": 0,
+   "crash15": 0
+  },
+  "test": {
+   "days": 0,
+   "episodes": 0
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 3,
+   "trend": "below_falling",
+   "vix_lt": null
+  },
+  "all": {
+   "share": 4.1,
+   "episodes": 11,
+   "fwd63": -1.67,
+   "hit63": 54,
+   "crash10": 51,
+   "crash15": 42
+  },
+  "train": {
+   "share": 5.2,
+   "episodes": 7,
+   "fwd63": -3.83,
+   "hit63": 47,
+   "crash10": 59,
+   "crash15": 48
+  },
+  "valid": {
+   "share": 2.1,
+   "episodes": 4,
+   "fwd63": 11.93,
+   "hit63": 98,
+   "crash10": 2,
+   "crash15": 2
+  },
+  "test": {
+   "days": 0,
+   "episodes": 0
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 3,
+   "trend": "below_falling",
+   "vix_lt": 20
+  },
+  "all": {
+   "share": 0.1,
+   "episodes": 1,
+   "fwd63": -34.66,
+   "hit63": 0,
+   "crash10": 100,
+   "crash15": 100
+  },
+  "train": {
+   "share": 0.1,
+   "episodes": 1,
+   "fwd63": -34.66,
+   "hit63": 0,
+   "crash10": 100,
+   "crash15": 100
+  },
+  "valid": {
+   "days": 0,
+   "episodes": 0
+  },
+  "test": {
+   "days": 0,
+   "episodes": 0
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 3,
+   "trend": "below_falling",
+   "vix_lt": 25
+  },
+  "all": {
+   "share": 1.1,
+   "episodes": 6,
+   "fwd63": -7.27,
+   "hit63": 43,
+   "crash10": 65,
+   "crash15": 56
+  },
+  "train": {
+   "share": 1.6,
+   "episodes": 5,
+   "fwd63": -7.92,
+   "hit63": 41,
+   "crash10": 68,
+   "crash15": 58
+  },
+  "valid": {
+   "share": 0.2,
+   "episodes": 1,
+   "fwd63": 5.86,
+   "hit63": 100,
+   "crash10": 0,
+   "crash15": 0
+  },
+  "test": {
+   "days": 0,
+   "episodes": 0
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 3,
+   "trend": "dd5",
+   "vix_lt": null
+  },
+  "all": {
+   "share": 4.7,
+   "episodes": 18,
+   "fwd63": 0.14,
+   "hit63": 60,
+   "crash10": 44,
+   "crash15": 36
+  },
+  "train": {
+   "share": 5.8,
+   "episodes": 12,
+   "fwd63": -2.04,
+   "hit63": 53,
+   "crash10": 52,
+   "crash15": 43
+  },
+  "valid": {
+   "share": 2.9,
+   "episodes": 6,
+   "fwd63": 11.26,
+   "hit63": 99,
+   "crash10": 1,
+   "crash15": 1
+  },
+  "test": {
+   "days": 0,
+   "episodes": 0
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 3,
+   "trend": "dd5",
+   "vix_lt": 20
+  },
+  "all": {
+   "share": 0.1,
+   "episodes": 4,
+   "fwd63": -19.01,
+   "hit63": 38,
+   "crash10": 62,
+   "crash15": 62
+  },
+  "train": {
+   "share": 0.1,
+   "episodes": 4,
+   "fwd63": -19.01,
+   "hit63": 38,
+   "crash10": 62,
+   "crash15": 62
+  },
+  "valid": {
+   "days": 0,
+   "episodes": 0
+  },
+  "test": {
+   "days": 0,
+   "episodes": 0
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 3,
+   "trend": "dd5",
+   "vix_lt": 25
+  },
+  "all": {
+   "share": 1.4,
+   "episodes": 14,
+   "fwd63": -3.91,
+   "hit63": 55,
+   "crash10": 52,
+   "crash15": 44
+  },
+  "train": {
+   "share": 1.9,
+   "episodes": 10,
+   "fwd63": -5.17,
+   "hit63": 49,
+   "crash10": 58,
+   "crash15": 50
+  },
+  "valid": {
+   "share": 0.6,
+   "episodes": 4,
+   "fwd63": 5.96,
+   "hit63": 100,
+   "crash10": 0,
+   "crash15": 0
+  },
+  "test": {
+   "days": 0,
+   "episodes": 0
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 3,
+   "trend": "none",
+   "vix_lt": null
+  },
+  "all": {
+   "share": 6.3,
+   "episodes": 16,
+   "fwd63": 0.66,
+   "hit63": 64,
+   "crash10": 33,
+   "crash15": 27
+  },
+  "train": {
+   "share": 7.5,
+   "episodes": 10,
+   "fwd63": -1.04,
+   "hit63": 60,
+   "crash10": 41,
+   "crash15": 33
+  },
+  "valid": {
+   "share": 4.7,
+   "episodes": 6,
+   "fwd63": 7.5,
+   "hit63": 80,
+   "crash10": 1,
+   "crash15": 1
+  },
+  "test": {
+   "days": 0,
+   "episodes": 0
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 3,
+   "trend": "none",
+   "vix_lt": 20
+  },
+  "all": {
+   "share": 1.4,
+   "episodes": 5,
+   "fwd63": 0.66,
+   "hit63": 68,
+   "crash10": 4,
+   "crash15": 4
+  },
+  "train": {
+   "share": 1.4,
+   "episodes": 3,
+   "fwd63": 0.31,
+   "hit63": 77,
+   "crash10": 6,
+   "crash15": 6
+  },
+  "valid": {
+   "share": 1.8,
+   "episodes": 2,
+   "fwd63": 1.38,
+   "hit63": 50,
+   "crash10": 0,
+   "crash15": 0
+  },
+  "test": {
+   "days": 0,
+   "episodes": 0
+  }
+ },
+ {
+  "params": {
+   "bad_ge": 3,
+   "trend": "none",
+   "vix_lt": 25
+  },
+  "all": {
+   "share": 3.0,
+   "episodes": 12,
+   "fwd63": -0.69,
+   "hit63": 65,
+   "crash10": 24,
+   "crash15": 21
+  },
+  "train": {
+   "share": 3.5,
+   "episodes": 8,
+   "fwd63": -1.58,
+   "hit63": 65,
+   "crash10": 31,
+   "crash15": 26
+  },
+  "valid": {
+   "share": 2.4,
+   "episodes": 4,
+   "fwd63": 2.61,
+   "hit63": 63,
+   "crash10": 0,
+   "crash15": 0
+  },
+  "test": {
+   "days": 0,
+   "episodes": 0
+  }
+ }
+]
