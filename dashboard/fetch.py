@@ -261,6 +261,17 @@ def fetch_all() -> dict:
             raw["yahoo"][sym] = fetch_yahoo(sym)
         except Exception as e:  # noqa: BLE001
             raw["errors"][f"yahoo:{sym}"] = str(e)[:200]
+    # FRED 拿不到时，10 年/30 年收益率用雅虎财经 ^TNX/^TYX 顶上
+    for sid, sym in (("DGS10", "^TNX"), ("DGS30", "^TYX")):
+        if sid not in raw["fred"]:
+            try:
+                ys = fetch_yahoo(sym, "2y")
+                if ys and ys[-1][1] > 20:  # 旧口径是收益率×10
+                    ys = [(d, v / 10) for d, v in ys]
+                raw["fred"][sid] = ys
+                raw["errors"][f"FRED:{sid}"] += "（已用雅虎财经 " + sym + " 代替）"
+            except Exception as e:  # noqa: BLE001
+                raw["errors"][f"yahoo:{sym}"] = str(e)[:200]
     return raw
 
 
