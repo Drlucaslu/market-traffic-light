@@ -22,7 +22,7 @@ jobs:
       - name: 参数搜索
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-        run: python -u research/iter2.py && python -u research/iter3.py
+        run: python -u research/iter4.py
       - name: 保存结果
         run: |
           git config user.name "dashboard-bot"
