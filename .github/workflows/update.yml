@@ -32,7 +32,7 @@ jobs:
       - name: 检查数据源连通性
         continue-on-error: true
         run: |
-          for u in "https://api.stlouisfed.org/fred/series/observations?series_id=DGS10" "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?page%5Bsize%5D=1" "https://query1.finance.yahoo.com/v8/finance/chart/SPY?range=5d&interval=1d" "https://production.dataviz.cnn.io/index/fearandgreed/graphdata" "https://www.aaii.com/sentimentsurvey/sent_results"; do
+          for u in "https://api.stlouisfed.org/fred/series/observations?series_id=DGS10" "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json&type=Bond&pagesize=2" "https://query1.finance.yahoo.com/v8/finance/chart/SPY?range=5d&interval=1d" "https://production.dataviz.cnn.io/index/fearandgreed/graphdata" "https://www.aaii.com/sentimentsurvey/sent_results"; do
             curl -s -m 25 -A "Mozilla/5.0" -o /dev/null -w "%{http_code} %{time_total}s $u\n" "$u" || echo "失败 $u"
           done
       - name: 抓数据、打分、生成网页

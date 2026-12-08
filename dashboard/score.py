@@ -275,7 +275,8 @@ def lamp_auction(f, auctions):
     for a in auctions:
         if str(_g(a, "inflation_index_security", "tips") or "").lower() in ("yes", "y", "true"):
             continue
-        if "TIPS" in str(a.get("security_type", "")) or "FRN" in str(a.get("security_type", "")):
+        desc = f"{a.get('security_type', '')} {a.get('security_term', '')} {a.get('security_desc', '')}"
+        if "TIPS" in desc or "FRN" in desc:
             continue
         if str(a.get("floating_rate", "")).lower() == "yes":
             continue

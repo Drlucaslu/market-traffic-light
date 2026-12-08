@@ -106,17 +106,48 @@ def fetch_fred(series_id: str, start: str) -> list[tuple[str, float]]:
     return out
 
 
-def fetch_auctions() -> list[dict]:
-    """美国财政部 Fiscal Data：国债拍卖结果（只取 10/20/30 年期附息债）。"""
+def _td_auctions() -> list[dict]:
+    """TreasuryDirect 拍卖结果接口（更新最及时），转换成统一字段名。"""
+    out = []
+    for typ in ("Note", "Bond"):
+        rows = _get("https://www.treasurydirect.gov/TA_WS/securities/auctioned",
+                    params={"format": "json", "type": typ, "pagesize": "250"}).json()
+        for r in rows:
+            out.append({
+                "auction_date": (r.get("auctionDate") or "")[:10],
+                "issue_date": (r.get("issueDate") or "")[:10],
+                "maturity_date": (r.get("maturityDate") or "")[:10],
+                "security_term": r.get("securityTerm"),
+                "security_type": r.get("type") or typ,
+                "bid_to_cover_ratio": r.get("bidToCoverRatio"),
+                "high_yield": r.get("highYield"),
+                "indirect_bidder_accepted": r.get("indirectBidderAccepted"),
+                "primary_dealer_accepted": r.get("primaryDealerAccepted"),
+                "total_accepted": r.get("totalAccepted"),
+                "inflation_index_security": r.get("tips") or r.get("inflationIndexSecurity"),
+                "floating_rate": r.get("floatingRate"),
+                "source": "TreasuryDirect",
+            })
+    if not out:
+        raise ValueError("TreasuryDirect 没有数据")
+    return out
+
+
+def _fiscaldata_auctions() -> list[dict]:
     url = ("https://api.fiscaldata.treasury.gov/services/api/fiscal_service/"
            "v1/accounting/od/auctions_query")
-    params = {
-        "filter": "security_type:in:(Note,Bond)",
-        "sort": "-auction_date",
-        "page[size]": "250",
-    }
-    data = _get(url, params=params).json()["data"]
-    return data
+    params = {"filter": "security_type:in:(Note,Bond)", "sort": "-auction_date",
+              "page[size]": "250"}
+    return _get(url, params=params).json()["data"]
+
+
+def fetch_auctions() -> list[dict]:
+    """美国财政部国债拍卖结果。先用 TreasuryDirect，失败再用 Fiscal Data（后者更新较慢）。"""
+    try:
+        return _td_auctions()
+    except Exception as e:  # noqa: BLE001
+        print(f"  TreasuryDirect 失败，改用 Fiscal Data：{str(e)[:100]}", flush=True)
+        return _fiscaldata_auctions()
 
 
 def fetch_yahoo(symbol: str, rng: str = "2y") -> list[tuple[str, float]]:
@@ -206,7 +237,7 @@ def fetch_all() -> dict:
     ]:
         try:
             raw[key] = fn()
-            print(f"{key}: OK", flush=True)
+            print(f"{key}: OK" + (f"，{len(raw[key])} 条" if isinstance(raw[key], list) else ""), flush=True)
         except Exception as e:  # noqa: BLE001
             raw["errors"][key] = str(e)[:200]
     raw["yahoo"] = {}
