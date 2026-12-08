@@ -13,8 +13,9 @@ G, Y, R = 0, 1, 2
 COLOR_NAME = {G: "绿", Y: "黄", R: "红", None: "缺"}
 
 # 9 灯版权重（第 9 灯情绪是单独一条轴，不计入风险分）
-WEIGHTS = {"jobs": 13, "inflation": 9, "pmi": 8, "demand": 5, "rates": 10,
-           "auction": 6, "credit": 9, "trend": 15}
+WEIGHTS = {"jobs": 13, "inflation": 7, "pmi": 8, "demand": 5, "rates": 7,
+           "auction": 6, "credit": 9, "trend": 12, "policy": 8}
+# 2026-12-08 用户确认：新增“政策与流动性”灯，权重 8（长期利率 10→7、通胀 9→7、股市趋势 15→12）
 REGION_WEIGHTS = {"china": 5, "europe": 4, "japan": 6}
 EVENT_BUMP = 0.2
 
@@ -800,6 +801,13 @@ def compute(raw: dict, manual: dict, aaii_hist: list, today: dt.date | None = No
     sent = sentiment(f, y, raw.get("cnn"), aaii_hist, ts)
     regs = regions(f, manual)
     policy = policy_liquidity(f)
+    lamps.append({"key": "policy", "num": 9, "name": "政策与流动性", "name_en": "Policy & Liquidity",
+                  "layer": "政策", "weight": WEIGHTS["policy"], "color": policy["color"],
+                  "components": [{**c, "color": policy["color"] if i == 0 else None}
+                                 for i, c in enumerate(policy["components"])],
+                  "chart": policy["chart"], "chart_kind": "line",
+                  "note": "绿：预期降息、无衰退信号且流动性不减（预防式宽松）／红：预期加息且流动性减少，"
+                          "或衰退中的救火式降息／黄：其他。图：净流动性（万亿美元）"})
     ev, reminders = events(f, today)
 
     num = den = 0.0

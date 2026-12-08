@@ -181,7 +181,7 @@ function render(){
       <div class="label" style="margin-top:14px">基本面背景分（Risk Score，0–2，越高越差）</div>
       <div style="display:flex;align-items:baseline;gap:10px"><div class="big" style="font-size:30px">${D.risk_score ?? "—"}</div>${pill(D.risk_color)}</div>
       <div class="scale"><div class="marker" style="left:${scorePos}%"></div></div>
-      <div class="note">8 盏基本面灯加权${D.event_on?`（含临时事件 +0.2，未加时 ${D.base_score}）`:""}。回测显示它不适合单独择时，只作背景参考，不直接决定操作。</div>
+      <div class="note">9 盏基本面灯加权${D.event_on?`（含临时事件 +0.2，未加时 ${D.base_score}）`:""}。回测显示它不适合单独择时，只作背景参考，不直接决定操作。</div>
     </div>
     <div class="card"><div class="label">今日行动建议</div>
       <div class="action">${esc(D.action)}</div>${mx}
@@ -198,7 +198,7 @@ function render(){
     h += `<div class="banner c1">${D.event_on?"<b>临时事件风险开关已触发</b>。":""}${D.reminders.map(esc).join("<br>")}</div>`;
   }
 
-  h += `<h2>8 盏基本面灯（背景参考）</h2><div class="grid">`;
+  h += `<h2>9 盏基本面灯（背景参考）</h2><div class="grid">`;
   D.lamps.forEach((l,i)=>{
     h += `<div class="card lamp"><h3><span>${l.num}. ${esc(l.name)} <span class="en">${esc(l.name_en)}</span></span>${pill(l.color)}</h3>
       <div class="meta">${esc(l.layer)} · 权重 ${l.weight}</div>
@@ -209,7 +209,7 @@ function render(){
   });
   h += `</div>`;
 
-  h += `<h2>9. 情绪温度计（单独一条轴，不计入风险分）</h2><div class="grid">
+  h += `<h2>情绪温度计（不计入背景分）</h2><div class="grid">
     <div class="card lamp">${s.components.map(c=>compHTML(c,false)).join("") || "暂无数据"}</div>
     <div class="card lamp"><div class="label">VIX 恐慌指数（近一年）</div><div class="chart" id="chv"></div>
       <div class="note">VIX &gt; 30 为恐慌，&gt; 40 为极度恐慌；&lt; 13 为过度乐观。</div></div>
@@ -219,7 +219,7 @@ function render(){
 
   if(D.policy){
     const P = D.policy;
-    h += `<h2>政策与流动性（观察面板，暂不计入风险分）</h2><div class="grid">
+    h += `<h2>政策与流动性（说明）</h2><div class="grid">
       <div class="card lamp"><div class="label">当前判断</div><div class="action" style="font-size:16px">${esc(P.regime)}</div>
         ${P.components.map(c=>compHTML(c,false)).join("") || "暂无数据"}
         <div class="note">思路：债务高、利率高时，美联储可能被迫降息，带来流动性和估值上升。但要区分“预防式”（无衰退，股市多上涨）和“救火式”（衰退已开始，股市常先跌）。美联储只管短期利率，长期利率还看通胀。</div></div>
