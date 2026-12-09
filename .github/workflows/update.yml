@@ -2,9 +2,12 @@ name: 每日更新仪表盘
 
 on:
   schedule:
-    # UTC 时间：14:23（美东上午，含当天 8:30 发布的经济数据）和 22:47（美股收盘后）
+    # UTC 时间：14:23（美东上午，含当天 8:30 发布的经济数据）
+    # 21:37 和 23:07（美股收盘后，北京时间 5:37 / 7:07）。GitHub 定时任务常延迟甚至跳过，
+    # 所以收盘后排两次；邮件按“北京时间当天还没发过”来决定，只发一封。
     - cron: "23 14 * * *"
-    - cron: "47 22 * * *"
+    - cron: "37 21 * * *"
+    - cron: "7 23 * * *"
   workflow_dispatch:
     inputs:
       send_email:
@@ -44,14 +47,27 @@ jobs:
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python -u run.py
-      - name: 发送每日邮件（北京时间早上 6:47 那次）
-        if: github.event.schedule == '47 22 * * *' || (github.event_name == 'workflow_dispatch' && inputs.send_email)
+      - name: 判断今天要不要发邮件
+        id: mailcheck
+        run: |
+          today=$(TZ=Asia/Shanghai date +%F); hour=$(TZ=Asia/Shanghai date +%-H)
+          last=$(cat data/last_email_date.txt 2>/dev/null || echo none)
+          send=false
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.send_email }}" = "true" ]; then send=true
+          elif [ "${{ github.event_name }}" = "schedule" ] && [ "$hour" -ge 5 ] && [ "$hour" -le 13 ] && [ "$last" != "$today" ]; then send=true
+          fi
+          echo "北京时间 $today ${hour} 点，上次发信 $last，本次发信=$send"
+          echo "send=$send" >> "$GITHUB_OUTPUT"; echo "today=$today" >> "$GITHUB_OUTPUT"
+      - name: 发送每日邮件（北京时间早上）
+        if: steps.mailcheck.outputs.send == 'true'
         continue-on-error: true
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
-        run: python -m dashboard.email_report
+        run: |
+          python -m dashboard.email_report
+          echo "${{ steps.mailcheck.outputs.today }}" > data/last_email_date.txt
       - name: 保存历史数据
         run: |
           git config user.name "dashboard-bot"
