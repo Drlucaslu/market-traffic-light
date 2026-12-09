@@ -2,12 +2,12 @@ name: 每日更新仪表盘
 
 on:
   schedule:
-    # UTC 时间：14:23（美东上午，含当天 8:30 发布的经济数据）
-    # 21:37 和 23:07（美股收盘后，北京时间 5:37 / 7:07）。GitHub 定时任务常延迟甚至跳过，
-    # 所以收盘后排两次；邮件按“北京时间当天还没发过”来决定，只发一封。
+    # UTC 时间。GitHub 免费定时任务经常延迟或直接漏掉，所以：
+    # 14:23（美东上午数据）一次；收盘后 21:17–04:47 每半小时一次（北京时间 5:17–12:47）。
+    # 当天邮件发出后，后面这些半小时任务会在第一步直接结束，不重复跑。
     - cron: "23 14 * * *"
-    - cron: "37 21 * * *"
-    - cron: "7 23 * * *"
+    - cron: "17,47 21-23 * * *"
+    - cron: "17,47 0-4 * * *"
   workflow_dispatch:
     inputs:
       send_email:
@@ -30,23 +30,11 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.mailcheck.outputs.skip }}
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install -r requirements.txt
-      - name: 检查数据源连通性
-        continue-on-error: true
-        run: |
-          for u in "https://api.stlouisfed.org/fred/series/observations?series_id=DGS10" "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json&type=Bond&pagesize=2" "https://query1.finance.yahoo.com/v8/finance/chart/SPY?range=5d&interval=1d" "https://production.dataviz.cnn.io/index/fearandgreed/graphdata" "https://www.aaii.com/sentimentsurvey/sent_results"; do
-            curl -s -m 25 -A "Mozilla/5.0" -o /dev/null -w "%{http_code} %{time_total}s $u\n" "$u" || echo "失败 $u"
-          done
-      - name: 抓数据、打分、生成网页
-        env:
-          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-        run: python -u run.py
       - name: 判断今天要不要发邮件
         id: mailcheck
         run: |
@@ -56,8 +44,29 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.send_email }}" = "true" ]; then send=true
           elif [ "${{ github.event_name }}" = "schedule" ] && [ "$hour" -ge 5 ] && [ "$hour" -le 13 ] && [ "$last" != "$today" ]; then send=true
           fi
+          skip=false
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$hour" -ge 5 ] && [ "$hour" -le 13 ] && [ "$last" = "$today" ]; then skip=true; fi
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
           echo "北京时间 $today ${hour} 点，上次发信 $last，本次发信=$send"
           echo "send=$send" >> "$GITHUB_OUTPUT"; echo "today=$today" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.mailcheck.outputs.skip != 'true'
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+        if: steps.mailcheck.outputs.skip != 'true'
+      - name: 检查数据源连通性
+        if: steps.mailcheck.outputs.skip != 'true'
+        continue-on-error: true
+        run: |
+          for u in "https://api.stlouisfed.org/fred/series/observations?series_id=DGS10" "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json&type=Bond&pagesize=2" "https://query1.finance.yahoo.com/v8/finance/chart/SPY?range=5d&interval=1d" "https://production.dataviz.cnn.io/index/fearandgreed/graphdata" "https://www.aaii.com/sentimentsurvey/sent_results"; do
+            curl -s -m 25 -A "Mozilla/5.0" -o /dev/null -w "%{http_code} %{time_total}s $u\n" "$u" || echo "失败 $u"
+          done
+      - name: 抓数据、打分、生成网页
+        if: steps.mailcheck.outputs.skip != 'true'
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python -u run.py
       - name: 发送每日邮件（北京时间早上）
         if: steps.mailcheck.outputs.send == 'true'
         continue-on-error: true
@@ -69,17 +78,21 @@ jobs:
           python -m dashboard.email_report
           echo "${{ steps.mailcheck.outputs.today }}" > data/last_email_date.txt
       - name: 保存历史数据
+        if: steps.mailcheck.outputs.skip != 'true'
         run: |
           git config user.name "dashboard-bot"
           git config user.email "dashboard-bot@users.noreply.github.com"
           git add data/
           git diff --cached --quiet || git commit -m "数据更新 $(date -u +%F)"
+          git pull --rebase -q || true
           git push || true
       - uses: actions/upload-pages-artifact@v3
+        if: steps.mailcheck.outputs.skip != 'true'
         with:
           path: site
   deploy:
     needs: build
+    if: needs.build.outputs.skip != 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
