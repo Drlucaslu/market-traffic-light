@@ -56,7 +56,7 @@
  {
   "date": "2026-12-11",
   "risk_score": 1.33,
-  "overall": 0,
+  "overall": 1,
   "column": "neutral",
   "temperature": 24,
   "lamps": {
