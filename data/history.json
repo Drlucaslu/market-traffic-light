@@ -52,5 +52,23 @@
    "trend": 1,
    "policy": 1
   }
+ },
+ {
+  "date": "2026-12-11",
+  "risk_score": 1.33,
+  "overall": 0,
+  "column": "neutral",
+  "temperature": 24,
+  "lamps": {
+   "jobs": 1,
+   "inflation": 2,
+   "pmi": 1,
+   "demand": 2,
+   "rates": 2,
+   "auction": 1,
+   "credit": 0,
+   "trend": 1,
+   "policy": 1
+  }
  }
 ]
