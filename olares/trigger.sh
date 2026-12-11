@@ -4,7 +4,7 @@
 # 邮件是否发送、是否重复，由 GitHub 那边按“北京时间今天发过没有”判断，一天只发一封。
 TOKEN_FILE="$HOME/.mtl_token"
 H=$(date -u +%H)
-case "$H" in 14|21|22|23|00|01|02) ;; *) exit 0 ;; esac
+[ -n "$FORCE" ] || case "$H" in 14|21|22|23|00|01|02) ;; *) exit 0 ;; esac
 curl -s -o /dev/null -w "$(date -u '+%F %T') UTC  HTTP %{http_code}\n" -X POST \
   -H "Accept: application/vnd.github+json" \
   -H "Authorization: Bearer $(cat "$TOKEN_FILE")" \
