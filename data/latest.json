@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11 01:31 UTC",
+ "generated_at": "2026-12-11 07:11 UTC",
  "as_of": "2026-12-11",
  "lamps": [
   {
@@ -2238,9 +2238,9 @@
     },
     {
      "name": "市场宽度：等权 RSP ÷ 市值加权 SPY（Market Breadth）",
-     "value": 7.061084364456471,
-     "display": "3 个月 +7.1%",
-     "date": "2026-12-09",
+     "value": 7.316373423248046,
+     "display": "3 个月 +7.3%",
+     "date": "2026-12-10",
      "color": 0,
      "rule": "绿 3 个月走平或上升 / 黄 持续下降 / 红 快速下降（<−3%）且指数跌破均线"
     }
@@ -3938,15 +3938,15 @@
    },
    {
     "name": "CNN 恐惧与贪婪指数（Fear & Greed Index）",
-    "value": 24.1142857142857,
+    "value": 24.0857142857143,
     "display": "24（极度恐惧）",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "color": null,
     "rule": "<25 极度恐惧 / 25–45 恐惧 / 45–55 中性 / 55–75 贪婪 / >75 极度贪婪"
    },
    {
     "name": "债市波动率 MOVE 指数（Merrill Lynch Option Volatility Estimate）",
-    "value": 86.0886001586914,
+    "value": 86.08999633789062,
     "display": "86.1",
     "date": "2026-12-10",
     "color": null,
