@@ -14,6 +14,10 @@ on:
         description: "运行后发送邮件"
         type: boolean
         default: false
+      auto:
+        description: "当作定时任务处理（外部机器定时触发用）"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ["manual_inputs.json", "dashboard/**", "run.py"]
@@ -40,12 +44,14 @@ jobs:
         run: |
           today=$(TZ=Asia/Shanghai date +%F); hour=$(TZ=Asia/Shanghai date +%-H)
           last=$(cat data/last_email_date.txt 2>/dev/null || echo none)
+          is_sched=false
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.auto }}" = "true" ]; then is_sched=true; fi
           send=false
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.send_email }}" = "true" ]; then send=true
-          elif [ "${{ github.event_name }}" = "schedule" ] && [ "$hour" -ge 5 ] && [ "$hour" -le 13 ] && [ "$last" != "$today" ]; then send=true
+          elif [ "$is_sched" = "true" ] && [ "$hour" -ge 5 ] && [ "$hour" -le 13 ] && [ "$last" != "$today" ]; then send=true
           fi
           skip=false
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$hour" -ge 5 ] && [ "$hour" -le 13 ] && [ "$last" = "$today" ]; then skip=true; fi
+          if [ "$is_sched" = "true" ] && [ "$hour" -ge 5 ] && [ "$hour" -le 13 ] && [ "$last" = "$today" ]; then skip=true; fi
           echo "skip=$skip" >> "$GITHUB_OUTPUT"
           echo "北京时间 $today ${hour} 点，上次发信 $last，本次发信=$send"
           echo "send=$send" >> "$GITHUB_OUTPUT"; echo "today=$today" >> "$GITHUB_OUTPUT"
