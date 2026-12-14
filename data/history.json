@@ -109,10 +109,10 @@
  },
  {
   "date": "2026-12-14",
-  "risk_score": 1.33,
+  "risk_score": 1.49,
   "overall": 1,
   "column": "neutral",
-  "temperature": 28,
+  "temperature": 24,
   "lamps": {
    "jobs": 1,
    "inflation": 2,
@@ -121,7 +121,7 @@
    "rates": 2,
    "auction": 1,
    "credit": 0,
-   "trend": 1,
+   "trend": 2,
    "policy": 1
   }
  }
