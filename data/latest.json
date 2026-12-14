@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14 14:18 UTC",
+ "generated_at": "2026-12-14 14:20 UTC",
  "as_of": "2026-12-14",
  "lamps": [
   {
@@ -3930,16 +3930,16 @@
    },
    {
     "name": "看跌/看涨期权比率（Put/Call Ratio，CNN 口径 5 日平均）",
-    "value": 0.804746604961826,
-    "display": "0.80（正常）",
+    "value": 0.809340723850935,
+    "display": "0.81（正常）",
     "date": "2026-12-14",
     "color": null,
     "rule": "<0.5 过度乐观 / >1.0 过度悲观"
    },
    {
     "name": "CNN 恐惧与贪婪指数（Fear & Greed Index）",
-    "value": 27.6285714285714,
-    "display": "28（恐惧）",
+    "value": 27.2571428571429,
+    "display": "27（恐惧）",
     "date": "2026-12-14",
     "color": null,
     "rule": "<25 极度恐惧 / 25–45 恐惧 / 45–55 中性 / 55–75 贪婪 / >75 极度贪婪"
@@ -3955,7 +3955,7 @@
   ],
   "column": "neutral",
   "reasons": [],
-  "temperature": 28,
+  "temperature": 27,
   "temp_source": "CNN 恐惧与贪婪指数（官方数据）",
   "composite": 48,
   "chart": [
