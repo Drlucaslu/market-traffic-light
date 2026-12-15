@@ -128,9 +128,9 @@
  {
   "date": "2026-12-15",
   "risk_score": 1.61,
-  "overall": 1,
+  "overall": 0,
   "column": "neutral",
-  "temperature": 23,
+  "temperature": 22,
   "lamps": {
    "jobs": 1,
    "inflation": 2,
