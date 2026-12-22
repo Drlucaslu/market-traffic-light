@@ -253,17 +253,17 @@
  },
  {
   "date": "2026-12-22",
-  "risk_score": 1.17,
+  "risk_score": 1.01,
   "overall": 1,
   "column": "neutral",
-  "temperature": 43,
+  "temperature": 44,
   "lamps": {
    "jobs": 1,
    "inflation": 2,
    "pmi": 0,
    "demand": 0,
    "rates": 2,
-   "auction": 2,
+   "auction": 0,
    "credit": 0,
    "trend": 1,
    "policy": 1
