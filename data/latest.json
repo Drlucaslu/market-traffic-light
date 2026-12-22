@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-21 21:20 UTC",
- "as_of": "2026-12-21",
+ "generated_at": "2026-12-22 06:48 UTC",
+ "as_of": "2026-12-22",
  "lamps": [
   {
    "key": "jobs",
@@ -1679,9 +1679,9 @@
     },
     {
      "name": "收益率曲线 10 年减 3 个月（Yield Curve）",
-     "value": 0.56,
-     "display": "+0.56%",
-     "date": "2026-12-18",
+     "value": 0.57,
+     "display": "+0.57%",
+     "date": "2026-12-21",
      "color": 0,
      "rule": "绿 >+0.5% 且平稳 / 黄 0–0.5% 或倒挂后转正 / 红 倒挂 <0"
     }
@@ -3906,15 +3906,15 @@
   "components": [
    {
     "name": "VIX 恐慌指数（CBOE Volatility Index）",
-    "value": 16.950000762939453,
-    "display": "16.95（正常）",
+    "value": 17.0,
+    "display": "17.00（正常）",
     "date": "2026-12-21",
     "color": null,
     "rule": "<13 过度乐观 / 13–20 正常 / 20–30 紧张 / >30 恐慌 / >40 极度恐慌"
    },
    {
     "name": "VIX 期限结构（VIX ÷ VIX3M）",
-    "value": 0.8543347093033429,
+    "value": 0.8547008809285077,
     "display": "0.85（平静）",
     "date": "2026-12-21",
     "color": null,
@@ -3930,7 +3930,7 @@
    },
    {
     "name": "看跌/看涨期权比率（Put/Call Ratio，CNN 口径 5 日平均）",
-    "value": 0.802560763347183,
+    "value": 0.804228060502511,
     "display": "0.80（正常）",
     "date": "2026-12-21",
     "color": null,
@@ -3938,15 +3938,15 @@
    },
    {
     "name": "CNN 恐惧与贪婪指数（Fear & Greed Index）",
-    "value": 40.2,
+    "value": 40.1428571428571,
     "display": "40（恐惧）",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "color": null,
     "rule": "<25 极度恐惧 / 25–45 恐惧 / 45–55 中性 / 55–75 贪婪 / >75 极度贪婪"
    },
    {
     "name": "债市波动率 MOVE 指数（Merrill Lynch Option Volatility Estimate）",
-    "value": 86.9365005493164,
+    "value": 86.93000030517578,
     "display": "86.9",
     "date": "2026-12-21",
     "color": null,
@@ -5001,13 +5001,13 @@
    "name": "Baa 公司债信用利差 3 个月扩大 ≥ 0.3",
    "on": false,
    "known": true,
-   "detail": "+0.16"
+   "detail": "+0.13"
   },
   {
    "name": "收益率曲线倒挂（10 年减 3 个月 < 0）",
    "on": false,
    "known": true,
-   "detail": "+0.56"
+   "detail": "+0.57"
   },
   {
    "name": "CPI 同比 > 4%",
