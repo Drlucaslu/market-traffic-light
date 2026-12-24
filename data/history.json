@@ -292,7 +292,7 @@
   "risk_score": 1.01,
   "overall": 1,
   "column": "neutral",
-  "temperature": 49,
+  "temperature": 53,
   "lamps": {
    "jobs": 1,
    "inflation": 2,

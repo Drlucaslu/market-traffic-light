@@ -96,5 +96,12 @@
   "neutral": 20.6,
   "bear": 40.2,
   "spread": -1.0
+ },
+ {
+  "date": "2026-12-23",
+  "bull": 41.5,
+  "neutral": 25.4,
+  "bear": 33.2,
+  "spread": 8.3
  }
 ]
