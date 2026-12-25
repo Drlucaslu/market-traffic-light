@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25 06:11 UTC",
+ "generated_at": "2026-12-25 14:20 UTC",
  "as_of": "2026-12-25",
  "lamps": [
   {
@@ -4890,10 +4890,10 @@
   },
   {
    "name": "政策不确定性：EPU 指数 30 日平均（Economic Policy Uncertainty）",
-   "display": "453（5 年 90% 分位 430）",
+   "display": "451（5 年 90% 分位 434）",
    "on": true,
    "rule": "处于过去 5 年最高 10% 时触发",
-   "date": "2026-12-23"
+   "date": "2026-12-24"
   }
  ],
  "event_on": true,
