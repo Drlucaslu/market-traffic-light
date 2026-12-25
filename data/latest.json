@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-24 21:20 UTC",
- "as_of": "2026-12-24",
+ "generated_at": "2026-12-25 06:11 UTC",
+ "as_of": "2026-12-25",
  "lamps": [
   {
    "key": "jobs",
@@ -1679,9 +1679,9 @@
     },
     {
      "name": "收益率曲线 10 年减 3 个月（Yield Curve）",
-     "value": 0.57,
-     "display": "+0.57%",
-     "date": "2026-12-23",
+     "value": 0.58,
+     "display": "+0.58%",
+     "date": "2026-12-24",
      "color": 0,
      "rule": "绿 >+0.5% 且平稳 / 黄 0–0.5% 或倒挂后转正 / 红 倒挂 <0"
     }
@@ -3946,7 +3946,7 @@
    },
    {
     "name": "债市波动率 MOVE 指数（Merrill Lynch Option Volatility Estimate）",
-    "value": 82.73310089111328,
+    "value": 82.7300033569336,
     "display": "82.7",
     "date": "2026-12-24",
     "color": null,
@@ -5007,7 +5007,7 @@
    "name": "收益率曲线倒挂（10 年减 3 个月 < 0）",
    "on": false,
    "known": true,
-   "detail": "+0.57"
+   "detail": "+0.58"
   },
   {
    "name": "CPI 同比 > 4%",
