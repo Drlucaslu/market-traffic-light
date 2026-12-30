@@ -233,6 +233,14 @@ function render(){
         <div class="note">思路：债务高、利率高时，美联储可能被迫降息，带来流动性和估值上升。但要区分“预防式”（无衰退，股市多上涨）和“救火式”（衰退已开始，股市常先跌）。美联储只管短期利率，长期利率还看通胀。</div></div>
       <div class="card lamp"><div class="label">净流动性（万亿美元，周度）</div><div class="chart" id="chp"></div></div></div>`;
   }
+  if(D.exposure){
+    const X = D.exposure;
+    h += `<h2>杠杆与敞口（只作参考，不影响两套灯）</h2><div class="grid">
+      <div class="card lamp">${X.components.map(c=>compHTML(c,false)).join("")}
+        <div class="note">${esc(X.note)}</div></div>
+      <div class="card lamp"><div class="label">资产管理机构标普期货净多仓（万张，每周，近 3 年）</div><div class="chart" id="chx"></div>
+        <div class="note">敞口（Exposure）= 实际押在股市涨跌上的仓位。来源：CFTC 每周持仓报告，周二的数据通常周五公布。</div></div></div>`;
+  }
   h += `<h2>海外与临时事件（修正项）</h2><div class="grid">`;
   for(const k of ["china","europe","japan"]){
     const r = D.regions[k];
@@ -262,12 +270,13 @@ function render(){
       <tr><td>MOVE</td><td>Merrill Lynch Option Volatility Estimate，美债波动率指数</td></tr>
       <tr><td>FOMC</td><td>Federal Open Market Committee，联邦公开市场委员会（美联储议息会议）</td></tr>
       <tr><td>WTI / EPU</td><td>West Texas Intermediate 美国基准原油 / Economic Policy Uncertainty 经济政策不确定性指数</td></tr>
+      <tr><td>CFTC / FINRA</td><td>Commodity Futures Trading Commission 美国商品期货交易委员会 / Financial Industry Regulatory Authority 美国金融业监管局</td></tr>
       <tr><td>基点（bp）</td><td>basis point，1 个基点 = 0.01 个百分点</td></tr>
     </table></details></div>`;
 
   const errs = Object.entries(D.errors||{});
   h += `<div class="foot">${errs.length?`<details><summary>本次有 ${errs.length} 个数据源抓取失败（相关指标显示“缺”）</summary><table class="lst">${errs.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table></details>`:"本次所有数据源抓取成功。"}
-    数据来源：FRED、TreasuryDirect（美国财政部拍卖结果）、AAII、CNN、雅虎财经；ISM PMI 需手动录入。阈值来自调研报告的经验值，尚未回测。</div>`;
+    数据来源：FRED、TreasuryDirect（美国财政部拍卖结果）、AAII、CNN、雅虎财经、CFTC、FINRA；ISM PMI 需手动录入。阈值来自调研报告的经验值，尚未回测。</div>`;
   app.innerHTML = h;
 
   D.lamps.forEach((l,i)=>{
@@ -278,6 +287,7 @@ function render(){
   });
   chart(document.getElementById("chv"), s.chart, {names:["VIX"]});
   if(D.policy) chart(document.getElementById("chp"), D.policy.chart, {names:["净流动性"], unit:" 万亿"});
+  if(D.exposure) chart(document.getElementById("chx"), D.exposure.chart, {names:["净多仓"], unit:" 万张"});
   chart(document.getElementById("chh"), (D.history||[]).filter(x=>x.risk_score!=null).map(x=>[x.date, x.risk_score]), {names:["风险分"]});
 }
 render();
