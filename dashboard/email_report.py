@@ -47,6 +47,9 @@ def build(d: dict) -> tuple[str, str]:
         + "</td></tr>" for l in d.get("lamps", []))
     sent = d.get("sentiment", {})
     sent_rows = "<br>".join(e(c["name"].split("（")[0] + "：" + c["display"]) for c in sent.get("components", []))
+    xp = d.get("exposure") or {}
+    xp_rows = "<br>".join(f'{e(c["name"].split("（")[0])}：{e(c["display"])}'
+                          f'<span style="color:#888">（数据日期 {e(c["date"])}）</span>' for c in xp.get("components", []))
     rem = "".join(f"<li>{e(r)}</li>" for r in d.get("reminders", []))
     ev = [x for x in d.get("events", []) if x.get("on")]
     errs = d.get("errors") or {}
@@ -63,6 +66,7 @@ def build(d: dict) -> tuple[str, str]:
 <table style="border-collapse:collapse;font-size:13.5px">{checks}</table>
 <p style="margin:14px 0 4px"><b>情绪温度计（Sentiment Thermometer）：</b>{sent.get('temperature', '—')}（0 恐慌 – 100 贪婪）</p>
 <div style="font-size:12.5px;color:#444">{sent_rows}</div>
+{f'<p style="margin:14px 0 4px"><b>杠杆与敞口（Leverage &amp; Exposure）：</b></p><div style="font-size:12.5px;color:#444">{xp_rows}</div><div style="font-size:12px;color:#888;margin-top:4px">{e(xp["note"])}</div>' if xp_rows else ''}
 <p style="margin:14px 0 4px"><b>基本面背景分（Risk Score）：</b>{d.get('risk_score', '—')} {pill(d.get('risk_color'))}
 <span style="color:#888;font-size:12px">只作参考，不直接决定操作{'；含临时事件 +0.2' if d.get('event_on') else ''}</span></p>
 <table style="border-collapse:collapse;width:100%;font-size:13.5px">{lamps}</table>
@@ -72,7 +76,8 @@ def build(d: dict) -> tuple[str, str]:
 &nbsp; <a href="{SITE_URL}backtest.html" style="color:#2a6fdb">过去两年回测</a></p>
 {f'<p style="color:#888;font-size:12px">本次有 {len(errs)} 个数据源抓取失败：{e("、".join(errs))}</p>' if errs else ''}
 <p style="color:#888;font-size:12px">缩写：VIX = CBOE Volatility Index 芝加哥期权交易所波动率指数；PMI = Purchasing Managers' Index 采购经理人指数；
-CPI / PCE = 消费者物价指数 / 个人消费支出物价指数；萨姆规则（Sahm Rule）= 失业率 3 个月均值比过去 12 个月低点高出多少。</p>
+CPI / PCE = 消费者物价指数 / 个人消费支出物价指数；CFTC（持仓数据来源）= Commodity Futures Trading Commission 美国商品期货交易委员会；
+萨姆规则（Sahm Rule）= 失业率 3 个月均值比过去 12 个月低点高出多少。</p>
 </div>"""
     return subject, body
 

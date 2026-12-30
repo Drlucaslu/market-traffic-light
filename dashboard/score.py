@@ -853,6 +853,45 @@ def market_state(f, ts):
             "action": action, "kind": kind}
 
 
+# 第 7 轮回测（research/iter7.py，2009-06 至 2026-12）的结论，页面和邮件都要带上，避免误读
+EXPOSURE_NOTE = ("只作参考，不影响两套灯。回测（2009 年起）：机构净多仓处在近 3 年最低 10% 之后，标普 500 "
+                 "3 个月平均涨 2.4%、上涨概率 64%，不如平时的 3.2% 和 75%，所以“仓位低”单独看并不是反转信号。")
+
+
+def exposure(cot, margin, today):
+    """杠杆与敞口参考卡片：每周的机构期货仓位为主，每月的融资余额为辅。不计分、不影响任何灯。"""
+    comps, chart, level = [], [], None
+
+    def pctile(vals):  # 在最近 156 周（约 3 年）里的位置，0 最低、100 最高
+        w = vals[-156:]
+        return sum(v < w[-1] for v in w) / (len(w) - 1) * 100 if len(w) == 156 else None
+
+    if cot and len(cot) > 4:
+        d = cot[-1]["date"]
+        stale = (today - dt.date.fromisoformat(d)).days > 21
+        for key, name in (("asset_mgr", "标普期货净多仓 · 资产管理机构（Asset Manager）"),
+                          ("lev_money", "标普期货净仓位 · 杠杆基金（Leveraged Funds，多为对冲基金）")):
+            vals = [r[key] for r in cot]
+            p = pctile(vals)
+            lab = "" if p is None else ("很低" if p <= 10 else "偏低" if p <= 20 else
+                                        "很高" if p >= 90 else "偏高" if p >= 80 else "中等")
+            if key == "asset_mgr":
+                level = lab or None
+            pos = "" if p is None else f"，近 3 年第 {p:.0f} 百分位（{lab}）"
+            rule = ("做多减做空的合约张数；百分位越低，说明做多的人越少" if key == "asset_mgr" else
+                    "负数表示净做空；其中很多是套利对冲，不等于看空")
+            comps.append(comp(name, vals[-1], d, None, rule + ("；数据超过 3 周没更新" if stale else ""),
+                              display=f"{vals[-1] / 1e4:.1f} 万张，4 周 {(vals[-1] - vals[-5]) / 1e4:+.1f} 万{pos}"))
+        chart = [[r["date"], round(r["asset_mgr"] / 1e4, 1)] for r in cot[-156:]]
+    if margin and len(margin) > 12:
+        m, v = margin[-1]
+        comps.append(comp("融资余额（Margin Debt，向券商借钱买股票的总额）", v, m, None,
+                          "每月更新，约滞后 3 周，次要参考",
+                          display=f"{v / 1e6:.2f} 万亿美元，比上月 {pct(v, margin[-2][1]):+.1f}%，"
+                                  f"比一年前 {pct(v, margin[-13][1]):+.1f}%"))
+    return {"components": comps, "chart": chart, "level": level, "note": EXPOSURE_NOTE} if comps else None
+
+
 def compute(raw: dict, manual: dict, aaii_hist: list, today: dt.date | None = None) -> dict:
     today = today or dt.date.today()
     f = {k: [tuple(x) for x in v] for k, v in raw.get("fred", {}).items()}
@@ -921,6 +960,7 @@ def compute(raw: dict, manual: dict, aaii_hist: list, today: dt.date | None = No
         "sentiment": sent,
         "regions": regs,
         "policy": policy,
+        "exposure": exposure(raw.get("cot"), raw.get("margin"), today),
         "events": ev,
         "event_on": event_on,
         "reminders": reminders,

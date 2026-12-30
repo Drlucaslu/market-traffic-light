@@ -102,4 +102,8 @@ def make_raw():
                     "put_call": [(dt.date.today().isoformat(), 0.82)]},
             "yahoo": {"RSP": _daily(160, 400, 1, 0.02, seed=41), "SPY": _daily(520, 400, 3, 0.1, seed=41),
                       "^MOVE": _daily(95, 400, 3, seed=42)},
+            "cot": [{"date": (dt.date.today() - dt.timedelta(weeks=i)).isoformat(),
+                     "asset_mgr": round(900000 + 80000 * math.sin(i / 9)),
+                     "lev_money": round(-350000 + 90000 * math.cos(i / 7))} for i in range(200, 0, -1)],
+            "margin": [(f"{2025 + i // 12}-{i % 12 + 1:02d}", 1.2e6 + 15000 * i) for i in range(23)],
             "errors": {"示例": "这是模拟数据"}}
