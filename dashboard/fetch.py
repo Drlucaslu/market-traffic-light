@@ -234,6 +234,41 @@ def fetch_aaii() -> list[dict]:
     return out
 
 
+def fetch_cot(since: str = "2006-06-01") -> list[dict]:
+    """CFTC（Commodity Futures Trading Commission，美国商品期货交易委员会）
+    每周持仓报告里的 E-mini 标普 500 期货。周二的持仓，通常周五下午公布。
+    用净张数（做多减做空），不用占未平仓合约的比例：季度换月时未平仓会突然变大，比例会失真。"""
+    cols = ("asset_mgr_positions_long", "asset_mgr_positions_short",
+            "lev_money_positions_long", "lev_money_positions_short")
+    j = _get("https://publicreporting.cftc.gov/resource/gpe5-46if.json", params={
+        "$select": "report_date_as_yyyy_mm_dd," + ",".join(cols),
+        "$where": f"cftc_contract_market_code='13874A' and report_date_as_yyyy_mm_dd>='{since}'",
+        "$order": "report_date_as_yyyy_mm_dd", "$limit": "5000"}).json()
+    out = []
+    for r in j:
+        if any(r.get(c) is None for c in cols):
+            continue
+        al, as_, ll, ls = (int(float(r[c])) for c in cols)
+        out.append({"date": r["report_date_as_yyyy_mm_dd"][:10], "asset_mgr": al - as_, "lev_money": ll - ls})
+    if not out:
+        raise ValueError("CFTC 没有返回数据")
+    return out
+
+
+def fetch_margin() -> list[tuple[str, float]]:
+    """FINRA（Financial Industry Regulatory Authority，美国金融业监管局）融资余额，
+    单位百万美元，每月末数据，次月第三周左右公布。返回 [("2026-11", 1360714.0), ...]，由旧到新。"""
+    import openpyxl
+    r = _get("https://www.finra.org/sites/default/files/2021-03/margin-statistics.xlsx",
+             headers={"User-Agent": "market-traffic-light/1.0"})  # 冒充浏览器反而会被拒绝，如实标明程序名
+    ws = openpyxl.load_workbook(io.BytesIO(r.content), read_only=True).active
+    out = [(str(row[0]), float(row[1])) for row in ws.iter_rows(values_only=True)
+           if row and re.fullmatch(r"\d{4}-\d{2}", str(row[0])) and row[1] is not None]
+    if not out:
+        raise ValueError("FINRA 表格格式变化")
+    return sorted(out)
+
+
 def fetch_all() -> dict:
     start10 = (dt.date.today() - dt.timedelta(days=365 * 8)).isoformat()
     raw = {"fred": {}, "errors": {}, "fetched_at": dt.datetime.utcnow().isoformat() + "Z"}
@@ -264,6 +299,8 @@ def fetch_all() -> dict:
         ("auctions", fetch_auctions),
         ("cnn", fetch_cnn_fear_greed),
         ("aaii", fetch_aaii),
+        ("cot", fetch_cot),
+        ("margin", fetch_margin),
     ]:
         try:
             raw[key] = fn()
